@@ -499,7 +499,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: a10?.title ?? `${place.name}, ${place.city} | WorldCityHub`,
     description: (a10?.description ?? desc).slice(0, 155),
-    alternates: { canonical: `https://worldcityhub.vercel.app/places/${slug}` },
+    alternates: { canonical: `https://worldcityhub.com/places/${slug}` },
     openGraph: {
       title: a10?.title ?? `${place.name} | WorldCityHub`,
       description: (a10?.description ?? desc).slice(0, 155),
@@ -644,7 +644,7 @@ export default async function FamousPlacePage({ params }: PageProps) {
   // node here (merge prep, billi's merge rule): on place pages the
   // surviving FAQPage is the one emitted from PR #85's visible answer
   // layer, so exactly one FAQPage remains after the merge.
-  const placeUrl = `https://worldcityhub.vercel.app/places/${place.slug}`;
+  const placeUrl = `https://worldcityhub.com/places/${place.slug}`;
   const descText = (typeof place.description === 'string' ? place.description.trim() : '') || `${place.name}, ${place.city}`;
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -668,10 +668,10 @@ export default async function FamousPlacePage({ params }: PageProps) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://worldcityhub.vercel.app' },
-          { '@type': 'ListItem', position: 2, name: place.country, item: `https://worldcityhub.vercel.app/${place.countrySlug}` },
-          { '@type': 'ListItem', position: 3, name: place.province, item: `https://worldcityhub.vercel.app/${place.countrySlug}/${place.provinceSlug}` },
-          { '@type': 'ListItem', position: 4, name: place.city, item: `https://worldcityhub.vercel.app/${place.countrySlug}/${place.provinceSlug}/${place.citySlug}` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://worldcityhub.com' },
+          { '@type': 'ListItem', position: 2, name: place.country, item: `https://worldcityhub.com/${place.countrySlug}` },
+          { '@type': 'ListItem', position: 3, name: place.province, item: `https://worldcityhub.com/${place.countrySlug}/${place.provinceSlug}` },
+          { '@type': 'ListItem', position: 4, name: place.city, item: `https://worldcityhub.com/${place.countrySlug}/${place.provinceSlug}/${place.citySlug}` },
           { '@type': 'ListItem', position: 5, name: place.name, item: placeUrl },
         ],
       },

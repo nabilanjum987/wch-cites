@@ -790,11 +790,15 @@ function NearbyWeatherSection({
                   {city.temp}°
                 </td>
                 <td className="py-3 px-4 text-center">
-                  <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                    city.aqi > 100 ? 'bg-red-500/15 text-red-400' : city.aqi > 50 ? 'bg-amber-500/15 text-amber-700' : 'bg-emerald-500/20 text-emerald-400'
-                  }`}>
-                    {city.aqi}
-                  </span>
+                  {city.aqi != null ? (
+                    <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
+                      city.aqi > 100 ? 'bg-red-500/15 text-red-400' : city.aqi > 50 ? 'bg-amber-500/15 text-amber-700' : 'bg-emerald-500/20 text-emerald-400'
+                    }`}>
+                      {city.aqi}
+                    </span>
+                  ) : (
+                    <span className="text-gray-500">--</span>
+                  )}
                 </td>
                 <td className="py-3 px-4 text-center text-gray-600 hidden sm:table-cell">{city.rain}mm</td>
               </tr>
@@ -1103,7 +1107,7 @@ export default function WeatherPageClient({ cityName, country, province, lat, ln
     ]).then(([w, h, a, s, al]) => {
       if (w) {
         setWeather(w);
-        fetchNearbyWeather(citySlug || cityName.toLowerCase(), w.current.temp, a?.aqi || 50).then(setNearbyWeather);
+        fetchNearbyWeather(citySlug || cityName.toLowerCase(), w.current.temp, lat, lng).then(setNearbyWeather);
       } else setError(true);
       if (h) {
         setHistorical(h);

@@ -30,7 +30,7 @@ import MapEmbed from './MapEmbed';
 // unavailable simply does not render.
 export const revalidate = 1800;
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 export function generateStaticParams() {
   return PUBLISHED_WONDERS.map((w) => ({ slug: w.slug }));

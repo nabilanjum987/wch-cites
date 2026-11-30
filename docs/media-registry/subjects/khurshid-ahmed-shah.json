@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (khurshid-ahmed-shah)",
+  "records": [
+    {
+      "local_path": "/images/personalities/khurshid-ahmed-shah.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Syed_Khurshid_Ahmed_Shah_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "USAID Pakistan",
+      "license": "Public domain",
+      "license_url": null,
+      "sha1": "bed887c93c4c93d95f89d5af7ada77ef20029173",
+      "commons_title": "File:Syed Khurshid Ahmed Shah 2.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Syed Khurshid Ahmed Shah 2.jpg on 2026-11-08: LicenseShortName 'Public domain', Artist 'USAID Pakistan' (909x731). Cropped to the subject (582x731 from 909x731) and saved as WebP quality 80. Face complete: bald head, chin and both sides inside the frame with air around the head; he is the large central subject. Another attendee is partly visible at the left edge."
+    }
+  ],
+  "notes": "Portrait of Syed Khurshid Ahmed Shah. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

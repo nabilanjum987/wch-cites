@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (sadiq-muhammad-khan-iv)",
+  "records": [
+    {
+      "local_path": "/images/personalities/sadiq-muhammad-khan-iv.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Sadiq_IV-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Bahawalpur Royal Family",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sha1": "42e1adabc43787be8a6190f09ee6dc6c70792c44",
+      "commons_title": "File:Sadiq IV-2.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Sadiq IV-2.jpg on 2026-11-08: LicenseShortName 'CC0', Artist 'Bahawalpur Royal Family' (1141x1600). Cropped to head and torso (833x1184 region of 1141x1600) and resized to 700x994, saved as WebP quality 80. Face complete: head with jewelled turban and aigrette, chin and both sides inside the frame. Commons description: Official Coronation Portrait of Sadiq IV of Bahawalpur; the same file is the Wikidata image for Sadiq Muhammad Khan IV."
+    }
+  ],
+  "notes": "Portrait of Sadiq Muhammad Khan IV. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

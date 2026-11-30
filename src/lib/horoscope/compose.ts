@@ -19,6 +19,7 @@ import {
   type PlanetPosition,
 } from '../transits';
 import { ZODIAC_SIGNS, type ZodiacSign } from '../../types/horoscope';
+import { getMoonState, moonPhaseFromElongation } from '../moon';
 
 const SIGN_NAMES = ZODIAC_SIGNS.map((s) => s.name);
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -32,10 +33,13 @@ const ordinal = (n: number) => {
 };
 const labelOf = (positions: PlanetPosition[], k: PlanetKey) => positions.find((p) => p.planet === k)?.label ?? k;
 
-// ─── Moon phase from the computed Sun-Moon elongation ────────────────────────
-// Same band thresholds as the synodic phase helper used by the Moon calendar,
-// but the elongation here comes from the engine's computed longitudes at the
-// same instant (noon UTC), so the hub and the sign pages agree by source.
+// ─── Moon phase: delegated to the site's one Moon computation ───────────────
+// The band table and the per-date phase both live in src/lib/moon.ts
+// (moonPhaseFromElongation there is the single implementation; it is
+// re-exported here so this module's existing callers keep working).
+// moonPhaseForDate reads the same getMoonState the hub, the city pages
+// and every other surface read, so the phase named in a sign's daily
+// narrative is the phase the hub shows for the same day by construction.
 
 export interface MoonPhaseInfo {
   /** Elongation / 360, 0 to 1. */
@@ -45,27 +49,11 @@ export interface MoonPhaseInfo {
   illumination: number;
 }
 
-export function moonPhaseFromElongation(elongationDeg: number): MoonPhaseInfo {
-  const fraction = ((elongationDeg % 360) + 360) % 360 / 360;
-  const illumination = Math.round((1 - Math.cos(fraction * 2 * Math.PI)) / 2 * 100);
-  let name: string;
-  let emoji: string;
-  if (fraction < 0.03 || fraction > 0.97) { name = 'New Moon'; emoji = '\u{1F311}'; }
-  else if (fraction < 0.22) { name = 'Waxing Crescent'; emoji = '\u{1F312}'; }
-  else if (fraction < 0.28) { name = 'First Quarter'; emoji = '\u{1F313}'; }
-  else if (fraction < 0.47) { name = 'Waxing Gibbous'; emoji = '\u{1F314}'; }
-  else if (fraction < 0.53) { name = 'Full Moon'; emoji = '\u{1F315}'; }
-  else if (fraction < 0.72) { name = 'Waning Gibbous'; emoji = '\u{1F316}'; }
-  else if (fraction < 0.78) { name = 'Last Quarter'; emoji = '\u{1F317}'; }
-  else { name = 'Waning Crescent'; emoji = '\u{1F318}'; }
-  return { fraction, name, emoji, illumination };
-}
+export { moonPhaseFromElongation };
 
 export function moonPhaseForDate(date: Date): MoonPhaseInfo {
-  const positions = computePositions(date);
-  const sun = positions.find((p) => p.planet === 'sun')!;
-  const moon = positions.find((p) => p.planet === 'moon')!;
-  return moonPhaseFromElongation(moon.longitude - sun.longitude);
+  const s = getMoonState(date);
+  return { fraction: s.fraction, name: s.phaseName, emoji: s.emoji, illumination: s.illumination };
 }
 
 // ─── Daily narrative composition ─────────────────────────────────────────────

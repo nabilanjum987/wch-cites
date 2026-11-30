@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   title: 'Contact WorldCityHub | WorldCityHub',
   description:
     'Report a wrong figure, suggest missing information or a new place through the WorldCityHub improvement form, every suggestion is reviewed by a human.',
-  alternates: { canonical: 'https://worldcityhub.vercel.app/contact' },
+  alternates: { canonical: 'https://worldcityhub.com/contact' },
   openGraph: {
     title: 'Contact WorldCityHub | WorldCityHub',
     description:
       'Report a wrong figure or suggest missing information through the WorldCityHub improvement form.',
-    url: 'https://worldcityhub.vercel.app/contact',
+    url: 'https://worldcityhub.com/contact',
     siteName: 'WorldCityHub',
     type: 'website',
   },

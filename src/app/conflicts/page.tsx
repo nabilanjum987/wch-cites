@@ -34,7 +34,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: 'Conflicts & Peace: Factual World Overview | WorldCityHub',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://worldcityhub.vercel.app/conflicts' },
+  alternates: { canonical: 'https://worldcityhub.com/conflicts' },
 };
 
 function fmt(n: number): string {

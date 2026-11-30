@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { findCanonicalPair } from '@/lib/compare-pairs';
 
 // P8 — the root layout cannot see a child page's route params, so the
 // request pathname is passed to server components as a request header.
@@ -24,6 +25,43 @@ import type { NextRequest } from 'next/server';
 // emits a 307 — the item specifies a 301, so the status is set
 // explicitly here.
 export function proxy(req: NextRequest) {
+  // Part E domain consolidation (8 Nov 2026): the site's canonical
+  // home is now worldcityhub.com. Any request that still arrives on
+  // the old vercel.app host is 301-redirected to the same path and
+  // query on the new domain, so every indexed or shared vercel.app
+  // URL consolidates onto its worldcityhub.com twin. This rule is
+  // the one place the old host string may appear: it is the SOURCE
+  // of the redirect, never a canonical target. It is checked before
+  // every other rule, and it cannot fire for the new domain or for
+  // localhost. The status is set explicitly because next.config's
+  // permanent:true emits a 308.
+  const requestHost = (req.headers.get('host') ?? '').split(':')[0];
+  if (requestHost === 'worldcityhub.vercel.app') {
+    const url = req.nextUrl.clone();
+    url.protocol = 'https:';
+    url.hostname = 'worldcityhub.com';
+    url.port = '';
+    return NextResponse.redirect(url, 301);
+  }
+  // Compare reversed pairs (B6): the canonical registry in
+  // lib/compare-pairs.ts publishes each pair in ONE order only. A
+  // reversed URL (e.g. /compare/karachi-vs-lahore) 301-redirects to
+  // the registry form here, because the page-level permanentRedirect
+  // helper emits a 308 and the item specifies a 301, the same reason
+  // as the B11 alias below. Pairs outside the registry fall through
+  // so the page can 404 them; forward pairs fall through to render.
+  if (req.nextUrl.pathname.startsWith('/compare/')) {
+    const slug = req.nextUrl.pathname.slice('/compare/'.length).replace(/\/$/, '');
+    const parts = slug.split('-vs-');
+    if (parts.length === 2) {
+      const resolvedPair = findCanonicalPair(parts[0], parts[1]);
+      if (resolvedPair?.reversed) {
+        const url = req.nextUrl.clone();
+        url.pathname = `/compare/${resolvedPair.pair.slug}`;
+        return NextResponse.redirect(url, 301);
+      }
+    }
+  }
   if (
     req.nextUrl.pathname === '/pakistan/islamabad/islamabad' ||
     req.nextUrl.pathname === '/pakistan/islamabad/islamabad/'

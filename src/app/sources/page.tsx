@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: 'Data Sources | WorldCityHub',
   description:
     'Where WorldCityHub data comes from: OpenWeatherMap, Aladhan, CoinGecko, World Bank, GNews, UNHCR, Open-Meteo, FRED and more, and what each source powers.',
-  alternates: { canonical: 'https://worldcityhub.vercel.app/sources' },
+  alternates: { canonical: 'https://worldcityhub.com/sources' },
   openGraph: {
     title: 'Data Sources | WorldCityHub',
     description:
       'The real public data sources behind every figure on WorldCityHub, and what each one powers.',
-    url: 'https://worldcityhub.vercel.app/sources',
+    url: 'https://worldcityhub.com/sources',
     siteName: 'WorldCityHub',
     type: 'website',
   },

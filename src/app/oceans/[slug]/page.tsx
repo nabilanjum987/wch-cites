@@ -27,7 +27,7 @@ import OceanMap from './OceanMap';
 // without a source.
 export const revalidate = 1800;
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 export function generateStaticParams() {
   return PUBLISHED_OCEANS.map((o) => ({ slug: o.slug }));

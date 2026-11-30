@@ -9,7 +9,7 @@ import { getInPreparationWonders, getPublishedWonders, getWonderLive, heroMedia,
 // no link) until the owner publishes its guide.
 export const revalidate = 1800;
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 export const metadata: Metadata = {
   title: 'Wonders of the World: Live Guides, Weather & Facts',

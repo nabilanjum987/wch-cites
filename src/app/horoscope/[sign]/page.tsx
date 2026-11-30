@@ -14,7 +14,7 @@ import { ZODIAC_SIGNS } from '@/types/horoscope';
 // never surrendered. The flank terms (Tomorrow / Weekly / Love) stay as
 // H2 sections inside SignSeoSection.
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 interface PageProps {
   params: Promise<{ sign: string }>;

@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (fatima-jinnah)",
+  "records": [
+    {
+      "local_path": "/images/personalities/fatima-jinnah.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Fazal_Ahmad_Karim_Fazli_and_Fatima_Jinnah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "SyedFazli",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sha1": "4f8d9a0aba9f74dd0afdaeffc6912310ce92761e",
+      "commons_title": "File:Fazal Ahmad Karim Fazli and Fatima Jinnah.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Fazal Ahmad Karim Fazli and Fatima Jinnah.jpg on 2026-11-08: LicenseShortName 'CC0', Artist 'SyedFazli' (1276x2144). Cropped to Fatima Jinnah head and shoulders (395x630 from the 1276x2144 magazine page scan), saved as WebP quality 80. Face complete: head with dupatta, chin and both sides inside the frame with air around the head. The printed magazine caption kept in the Commons scan names her: Mohtarama Fatima Jinnah arriving at Nishat to witness a preview of Chiragh Jalta Raha. Director Fazli is partly visible at the right edge; she is the clear subject. Halftone magazine print, so the image is grainy, but it is the only openly licensed real photograph of her on Commons (the other Commons files are museum wax figures)."
+    }
+  ],
+  "notes": "Portrait of Fatima Jinnah. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (james-abbott)",
+  "records": [
+    {
+      "local_path": "/images/personalities/james-abbott.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/General_Sir_James_Abbott_dressed_as_an_Indian_noble_by_B._Baldwin_1841.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "B. Baldwin",
+      "license": "Public domain",
+      "license_url": null,
+      "sha1": "66712823bf7e6142cb876f3fdac69abaa771b028",
+      "commons_title": "File:General Sir James Abbott dressed as an Indian noble by B. Baldwin 1841.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:General Sir James Abbott dressed as an Indian noble by B. Baldwin 1841.jpg on 2026-11-08: LicenseShortName 'Public domain', Artist 'B. Baldwin' (392x500). Kept at native 392x500 (no upscale), saved as WebP quality 80. Period watercolour portrait (1841): the head with turban, face and beard are complete inside the frame with air around. This painting is the standard portrait of Sir James Abbott."
+    }
+  ],
+  "notes": "Portrait of James Abbott. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

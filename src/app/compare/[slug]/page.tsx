@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import CompareTool from '@/components/compare/CompareTool';
 import CompareView from '@/components/compare/CompareView';
 import {
@@ -14,9 +14,11 @@ import EntityCompareView from '@/components/compare/EntityCompareView';
 // scores presented as real data. This version assembles the comparison
 // from live sources only (see src/lib/compare.ts).
 //
-// Pair routing (B6): the canonical registry in lib/compare.ts is the
-// only source of compare URLs. A reversed pair permanent-redirects to
-// its registry form; a pair outside the registry 404s.
+// Pair routing (B6): the canonical registry in lib/compare-pairs.ts
+// is the only source of compare URLs. A reversed pair never renders
+// here: src/proxy.ts 301-redirects it to its registry form first
+// (the page-level permanentRedirect helper emits a 308, and the item
+// specifies a 301). A pair outside the registry 404s.
 
 export const revalidate = 3600;
 
@@ -50,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const resolved = resolvePair(slug);
   if (!resolved) return { title: 'Compare Cities | WorldCityHub' };
   const { pair } = resolved;
-  const canonical = `https://worldcityhub.vercel.app/compare/${pair.slug}`;
+  const canonical = `https://worldcityhub.com/compare/${pair.slug}`;
   if (pair.kind === 'city') {
     const nameA = findCompareCity(pair.a)!.label;
     const nameB = findCompareCity(pair.b)!.label;
@@ -82,8 +84,7 @@ export default async function CompareSlugPage({ params }: PageProps) {
   const { slug } = await params;
   const resolved = resolvePair(slug);
   if (!resolved) notFound();
-  const { pair, reversed } = resolved;
-  if (reversed) permanentRedirect(`/compare/${pair.slug}`);
+  const { pair } = resolved;
 
   if (pair.kind !== 'city') {
     const data = await getEntityCompare(pair);

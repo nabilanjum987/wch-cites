@@ -89,7 +89,7 @@ export function generateCityMeta(props: CityMetaProps) {
     description = description.slice(0, 152).trimEnd() + '…';
   }
 
-  const canonical = `https://worldcityhub.vercel.app/${country.toLowerCase()}/${province.toLowerCase().replace(/\s+/g, '-')}/${city.toLowerCase().replace(/\s+/g, '-')}`;
+  const canonical = `https://worldcityhub.com/${country.toLowerCase()}/${province.toLowerCase().replace(/\s+/g, '-')}/${city.toLowerCase().replace(/\s+/g, '-')}`;
 
   return { title, description, canonical };
 }
@@ -229,25 +229,25 @@ export function generateCitySchema(props: CityMetaProps) {
         "@type": "ListItem",
         "position": 1,
         "name": "WorldCityHub",
-        "item": "https://worldcityhub.vercel.app"
+        "item": "https://worldcityhub.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": country,
-        "item": `https://worldcityhub.vercel.app/${country.toLowerCase()}`
+        "item": `https://worldcityhub.com/${country.toLowerCase()}`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": province,
-        "item": `https://worldcityhub.vercel.app/${country.toLowerCase()}/${province.toLowerCase().replace(/\s+/g, '-')}`
+        "item": `https://worldcityhub.com/${country.toLowerCase()}/${province.toLowerCase().replace(/\s+/g, '-')}`
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": city,
-        "item": `https://worldcityhub.vercel.app/${country.toLowerCase()}/${province.toLowerCase().replace(/\s+/g, '-')}/${city.toLowerCase().replace(/\s+/g, '-')}`
+        "item": `https://worldcityhub.com/${country.toLowerCase()}/${province.toLowerCase().replace(/\s+/g, '-')}/${city.toLowerCase().replace(/\s+/g, '-')}`
       }
     ]
   };
@@ -268,7 +268,7 @@ export function generateCitySchema(props: CityMetaProps) {
     "description": props.population
       ? `${capitalSentence(city, province, country)} A major cultural, economic, and historical centre with a population of ${props.population}.`
       : `${capitalSentence(city, province, country)} A major cultural, economic, and historical centre.`,
-    "url": `https://worldcityhub.vercel.app/${country.toLowerCase()}/${province.toLowerCase().replace(/\s+/g, '-')}/${city.toLowerCase().replace(/\s+/g, '-')}`
+    "url": `https://worldcityhub.com/${country.toLowerCase()}/${province.toLowerCase().replace(/\s+/g, '-')}/${city.toLowerCase().replace(/\s+/g, '-')}`
   };
 
   return { faqSchema, breadcrumbSchema, citySchema };

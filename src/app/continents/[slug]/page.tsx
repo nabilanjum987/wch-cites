@@ -15,7 +15,7 @@ import ContinentClocks from './ContinentClocks';
 // great capitals, computed from IANA time zones and ticked client-side.
 export const revalidate = 1800;
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 export function generateStaticParams() {
   return PUBLISHED_CONTINENTS.map((c) => ({ slug: c.slug }));

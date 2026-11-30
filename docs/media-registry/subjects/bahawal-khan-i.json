@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (bahawal-khan-i)",
+  "records": [
+    {
+      "local_path": "/images/personalities/bahawal-khan-i.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Stamp_of_Bahawalpur_-_1947_-_Colnect_299923_-_Amir_Muhammad_Bahawal_Khan_I_Abbasi.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Post of Bahawalpur",
+      "license": "Public domain",
+      "license_url": null,
+      "sha1": "b11ef2ef649fc1875aac58ddd7dd0cc972f87313",
+      "commons_title": "File:Stamp of Bahawalpur - 1947 - Colnect 299923 - Amir Muhammad Bahawal Khan I Abbasi.jpeg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Stamp of Bahawalpur - 1947 - Colnect 299923 - Amir Muhammad Bahawal Khan I Abbasi.jpeg on 2026-11-08: LicenseShortName 'Public domain', Artist 'Post of Bahawalpur' (847x1024). Cropped from the full stamp scan to the portrait medallion (543x686 from 847x1024), saved as WebP quality 80. Engraved profile portrait printed on the stamp, captioned on the stamp itself AMIR MUHAMMAD BAHAWAL KHAN I ABBASI 1746-1946. The head (turban, face in profile, beard) is complete inside the stamp medallion. No contemporary likeness of Bahawal Khan I (died 1749) exists; this 1946 to 1947 Bahawalpur state stamp portrait is the official traditional depiction of him."
+    }
+  ],
+  "notes": "Portrait of Bahawal Khan I. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

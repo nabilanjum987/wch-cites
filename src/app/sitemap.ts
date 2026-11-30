@@ -7,7 +7,7 @@ import { CANONICAL_PAIRS } from '@/lib/compare'
 // after the underlying data changed.
 export const dynamic = 'force-dynamic'
 
-const baseUrl = 'https://worldcityhub.vercel.app'
+const baseUrl = 'https://worldcityhub.com'
 
 // Cities with full, real content today. Every other city route renders a
 // "Coming Soon" placeholder and must NOT be in the sitemap until it has

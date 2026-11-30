@@ -14,7 +14,7 @@ import { hubBreadcrumbJsonLd, hubWebPageJsonLd } from '@/lib/seo/hub';
 // record, which is printed under the card photo. Hub and detail page
 // therefore agree about which places exist and who made each photo.
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 const TITLE = 'Famous Places in Lahore | WorldCityHub';
 const DESCRIPTION =

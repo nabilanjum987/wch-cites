@@ -10,7 +10,7 @@ import { getHubOceans, getOceanLive, oceanHero, seaStateLabel } from '@/lib/ocea
 // before linking). No ocean is listed without a link.
 export const revalidate = 1800;
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 export const metadata: Metadata = {
   title: 'Oceans of the World: Live Waves, Weather & Facts',

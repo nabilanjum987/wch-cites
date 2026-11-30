@@ -5,32 +5,19 @@ import type {
 } from '../../types/horoscope';
 import { ZODIAC_SIGNS, CHINESE_ANIMALS, CHINESE_ELEMENT_COLORS } from '../../types/horoscope';
 import { deriveDaily, SIGN_RULERS, computePositions } from '../transits';
+import { getMoonState } from '../moon';
 import { composeDailyNarrative, computeWeekly, computeMonthly, computeYearly, moonPhaseForDate, sunSignForDate } from '../horoscope/compose';
 
-// ─── moon phase calculation (astronomical approximation) ─────────────────────
+// ─── moon phase: delegated to the site's one Moon computation ────────────────
+// This module used to carry its own mean-synodic epoch counter (new moon
+// of 2000-01-06 plus a fixed synodic month), which drifted away from the
+// computed engine and gave the city pages a different illumination from
+// the horoscope hub on the same day. It now reads src/lib/moon.ts, the
+// same getMoonState every other surface reads.
 
 function getMoonPhaseForDate(date: Date): { phase: number; illumination: number; phase_name: string; emoji: string } {
-  const knownNewMoon = new Date('2000-01-06T18:14:00Z');
-  const synodicMonth = 29.53058867;
-  const daysSinceNew = (date.getTime() - knownNewMoon.getTime()) / 86400000;
-  const cycles = daysSinceNew / synodicMonth;
-  const phase = cycles - Math.floor(cycles);
-
-  const illumination = Math.round((1 - Math.cos(phase * 2 * Math.PI)) / 2 * 100);
-
-  let phase_name: string;
-  let emoji: string;
-
-  if (phase < 0.03 || phase > 0.97) { phase_name = 'New Moon'; emoji = '\uD83C\uDF11'; }
-  else if (phase < 0.22) { phase_name = 'Waxing Crescent'; emoji = '\uD83C\uDF12'; }
-  else if (phase < 0.28) { phase_name = 'First Quarter'; emoji = '\uD83C\uDF13'; }
-  else if (phase < 0.47) { phase_name = 'Waxing Gibbous'; emoji = '\uD83C\uDF14'; }
-  else if (phase < 0.53) { phase_name = 'Full Moon'; emoji = '\uD83C\uDF15'; }
-  else if (phase < 0.72) { phase_name = 'Waning Gibbous'; emoji = '\uD83C\uDF16'; }
-  else if (phase < 0.78) { phase_name = 'Last Quarter'; emoji = '\uD83C\uDF17'; }
-  else { phase_name = 'Waning Crescent'; emoji = '\uD83C\uDF18'; }
-
-  return { phase, illumination, phase_name, emoji };
+  const s = getMoonState(date);
+  return { phase: s.fraction, illumination: s.illumination, phase_name: s.phaseName, emoji: s.emoji };
 }
 
 export function getMoonPhase() {
@@ -73,8 +60,7 @@ export function getCurrentSunSign(): { sign: ZodiacSign; transitionDate: string 
 // ─── moon zodiac sign (simplified approximation) ─────────────────────────────
 
 export function getMoonSign(date: Date = new Date()): ZodiacSign {
-  const moon = computePositions(date).find(p => p.planet === 'moon')!;
-  return moon.signKey as ZodiacSign;
+  return getMoonState(date).signKey as ZodiacSign;
 }
 
 // ─── visible constellation tonight ───────────────────────────────────────────
@@ -137,17 +123,18 @@ export function getUpcomingSkyEvents(): SkyEventData[] {
 // ─── fetch sky right now ─────────────────────────────────────────────────────
 
 export function fetchSkyRightNow(): SkyRightNowData {
-  // Sun and Moon signs come from the same computed engine (Schlyter
-  // Keplerian positions, noon UTC) as the sign pages' transit tables, so
-  // the hub and the sign pages always agree on the same day. The Moon
-  // phase label comes from the computed Sun-Moon elongation via the same
-  // function the Moon calendar uses.
+  // The Moon's sign, phase and illumination all come from the site's one
+  // Moon computation (src/lib/moon.ts, getMoonState), the same call the
+  // sign pages, the Moon calendar and the city pages make, so the hub
+  // and every other surface agree on the same day. The Sun sign still
+  // comes from the same computePositions call the transit tables use,
+  // and getMoonState reads its Moon longitude from that same engine, so
+  // the two cannot drift apart either.
   const positions = computePositions(new Date());
   const sun = positions.find(p => p.planet === 'sun')!;
-  const moon = positions.find(p => p.planet === 'moon')!;
-  const moonPhase = moonPhaseForDate(new Date());
+  const moonState = getMoonState(new Date());
   const sunSign = sun.signKey as ZodiacSign;
-  const moonSign = moon.signKey as ZodiacSign;
+  const moonSign = moonState.signKey as ZodiacSign;
 
   // Next Sun sign change, found by scanning the engine forward.
   let transitionDate = '';
@@ -162,11 +149,11 @@ export function fetchSkyRightNow(): SkyRightNowData {
 
   return {
     moon: {
-      phase: moonPhase.fraction,
-      illumination: moonPhase.illumination,
-      phase_name: moonPhase.name,
+      phase: moonState.fraction,
+      illumination: moonState.illumination,
+      phase_name: moonState.phaseName,
       moon_sign: moonSign,
-      emoji: moonPhase.emoji,
+      emoji: moonState.emoji,
     },
     sun_sign: sunSign,
     sun_sign_transition_date: transitionDate,

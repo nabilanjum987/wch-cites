@@ -9,7 +9,7 @@ const DESCRIPTION = 'Know a city or country better than we do? Suggest a correct
 export const metadata: Metadata = {
   title: 'Improve a City or Country Page | WorldCityHub',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://worldcityhub.vercel.app/improve' },
+  alternates: { canonical: 'https://worldcityhub.com/improve' },
 };
 
 export default function ImprovePage() {

@@ -13,12 +13,12 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'World Rates: Gold, Crypto & Currencies | WorldCityHub',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://worldcityhub.vercel.app/rates' },
+  alternates: { canonical: 'https://worldcityhub.com/rates' },
   openGraph: {
     title: 'World Rates: Gold, Crypto & Currencies | WorldCityHub',
     description:
       'Live world rates: gold, crypto, oil and currency exchange rates for every country and city.',
-    url: 'https://worldcityhub.vercel.app/rates',
+    url: 'https://worldcityhub.com/rates',
     siteName: 'WorldCityHub',
     type: 'website',
   },

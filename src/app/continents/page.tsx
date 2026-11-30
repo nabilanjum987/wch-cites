@@ -8,7 +8,7 @@ import { CONTINENT_CARDS, CONTINENT_CARD_CREDITS, PUBLISHED_CONTINENTS } from '@
 // links. The rest render as plain cards marked "Guide in preparation"
 // (Link Law: never link to a shell). When a continent's record is
 // completed and published, its card becomes a link automatically.
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 export const metadata: Metadata = {
   title: 'Continents of the World | Asia Guide Live | WorldCityHub',

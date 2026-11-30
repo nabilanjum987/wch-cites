@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${cityName} Events: Things to Do | WorldCityHub`,
     description: `Discover events in ${cityName}, ${countryName}. Sports, music, culture, food festivals, religious events, conferences and more, from local to global.`,
-    alternates: { canonical: `https://worldcityhub.vercel.app/${country}/${province}/${city}/events` },
+    alternates: { canonical: `https://worldcityhub.com/${country}/${province}/${city}/events` },
   };
 }
 

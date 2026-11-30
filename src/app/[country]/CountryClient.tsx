@@ -508,6 +508,19 @@ const FOOD_PHOTOS: Record<string, string> = {
   Nihari: '/images/country-pakistan/food-nihari.webp',
   'Halwa Puri': '/images/country-pakistan/food-halwa-puri.webp',
   Karahi: '/images/country-pakistan/food-karahi.webp',
+  // Phase 2 (2026-11-08): India and USA cards get the same photo
+  // standard; records in docs/media-registry/subjects/foods-phase2.json.
+  // India also has a "Biryani" card, so its photo is keyed by country
+  // code to keep the two biryanis apart (see the lookup in the foods
+  // section render).
+  'IN:Biryani': '/images/foods/india-biryani.webp',
+  'Butter Chicken': '/images/foods/butter-chicken.webp',
+  'Masala Dosa': '/images/foods/masala-dosa.webp',
+  Samosa: '/images/foods/samosa.webp',
+  Hamburger: '/images/foods/hamburger.webp',
+  'BBQ Ribs': '/images/foods/bbq-ribs.webp',
+  'Apple Pie': '/images/foods/apple-pie.webp',
+  'Clam Chowder': '/images/foods/clam-chowder.webp',
 };
 
 // Credits for the food photos; each licence was verified via the
@@ -523,6 +536,14 @@ const FOOD_PHOTO_CREDITS: Record<string, string> = {
   Nihari: 'Sidheeq · CC BY-SA 4.0, via Wikimedia Commons',
   'Halwa Puri': 'Robin Crusoe · CC BY-SA 4.0, via Wikimedia Commons',
   Karahi: 'Kskhh · CC BY-SA 4.0, via Wikimedia Commons',
+  'IN:Biryani': 'Sumit Surai · CC BY-SA 4.0, via Wikimedia Commons',
+  'Butter Chicken': 'stu_spivack · CC BY-SA 2.0, via Wikimedia Commons',
+  'Masala Dosa': 'Marajozkee · CC BY-SA 4.0, via Wikimedia Commons',
+  Samosa: 'Ryan Snyder · CC BY 2.0, via Wikimedia Commons',
+  Hamburger: 'Len Rizzi · Public domain, via Wikimedia Commons',
+  'BBQ Ribs': 'Willis Lam · CC BY-SA 2.0, via Wikimedia Commons',
+  'Apple Pie': 'Shisma · CC BY 4.0, via Wikimedia Commons',
+  'Clam Chowder': 'Jon Sullivan · Public domain, via Wikimedia Commons',
 };
 
 const RESOURCE_PHOTOS: Record<string, string> = {
@@ -1551,7 +1572,10 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {foods.map(food => {
-                const photo = FOOD_PHOTOS[food.name];
+                // A country-scoped key (e.g. "IN:Biryani") wins over the
+                // plain dish name when the two countries share a dish.
+                const photo = FOOD_PHOTOS[`${country.code}:${food.name}`] || FOOD_PHOTOS[food.name];
+                const photoCredit = FOOD_PHOTO_CREDITS[`${country.code}:${food.name}`] || FOOD_PHOTO_CREDITS[food.name];
                 return (
                   <div key={food.name} className="rounded-2xl border overflow-hidden"
                     style={{ backgroundColor: cardBg, borderColor: `${accent}25` }}>
@@ -1560,9 +1584,9 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                         <img loading="lazy" decoding="async" src={photo} alt={food.name} className="w-full h-full object-cover" />
                       </div>
                     )}
-                    {photo && FOOD_PHOTO_CREDITS[food.name] && (
+                    {photo && photoCredit && (
                       <div className="px-5 pt-2 text-[10px] text-gray-500">
-                        Photo: {FOOD_PHOTO_CREDITS[food.name]}
+                        Photo: {photoCredit}
                       </div>
                     )}
                     <div className="p-5">

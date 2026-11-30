@@ -17,7 +17,7 @@ import {
 // can never disagree about who exists.
 export const revalidate = 1800;
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 export const metadata: Metadata = {
   title: 'Famous Personalities of Pakistan | WorldCityHub',

@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (younis-khan)",
+  "records": [
+    {
+      "local_path": "/images/personalities/younis-khan.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Younus_Khan_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Harrias",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sha1": "08076c2ea1cfdce48af59da9d22627c644271132",
+      "commons_title": "File:Younus Khan 2010.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Younus Khan 2010.jpg on 2026-11-08: LicenseShortName 'CC BY-SA 3.0', Artist 'Harrias' (393x463). Kept at native 393x463 (no upscale), saved as WebP quality 80. Face complete: head with cap, chin and both sides inside the frame with air around the head; playing for Surrey in 2010."
+    }
+  ],
+  "notes": "Portrait of Younis Khan. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

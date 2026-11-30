@@ -449,7 +449,7 @@ export interface NearbyCityWeather {
   name: string;
   slug: string;
   temp: number;
-  aqi: number;
+  aqi: number | null;
   rain: number;
   condition: string;
   distance: number;

@@ -27,6 +27,31 @@ export const HIJRI_MONTHS = [
   { en: 'Dhu al-Hijjah', ar: 'ذو الحجة', days: 29 },
 ];
 
+/**
+ * Hijri label for a Gregorian YYYY-MM-DD, composed exactly as
+ * src/lib/calendar.ts hijriLabel does (Intl islamic parts + the
+ * HIJRI_MONTHS names above). One composition for every surface, so
+ * the whole site always shows ONE Hijri calendar. (8 Nov 2026: the
+ * My City panel previously read Aladhan's own Hijri conversion,
+ * which can sit a day apart from the Intl islamic calendar the rest
+ * of the site uses, so the home page showed two different dates.)
+ */
+export function hijriFromGregorian(yyyyMmDd: string): string {
+  const d = new Date(`${yyyyMmDd}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-u-ca-islamic', {
+    day: 'numeric',
+    month: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).formatToParts(d);
+  const day = parts.find((p) => p.type === 'day')?.value ?? '';
+  const monthNum = Number(parts.find((p) => p.type === 'month')?.value ?? 0);
+  const year = (parts.find((p) => p.type === 'year')?.value ?? '').replace(/[^0-9]/g, '');
+  const month = HIJRI_MONTHS[monthNum - 1]?.en ?? '';
+  return `${day} ${month} ${year} AH`;
+}
+
 export const ISLAMIC_EVENTS_2025 = [
   { name: 'Eid ul-Fitr', nameAr: 'عيد الفطر', hijriDate: '1 Shawwal 1446', gregorian: '2025-03-30', type: 'eid' },
   { name: 'Eid ul-Adha', nameAr: 'عيد الأضحى', hijriDate: '10 Dhu al-Hijjah 1446', gregorian: '2025-06-07', type: 'eid' },

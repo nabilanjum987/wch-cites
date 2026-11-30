@@ -18,7 +18,7 @@ import { getApprovedEvents, WCH_EVENT_CATEGORIES, type WchEvent } from '@/lib/ev
 // pages and the submission page. Nothing is listed here that the data
 // layer did not return.
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 const TITLE = 'Events in Pakistan | WorldCityHub';
 const DESCRIPTION =

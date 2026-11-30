@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (sadiq-muhammad-khan-v)",
+  "records": [
+    {
+      "local_path": "/images/personalities/sadiq-muhammad-khan-v.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Sadeq_Mohammad_Khan_%286282373533%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "IWM Collections from London/Duxford/Manchester, United Kingdom",
+      "license": "Public domain",
+      "license_url": null,
+      "sha1": "f73c11d53c9506c5598fb0305dfa3090016f47fe",
+      "commons_title": "File:Sadeq Mohammad Khan (6282373533).jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Sadeq Mohammad Khan (6282373533).jpg on 2026-11-08: LicenseShortName 'Public domain', Artist 'IWM Collections from London/Duxford/Manchester, United Kingdom' (573x800). Kept at native 573x800 (no upscale), saved as WebP quality 80. Face complete: head with turban and feather, chin and both sides inside the frame with air around. Commons description: The Nawab of Bahawalpur, aged 11, in 1915; Sadeq Mohammad Khan was born at Derawar in 1904 and became Nawab on his father death. So the portrait shows Sadiq Muhammad Khan V as a boy of 11."
+    }
+  ],
+  "notes": "Portrait of Sadiq Muhammad Khan V. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

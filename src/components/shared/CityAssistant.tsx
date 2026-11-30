@@ -20,6 +20,14 @@
 // its host page does not carry.
 
 import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+
+// Billi the mascot (8 Nov 2026): the assistant's face and launcher
+// companion. Loaded lazily as its own client chunk after first paint.
+// Clicking Billi dispatches the same 'wch:open-assistant' event this
+// file already listens for, so the panel opens exactly as it does
+// from the launcher. Nothing about the bot itself changes.
+const BilliMascot = dynamic(() => import('@/components/mascot/Mascot'), { ssr: false });
 
 export interface AssistantPrayerTimes {
   Fajr?: string;
@@ -323,6 +331,9 @@ export default function CityAssistant({ snapshot }: { snapshot: AssistantSnapsho
   };
 
   const flag = flagEmoji(snapshot.countryCode);
+  // A city page's basePath is /country/province/city (3 segments);
+  // country, province and homepage snapshots carry fewer.
+  const isCityPage = snapshot.basePath.split('/').filter(Boolean).length >= 3;
 
   return (
     <>
@@ -425,6 +436,11 @@ export default function CityAssistant({ snapshot }: { snapshot: AssistantSnapsho
           </form>
         </div>
       )}
+
+      {/* Billi the mascot: walks the screen once per session, then
+          sits beside the launcher above. Pure companion, the chat it
+          opens is the panel rendered by this same component. */}
+      <BilliMascot scopeName={snapshot.scopeName} cityPage={isCityPage} />
     </>
   );
 }

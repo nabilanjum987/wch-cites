@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (abdul-qadeer-khan)",
+  "records": [
+    {
+      "local_path": "/images/personalities/abdul-qadeer-khan.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Abdul_Qadeer_Khan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Waiza Rafique",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "9a4b9e697284a96a8ce3f53e0f9622a4f8f785a7",
+      "commons_title": "File:Abdul Qadeer Khan.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Abdul Qadeer Khan.jpg on 2026-11-08: LicenseShortName 'CC BY-SA 4.0', Artist 'Waiza Rafique' (356x360). Kept at native 356x360 (no upscale), saved as WebP quality 80. Face complete: full head of hair, chin and both sides inside the frame with air around the head; partial faces of two other people sit at the far left and right edges, the subject is centred and unambiguous."
+    }
+  ],
+  "notes": "Portrait of Abdul Qadeer Khan. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

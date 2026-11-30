@@ -20,12 +20,12 @@ export const metadata: Metadata = {
   title: 'WorldCityHub · Every City, Live: Weather, Prayer & Rates',
   description:
     'Every city, live: real weather, prayer times, gold and currency rates, news and events for cities worldwide, starting with Pakistan, free forever.',
-  alternates: { canonical: 'https://worldcityhub.vercel.app/' },
+  alternates: { canonical: 'https://worldcityhub.com/' },
   openGraph: {
     title: 'WorldCityHub · Every City, Live: Weather, Prayer & Rates',
     description:
       'Real weather, prayer times, rates, news and events for cities worldwide, free forever.',
-    url: 'https://worldcityhub.vercel.app/',
+    url: 'https://worldcityhub.com/',
     siteName: 'WorldCityHub',
     type: 'website',
   },
@@ -46,19 +46,19 @@ const HOME_JSON_LD = {
     {
       '@type': 'Organization',
       name: 'WorldCityHub',
-      url: 'https://worldcityhub.vercel.app',
+      url: 'https://worldcityhub.com',
       description:
         'Every city, live: real weather, prayer times, gold and currency rates, news and events for cities worldwide, starting with Pakistan, free forever.',
     },
     {
       '@type': 'WebSite',
       name: 'WorldCityHub',
-      url: 'https://worldcityhub.vercel.app',
+      url: 'https://worldcityhub.com',
       inLanguage: 'en',
       publisher: {
         '@type': 'Organization',
         name: 'WorldCityHub',
-        url: 'https://worldcityhub.vercel.app',
+        url: 'https://worldcityhub.com',
       },
     },
   ],

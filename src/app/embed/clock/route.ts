@@ -11,7 +11,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getClock } from '@/components/clocks/clock-data';
 import { getDesign, ownDesignFor } from '@/components/clocks/designs';
 
-const SITE = 'https://worldcityhub.vercel.app';
+const SITE = 'https://worldcityhub.com';
 
 function page(title: string, body: string, status = 200) {
   const html = `<!doctype html>
@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
         <p style="font-size:13px;color:rgba(255,255,255,.65);max-width:260px">
           This free clock widget needs a city. Build yours in a few seconds on WorldCityHub.
         </p>
-        <div class="brand">Free clock by <a href="${SITE}/clock-widgets" target="_blank" rel="noopener">WorldCityHub</a> · worldcityhub.vercel.app</div>
+        <div class="brand">Free clock by <a href="${SITE}/clock-widgets" target="_blank" rel="noopener">WorldCityHub</a> · worldcityhub.com</div>
       </div></div>`,
       404,
     );
@@ -97,7 +97,7 @@ export async function GET(req: NextRequest) {
     <div class="country">${clock.country}</div>
     <div class="time" id="time">--:--</div>
     <div class="date" id="date"></div>
-    <div class="brand">Live clock by <a href="${SITE}" target="_blank" rel="noopener">WorldCityHub</a> · worldcityhub.vercel.app</div>
+    <div class="brand">Live clock by <a href="${SITE}" target="_blank" rel="noopener">WorldCityHub</a> · worldcityhub.com</div>
   </div>
 </div>
 <script>

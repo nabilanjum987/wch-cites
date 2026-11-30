@@ -71,7 +71,7 @@ export interface CalendarYearData {
   hasHolidayData: boolean;
 }
 
-export const SITE_BASE = 'https://worldcityhub.vercel.app';
+export const SITE_BASE = 'https://worldcityhub.com';
 
 // Same treatment the events hub applies to database text: no em dashes
 // in rendered copy (owner rule G1).
@@ -240,7 +240,7 @@ export function buildCalendarIcs(data: CalendarYearData, calendarUrl: string): s
       e.sourceName ? `Source: ${e.sourceName}` : '',
     ].filter(Boolean);
     lines.push('BEGIN:VEVENT');
-    lines.push(`UID:${e.id}@worldcityhub.vercel.app`);
+    lines.push(`UID:${e.id}@worldcityhub.com`);
     lines.push(`DTSTAMP:${stamp}`);
     if (e.kind === 'holiday') {
       lines.push(`DTSTART;VALUE=DATE:${basicDate(e.date)}`);

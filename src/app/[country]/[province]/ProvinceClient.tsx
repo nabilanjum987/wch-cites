@@ -73,7 +73,7 @@ interface Division { name: string; slug: string; districts: string[]; }
 interface Industry { name: string; icon: string; description: string; city: string; }
 interface Product { name: string; emoji: string; category: string; origin: string; }
 interface Landmark { name: string; city: string; era: string; unesco: boolean; image: string | null; credit?: string; alt?: string; }
-interface Food { name: string; emoji: string; description: string; origin: string; }
+interface Food { name: string; emoji: string; description: string; origin: string; image?: string; alt?: string; credit?: string; }
 interface Resource { name: string; icon: string; rank: string; description: string; }
 interface Emergency { label: string; number: string; color: string; }
 interface OtherProvince { name: string; slug: string; tagline: string; }
@@ -348,28 +348,36 @@ const LANDMARKS: Record<string, Landmark[]> = {
 const FOODS: Record<string, Food[]> = {
   'islamabad-capital-territory': [
     { name: 'Savour Pulao', emoji: '🍚', description: 'The city\'s signature pulao kabab with raita and salad, an Islamabad institution.', origin: 'Islamabad' },
-    { name: 'Kabab & Tikka', emoji: '🍢', description: 'Charcoal-grilled kababs and tikkas at the Jinnah Super and F-7 food streets.', origin: 'Islamabad' },
-    { name: 'Saidpur Village Dining', emoji: '🍽️', description: 'Traditional and continental restaurants in a restored village at the foot of the Margalla Hills.', origin: 'Saidpur, Islamabad' },
+    { name: 'Kabab & Tikka', emoji: '🍢', description: 'Charcoal-grilled kababs and tikkas at the Jinnah Super and F-7 food streets.', origin: 'Islamabad', image: '/images/foods/kabab-tikka.webp', alt: 'Seekh kebabs grilling over an open charcoal fire', credit: 'Photo: Sumitmalhotra · CC BY-SA 4.0' },
+    { name: 'Saidpur Village Dining', emoji: '🍽️', description: 'Traditional and continental restaurants in a restored village at the foot of the Margalla Hills.', origin: 'Saidpur, Islamabad', image: '/images/foods/saidpur-village.webp', alt: 'The restored Saidpur Village lane with its temple, at the foot of the Margalla Hills', credit: 'Photo: Shikari7 · CC BY-SA 3.0' },
   ],
+  // Photo standard (owner rulebook G3/G5, applied to Punjab foods
+  // 2026-11-08, extended the same day to Islamabad Capital Territory,
+  // Sindh and Khyber Pakhtunkhwa): a dish with a real, licence-verified
+  // photo of itself renders the photo with its credit BELOW it; records
+  // live in docs/media-registry/subjects/punjab-foods.json and
+  // docs/media-registry/subjects/foods-phase2.json. A dish without a
+  // verified photo keeps the emoji marker for now: a missing photo is
+  // honest, a wrong photo is not.
   punjab: [
-    { name: 'Saag & Makki di Roti', emoji: '🥬', description: 'Mustard greens slow-cooked with butter, served with corn flatbread: the soul of Punjab.', origin: 'Province-wide' },
-    { name: 'Lahori Chargha', emoji: '🍗', description: 'Whole chicken marinated overnight in spices, steamed then deep-fried. A Lahore legend.', origin: 'Lahore' },
-    { name: 'Paye', emoji: '🥣', description: 'Slow-cooked trotters simmered overnight: the definitive Punjab breakfast for cold mornings.', origin: 'Province-wide' },
-    { name: 'Sohan Halwa', emoji: '🍮', description: 'Multan\'s famous dense sweet made with wheat starch, sugar, ghee and saffron.', origin: 'Multan' },
-    { name: 'Lassi', emoji: '🥛', description: 'Thick churned yoghurt, sweet or salted, served in a clay pot. Punjab in a glass.', origin: 'Province-wide' },
-    { name: 'Chaunsa Mango', emoji: '🥭', description: 'The king of mangoes. Grown in Multan, eaten across Pakistan every summer.', origin: 'Multan' },
+    { name: 'Saag & Makki di Roti', emoji: '🥬', description: 'Mustard greens slow-cooked with butter, served with corn flatbread: the soul of Punjab.', origin: 'Province-wide', image: '/images/foods/saag-makki-di-roti.webp', alt: 'A bowl of sarson ka saag topped with white butter, served with a makki di roti', credit: 'Photo: Barthateslisa · CC BY-SA 4.0' },
+    { name: 'Lahori Chargha', emoji: '🍗', description: 'Whole chicken marinated overnight in spices, steamed then deep-fried. A Lahore legend.', origin: 'Lahore', image: '/images/foods/lahori-chargha.webp', alt: 'A whole chicken coated in red Lahori chargha marinade in a steel plate', credit: 'Photo: Miansari66 · CC0' },
+    { name: 'Paye', emoji: '🥣', description: 'Slow-cooked trotters simmered overnight: the definitive Punjab breakfast for cold mornings.', origin: 'Province-wide', image: '/images/foods/paye.webp', alt: 'A bowl of paye, trotters simmered in a rich spiced gravy', credit: 'Photo: Miansari66 · Public domain' },
+    { name: 'Sohan Halwa', emoji: '🍮', description: 'Multan\'s famous dense sweet made with wheat starch, sugar, ghee and saffron.', origin: 'Multan', image: '/images/foods/sohan-halwa.webp', alt: 'A round disc of Multani sohan halwa studded with walnuts', credit: 'Photo: Miansari66 · Public domain' },
+    { name: 'Lassi', emoji: '🥛', description: 'Thick churned yoghurt, sweet or salted, served in a clay pot. Punjab in a glass.', origin: 'Province-wide', image: '/images/foods/lassi.webp', alt: 'Thick lassi served in a clay pot with a wooden spoon', credit: 'Photo: Ravi Dwivedi · CC BY-SA 4.0' },
+    { name: 'Chaunsa Mango', emoji: '🥭', description: 'The king of mangoes. Grown in Multan, eaten across Pakistan every summer.', origin: 'Multan', image: '/images/foods/chaunsa-mango.webp', alt: 'Five ripe golden Chaunsa mangoes in a woven basket', credit: 'Photo: Jahanzaib Zai · CC BY-SA 3.0' },
   ],
   sindh: [
-    { name: 'Sindhi Biryani', emoji: '🍛', description: 'Spicier than other styles, with potatoes and dried plums in the rice, distinctly Sindhi.', origin: 'Karachi' },
-    { name: 'Seyal Maani', emoji: '🥘', description: 'Stale flatbread cooked with spiced gravy, a beloved Sindhi comfort dish.', origin: 'Province-wide' },
-    { name: 'Sindhi Curry', emoji: '🍲', description: 'Gram flour and tamarind-based curry with mixed vegetables, a Sindhi signature.', origin: 'Province-wide' },
-    { name: 'Palla Fish', emoji: '🐟', description: 'Hilsa fish from the Indus, a delicacy that only runs for two months a year.', origin: 'Indus River' },
+    { name: 'Sindhi Biryani', emoji: '🍛', description: 'Spicier than other styles, with potatoes and dried plums in the rice, distinctly Sindhi.', origin: 'Karachi', image: '/images/foods/sindhi-biryani.webp', alt: 'A platter of Sindhi chicken biryani with potatoes, served on an ajrak-pattern cloth', credit: 'Photo: Miansari66 · Public domain' },
+    { name: 'Sindhi Sai Bhaji', emoji: '🥬', description: 'Spinach and chana dal cooked with mixed vegetables, the green signature of Sindhi home kitchens, served with rice.', origin: 'Province-wide', image: '/images/foods/sindhi-sai-bhaji.webp', alt: 'A bowl of green Sindhi sai bhaji with its tempering of dried chillies and garlic, beside a Sindhi topi', credit: 'Photo: Miansari66 · Public domain' },
+    { name: 'Sindhi Curry', emoji: '🍲', description: 'Gram flour and tamarind-based curry with mixed vegetables, a Sindhi signature.', origin: 'Province-wide', image: '/images/foods/sindhi-curry.webp', alt: 'A bowl of Sindhi kadhi, mixed vegetables in a gram flour and tamarind curry', credit: 'Photo: Miansari66 · CC0' },
+    { name: 'Palla Fish', emoji: '🐟', description: 'Hilsa fish from the Indus, a delicacy that only runs for two months a year.', origin: 'Indus River', image: '/images/foods/palla-fish.webp', alt: 'Four whole hilsa (palla) fish laid out on a tray', credit: 'Photo: Zaheed Sarwer Khan · CC BY 4.0' },
   ],
   'khyber-pakhtunkhwa': [
-    { name: 'Chapli Kebab', emoji: '🥩', description: 'Flat spiced minced meat patty grilled over open flame. Peshawar\'s gift to the world.', origin: 'Peshawar' },
-    { name: 'Kabuli Pulao', emoji: '🍚', description: 'Fragrant rice cooked with lamb, carrots, raisins and spices, a Frontier classic.', origin: 'Peshawar' },
-    { name: 'Karahi Gosht', emoji: '🍳', description: 'Lamb or beef cooked in a wok with tomatoes, ginger and green chillies, KPK style.', origin: 'Province-wide' },
-    { name: 'Shahi Tukray', emoji: '🍞', description: 'Fried bread soaked in sweet condensed milk, a royal dessert from the Frontier.', origin: 'Peshawar' },
+    { name: 'Chapli Kebab', emoji: '🥩', description: 'Flat spiced minced meat patty grilled over open flame. Peshawar\'s gift to the world.', origin: 'Peshawar', image: '/images/foods/chapli-kebab.webp', alt: 'Chapli kebabs, flat spiced minced meat patties with tomato, served on a plate', credit: 'Photo: Murcotipton · CC BY-SA 3.0' },
+    { name: 'Kabuli Pulao', emoji: '🍚', description: 'Fragrant rice cooked with lamb, carrots, raisins and spices, a Frontier classic.', origin: 'Peshawar', image: '/images/foods/kabuli-pulao.webp', alt: 'A platter of Kabuli pulao topped with caramelised carrots, raisins and slivered almonds', credit: 'Photo: Artacoana · Public domain' },
+    { name: 'Karahi Gosht', emoji: '🍳', description: 'Lamb or beef cooked in a wok with tomatoes, ginger and green chillies, KPK style.', origin: 'Province-wide', image: '/images/foods/karahi-gosht.webp', alt: 'Mutton karahi served in a karahi with green chillies and ginger', credit: 'Photo: Miansari66 · CC0' },
+    { name: 'Shahi Tukray', emoji: '🍞', description: 'Fried bread soaked in sweet condensed milk, a royal dessert from the Frontier.', origin: 'Peshawar', image: '/images/foods/shahi-tukray.webp', alt: 'Shahi tukray, fried bread in sweetened milk with almonds, pistachios and silver leaf', credit: 'Photo: Miansari66 · CC0' },
   ],
 };
 
@@ -1391,12 +1399,26 @@ export default function ProvincePage({ wbCountryPopulation, live }: { wbCountryP
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {foods.map(food => (
-              <div key={food.name} className="rounded-2xl p-5 border"
+              <div key={food.name} className={`rounded-2xl border ${food.image ? 'overflow-hidden' : 'p-5'}`}
                 style={{ backgroundColor: cardBg, borderColor: `${accent}25` }}>
-                <div className="text-4xl mb-3">{food.emoji}</div>
-                <div className="text-white font-semibold mb-1">{food.name}</div>
-                <div className="text-xs mb-2" style={{ color: accent }}>{food.origin}</div>
-                <div className="text-gray-400 text-xs leading-relaxed">{food.description}</div>
+                {food.image ? (
+                  <>
+                    <img loading="lazy" decoding="async" src={food.image} alt={food.alt || food.name} className="w-full h-44 object-cover" />
+                    <div className="p-5">
+                      <div className="text-white font-semibold mb-1">{food.name}</div>
+                      <div className="text-xs mb-2" style={{ color: accent }}>{food.origin}</div>
+                      <div className="text-gray-400 text-xs leading-relaxed">{food.description}</div>
+                      {food.credit && <div className="text-gray-500 text-[11px] mt-2">{food.credit}</div>}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-4xl mb-3">{food.emoji}</div>
+                    <div className="text-white font-semibold mb-1">{food.name}</div>
+                    <div className="text-xs mb-2" style={{ color: accent }}>{food.origin}</div>
+                    <div className="text-gray-400 text-xs leading-relaxed">{food.description}</div>
+                  </>
+                )}
               </div>
             ))}
           </div>

@@ -136,15 +136,15 @@ export default function CompareView({ a, b }: { a: CityCompareData; b: CityCompa
   }
 
   const pairSlug = `${a.ref.citySlug}-vs-${b.ref.citySlug}`;
-  const pairUrl = `https://worldcityhub.vercel.app/compare/${pairSlug}`;
+  const pairUrl = `https://worldcityhub.com/compare/${pairSlug}`;
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'WorldCityHub', item: 'https://worldcityhub.vercel.app/' },
-          { '@type': 'ListItem', position: 2, name: 'Compare Cities', item: 'https://worldcityhub.vercel.app/compare' },
+          { '@type': 'ListItem', position: 1, name: 'WorldCityHub', item: 'https://worldcityhub.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Compare Cities', item: 'https://worldcityhub.com/compare' },
           { '@type': 'ListItem', position: 3, name: `${nameA} vs ${nameB}`, item: pairUrl },
         ],
       },

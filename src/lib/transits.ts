@@ -131,7 +131,10 @@ function sunLongitude(d: number): number {
   return rev(v + w);
 }
 
-function moonLongitude(d: number): number {
+/** One Earth radius in km, the conversion Schlyter's lunar distance uses. */
+export const EARTH_RADIUS_KM = 6378.14;
+
+function moonPosition(d: number): { lon: number; distanceKm: number } {
   const el = elements('moon', d);
   const E = eccentricAnomaly(el.M, el.e);
   const xv = el.a * (Math.cos(E) - el.e);
@@ -148,10 +151,10 @@ function moonLongitude(d: number): number {
   // consistent with the geometric position by construction. (Schlyter's
   // tabulated D/F constants belong to a different epoch convention than
   // his element set; mixing the two produced degree-scale phase errors in
-  // validation. The derived form was validated against the independent
-  // synodic phase calculation in src/lib/apis/astro.ts, elongations agree
-  // to under a degree at equal instants, and against the 2027-08-02 solar
-  // eclipse and the 2000-01-06 new moon.)
+  // validation. The derived form was validated against an independent
+  // synodic phase calculation, elongations agree to under a degree at
+  // equal instants, and against the 2027-08-02 solar eclipse and the
+  // 2000-01-06 new moon.)
   const Ms = rev(356.047 + 0.9856002585 * d);
   const Mm = rev(el.M);
   const Lm = rev(el.N + el.w + el.M);
@@ -172,7 +175,29 @@ function moonLongitude(d: number): number {
     -0.031 * s(Mm + Ms) +
     -0.015 * s(2 * F - 2 * D) +
     0.011 * s(Mm - 4 * D);
-  return rev(lon);
+  // Schlyter's two principal distance perturbation terms, in Earth radii,
+  // companions to the longitude terms above and built from the same
+  // derived Ms, Mm and D, so the distance belongs to the same computed
+  // position as the longitude. The Keplerian r alone misses the true
+  // distance by up to about an Earth radius; these terms carry most of
+  // that correction.
+  const c = (x: number) => Math.cos(rad(x));
+  const rEarthRadii = r - 0.58 * c(Mm - 2 * D) - 0.46 * c(2 * D);
+  return { lon: rev(lon), distanceKm: rEarthRadii * EARTH_RADIUS_KM };
+}
+
+function moonLongitude(d: number): number {
+  return moonPosition(d).lon;
+}
+
+/**
+ * The Moon's geocentric distance in km for a date, from the same Schlyter
+ * computation as the longitudes above and evaluated at the same instant
+ * computePositions uses: noon UTC of the date's UTC day.
+ */
+export function moonDistanceKm(date: Date = new Date()): number {
+  const noon = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12, 0, 0));
+  return moonPosition(dayNumber(noon)).distanceKm;
 }
 
 const PLANET_LABELS: Record<PlanetKey, string> = {

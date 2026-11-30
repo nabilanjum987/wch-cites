@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const country = titleCase(p.country);
   const title = `${province}, ${country} Guide | WorldCityHub`;
   const description = `${province}, ${country}: cities, live weather, famous places, food and culture: the complete guide.`;
-  const canonical = `https://worldcityhub.vercel.app/${p.country}/${p.province}`;
+  const canonical = `https://worldcityhub.com/${p.country}/${p.province}`;
   return {
     title,
     description,

@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (noor-jehan)",
+  "records": [
+    {
+      "local_path": "/images/personalities/noor-jehan.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Humjoli_1946.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "FilmIndia",
+      "license": "Public domain",
+      "license_url": null,
+      "sha1": "a10994bd83f38a08fd856ad9c35770c21600e052",
+      "commons_title": "File:Humjoli 1946.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Humjoli 1946.jpg on 2026-11-08: LicenseShortName 'Public domain', Artist 'FilmIndia' (766x978). Resized from 766x978 to 700x893, saved as WebP quality 80. Face complete: hair, chin and both sides inside the frame with air around the head; the portrait is Noor Jehan from the film Humjoli (1946), her English Wikipedia lead image, taken from Filmindia magazine (1948)."
+    }
+  ],
+  "notes": "Portrait of Noor Jehan. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

@@ -332,6 +332,8 @@ export function nextRamadan(from: Date = new Date()): { label: string; daysAway:
   };
 }
 
+import { getMoonState } from '../moon';
+
 // ── Next new moon: computed from a verified anchor, always rolls forward ────
 // Anchor: new moon 9 November 2026, 12:02 PKT (07:02 UTC), timeanddate.com
 // Punjab lunation table (lunation 1285). The mean synodic month
@@ -355,33 +357,13 @@ export function moonPhaseInfo(on: Date = new Date()): {
   phaseName: string;
   nextNewMoon: Date;
 } {
-  const step = SYNODIC_MONTH_DAYS * 86400000;
-  let last = new Date(NEW_MOON_ANCHOR_UTC);
-  // Step BACKWARD first when `on` predates the anchor (the anchor is
-  // 9 Nov 2026, so every date before it needs this, without it the
-  // "last" new moon would be the anchor itself and the next one would
-  // wrongly skip a whole lunation).
-  while (last.getTime() > on.getTime()) last = new Date(last.getTime() - step);
-  while (new Date(last.getTime() + step).getTime() <= on.getTime()) last = new Date(last.getTime() + step);
-  const ageDays = (on.getTime() - last.getTime()) / 86400000;
-  const illuminationPct = Math.round(((1 - Math.cos((2 * Math.PI * ageDays) / SYNODIC_MONTH_DAYS)) / 2) * 100);
-  const phaseName =
-    ageDays < 1.84
-      ? 'New Moon'
-      : ageDays < 5.53
-        ? 'Waxing Crescent'
-        : ageDays < 9.22
-          ? 'First Quarter'
-          : ageDays < 12.91
-            ? 'Waxing Gibbous'
-            : ageDays < 16.61
-              ? 'Full Moon'
-              : ageDays < 20.3
-                ? 'Waning Gibbous'
-                : ageDays < 23.99
-                  ? 'Last Quarter'
-                  : ageDays < 27.68
-                    ? 'Waning Crescent'
-                    : 'New Moon';
-  return { ageDays, illuminationPct, phaseName, nextNewMoon: new Date(last.getTime() + step) };
+  // Delegates to the site's one Moon computation (src/lib/moon.ts). This
+  // function used to step its own counter from the anchor above, with
+  // its own age bands, which made the prayer-times Moon Sighting tiles a
+  // fifth, separate answer. Phase, age and illumination now come from
+  // getMoonState like every other surface; its nextNewMoon is the same
+  // elongation-derived conjunction estimate (it lands on 9 Nov 2026 for
+  // the current lunation, matching the verified anchor above).
+  const s = getMoonState(on);
+  return { ageDays: s.ageDays, illuminationPct: s.illumination, phaseName: s.phaseName, nextNewMoon: s.nextNewMoon };
 }

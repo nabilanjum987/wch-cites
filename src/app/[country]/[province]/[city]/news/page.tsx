@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${cityName} News Today | WorldCityHub`,
     description: `${cityName} news today: the latest ${cityName} headlines and local updates, aggregated from published sources and updated through the day.`,
-    alternates: { canonical: `https://worldcityhub.vercel.app/${country}/${province}/${city}/news` },
+    alternates: { canonical: `https://worldcityhub.com/${country}/${province}/${city}/news` },
   };
 }
 

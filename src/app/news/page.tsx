@@ -78,12 +78,12 @@ async function fetchHubCategory(slug: HubCategory): Promise<NewsArticle[]> {
 export const metadata: Metadata = {
   title: 'World News: Top Stories by City & Country | WorldCityHub',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://worldcityhub.vercel.app/news' },
+  alternates: { canonical: 'https://worldcityhub.com/news' },
   openGraph: {
     title: 'World News: Top Stories by City & Country | WorldCityHub',
     description:
       'Aggregated world news by country and city from trusted publishers, refreshed every 15 minutes.',
-    url: 'https://worldcityhub.vercel.app/news',
+    url: 'https://worldcityhub.com/news',
     siteName: 'WorldCityHub',
     type: 'website',
   },

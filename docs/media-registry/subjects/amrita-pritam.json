@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (amrita-pritam)",
+  "records": [
+    {
+      "local_path": "/images/personalities/amrita-pritam.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Amrita_Pritam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Amarjit Chandan",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "3e2f3ba9c4fbcfe6501216e5bbf2932369730793",
+      "commons_title": "File:Amrita Pritam.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Amrita Pritam.jpg on 2026-11-08: LicenseShortName 'CC BY-SA 4.0', Artist 'Amarjit Chandan' (939x939). Resized from 939x939 to 700x700, saved as WebP quality 80. Face complete: hair, chin and both sides inside the frame with air around the head. The Commons description confirms the subject: Amrita Pritam (1919-2005) at Heathrow Airport, London, c. 1971, from the Amarjit Chandan archive."
+    }
+  ],
+  "notes": "Portrait of Amrita Pritam. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

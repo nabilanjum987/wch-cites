@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: 'My Location · Weather, Prayer Times & More | WorldCityHub',
   description:
     'Your location, privately: live weather, prayer times, rates and emergency contacts for where you are. Your location is never stored or sold.',
-  alternates: { canonical: 'https://worldcityhub.vercel.app/my-location' },
+  alternates: { canonical: 'https://worldcityhub.com/my-location' },
   openGraph: {
     title: 'My Location · Weather, Prayer Times & More | WorldCityHub',
     description:
       'Live weather, prayer times, rates and emergency contacts for where you are, location never stored or sold.',
-    url: 'https://worldcityhub.vercel.app/my-location',
+    url: 'https://worldcityhub.com/my-location',
     siteName: 'WorldCityHub',
     type: 'website',
   },

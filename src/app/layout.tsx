@@ -5,7 +5,7 @@ import Navbar from '@/components/shared/Navbar'
 import TickerBarSlot from '@/components/shared/TickerBarSlot'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://worldcityhub.vercel.app'),
+  metadataBase: new URL('https://worldcityhub.com'),
   title: 'WorldCityHub - Every City, Live',
   description: 'Live weather, prayer times, gold rates for every city',
   verification: {

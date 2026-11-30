@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (mehdi-hasan)",
+  "records": [
+    {
+      "local_path": "/images/personalities/mehdi-hasan.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Mehdi_Hasan_Singer_from_Lahore%2C_c1975_Manchester._Pic_by_Abrar_Shah_Termezi._Amarjit_Chandan_collection._%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Sukant78",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sha1": "db7ab13e628d8abec83bcb22285af0344bc1d77d",
+      "commons_title": "File:Mehdi Hasan Singer from Lahore, c1975 Manchester. Pic by Abrar Shah Termezi. Amarjit Chandan collection. (2).jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Mehdi Hasan Singer from Lahore, c1975 Manchester. Pic by Abrar Shah Termezi. Amarjit Chandan collection. (2).jpg on 2026-11-08: LicenseShortName 'CC0', Artist 'Sukant78' (2880x4320). EXIF orientation applied, cropped to head and torso (2074x2679 region of 2880x4320) and resized to 700x904, saved as WebP quality 80. Face complete: head, chin and both sides inside the frame with generous air around; frontal seated portrait in performance dress, Manchester, c. 1975."
+    }
+  ],
+  "notes": "Portrait of Mehdi Hasan. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

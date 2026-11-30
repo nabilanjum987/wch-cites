@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = isLahore
     ? `Cricket live score today in Lahore: today's fixtures and scores from TheSportsDB, plus Gaddafi Stadium Lahore, home of Lahore Qalandars.`
     : `${city} sports: teams, today's fixtures and scores from TheSportsDB, stadiums and athletes from ${city}, ${province}, ${country}, updated daily.`;
-  const canonical = `https://worldcityhub.vercel.app/${p.country}/${p.province}/${p.city}/sports`;
+  const canonical = `https://worldcityhub.com/${p.country}/${p.province}/${p.city}/sports`;
   return {
     title,
     description,

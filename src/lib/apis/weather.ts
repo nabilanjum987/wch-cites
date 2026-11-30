@@ -1,4 +1,5 @@
 import type { WeatherData, HourlyItem, DailyItem, HistoricalData, ClimateData, AQIData, SunMoonData, WeatherAlert, NearbyCityWeather } from '@/types/city';
+import { getMoonState } from '@/lib/moon';
 
 const OWM_KEY = process.env.OPENWEATHER_API_KEY || 'b843afda835d9037c7424fcd32a770cb';
 
@@ -59,11 +60,19 @@ export async function fetchSunMoonData(lat: number, lng: number, timezone: strin
       },
     };
 
-    // Moon phase calculation (simplified)
-    const moonAge = calculateMoonAge(today);
-    const moonPhase = getMoonPhase(moonAge);
-    const illumination = Math.round((1 - Math.cos((moonAge / 29.53) * 2 * Math.PI)) * 50);
-    const moonDistance = 384400 + Math.round((Math.random() - 0.5) * 30000); // km
+    // Moon phase and distance from the site's one Moon computation
+    // (src/lib/moon.ts), the same getMoonState the horoscope hub and the
+    // city pages read. This module used to run its own synodic counter
+    // off a 2024 epoch, which gave the weather pages a third, different
+    // answer, and it invented the distance as the 384,400 km average
+    // plus a Math.random() jitter of up to 15,000 km either way. The
+    // distance is now the engine's computed geocentric distance for the
+    // same day, from the same call as the phase.
+    const moonState = getMoonState(today);
+    const moonAge = moonState.ageDays;
+    const moonPhase = { name: moonState.phaseName, emoji: moonState.emoji };
+    const illumination = moonState.illumination;
+    const moonDistance = moonState.distanceKm; // km, computed, see src/lib/moon.ts
 
     // Moonrise/moonset (approximate - shifted from sun by moon age)
     const moonShift = (moonAge / 29.53) * 86400;
@@ -105,25 +114,6 @@ export async function fetchSunMoonData(lat: number, lng: number, timezone: strin
   }
 }
 
-function calculateMoonAge(date: Date): number {
-  // Synodic month = 29.53 days
-  // Known new moon: Jan 11, 2024
-  const knownNew = new Date('2024-01-11T11:57:00Z').getTime();
-  const daysSince = (date.getTime() - knownNew) / (1000 * 60 * 60 * 24);
-  return ((daysSince % 29.53) + 29.53) % 29.53;
-}
-
-function getMoonPhase(age: number): { name: string; emoji: string } {
-  if (age < 1.85) return { name: 'New Moon', emoji: '🌑' };
-  if (age < 7.38) return { name: 'Waxing Crescent', emoji: '🌒' };
-  if (age < 9.23) return { name: 'First Quarter', emoji: '🌓' };
-  if (age < 14.77) return { name: 'Waxing Gibbous', emoji: '🌔' };
-  if (age < 16.61) return { name: 'Full Moon', emoji: '🌕' };
-  if (age < 22.15) return { name: 'Waning Gibbous', emoji: '🌖' };
-  if (age < 24) return { name: 'Last Quarter', emoji: '🌗' };
-  return { name: 'Waning Crescent', emoji: '🌘' };
-}
-
 function calculateUpcomingMoons(today: Date): { date: string; type: string; phase: string }[] {
   const moons: { date: string; type: string; phase: string }[] = [];
   let current = new Date(today);
@@ -137,7 +127,8 @@ function calculateUpcomingMoons(today: Date): { date: string; type: string; phas
   ];
 
   while (found < 6) {
-    const age = calculateMoonAge(current);
+    // Quarter projections step from the unified cycle age (src/lib/moon.ts).
+    const age = getMoonState(current).ageDays;
     const nextPhase = phases.find((p) => p.days > age) || phases[0];
     const daysUntil = nextPhase.days > age ? nextPhase.days - age : (29.53 - age) + nextPhase.days;
 
@@ -305,17 +296,25 @@ const NEARBY_CITIES: Record<string, Array<{ name: string; slug: string; lat: num
 export async function fetchNearbyWeather(
   citySlug: string,
   currentTemp: number,
-  currentAqi: number
+  currentLat: number,
+  currentLng: number
 ): Promise<NearbyCityWeather[]> {
   const nearby = NEARBY_CITIES[citySlug] || NEARBY_CITIES.lahore;
 
   const results = await Promise.all(
     nearby.map(async (city) => {
       try {
-        const res = await fetch(
-          `https://api.openweathermap.org/data/2.5/weather?lat=${city.lat}&lon=${city.lng}&appid=${OWM_KEY}&units=metric`,
-          ({ next: { revalidate: 3600 } } as any)
-        );
+        // Truth rule: a nearby city's AQI comes from the same real source
+        // as the main city pages (fetchAQIData: the Open-Meteo US AQI).
+        // The old code invented it with Math.random(). When no real AQI
+        // is available the field stays null and the table shows no value.
+        const [res, aqiData] = await Promise.all([
+          fetch(
+            `https://api.openweathermap.org/data/2.5/weather?lat=${city.lat}&lon=${city.lng}&appid=${OWM_KEY}&units=metric`,
+            ({ next: { revalidate: 3600 } } as any)
+          ),
+          fetchAQIData(city.lat, city.lng, city.name),
+        ]);
         if (!res.ok) return null;
 
         const data = await res.json();
@@ -323,10 +322,10 @@ export async function fetchNearbyWeather(
           name: city.name,
           slug: city.slug,
           temp: Math.round(data.main.temp),
-          aqi: Math.round(50 + Math.random() * 80),
+          aqi: aqiData ? aqiData.aqi : null,
           rain: Math.round((data.rain?.['1h'] || 0) * 10) / 10,
           condition: data.weather[0]?.description || 'clear',
-          distance: Math.round(calculateDistance(0, 0, city.lat, city.lng)),
+          distance: Math.round(calculateDistance(currentLat, currentLng, city.lat, city.lng)),
           isWarmer: Math.round(data.main.temp) > currentTemp,
           isCleaner: false,
         };

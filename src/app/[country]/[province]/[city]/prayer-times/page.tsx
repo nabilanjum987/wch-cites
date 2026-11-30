@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const seo = getPrayerSeo(p.city);
   const title = seo?.title ?? `${city} Prayer Times & Faiths Guide | WorldCityHub`;
   const description = seo?.description ?? `${city} prayer times for all faiths: live countdown, mosque, church, temple, gurdwara and synagogue times, multi-faith calendar.`;
-  const canonical = `https://worldcityhub.vercel.app/${p.country}/${p.province}/${p.city}/prayer-times`;
+  const canonical = `https://worldcityhub.com/${p.country}/${p.province}/${p.city}/prayer-times`;
   return {
     title,
     description,

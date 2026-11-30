@@ -18,7 +18,7 @@ import { HubQuestions, type AeoFaq } from '@/components/aeo/HubQuestions';
 // city-proper vs metro area is undefined there), so per the brief it
 // is skipped rather than faked.
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 const DESCRIPTION =
   'Cities of the world with full live guides on WorldCityHub: Lahore, Karachi and Islamabad, weather, prayer times, rates, news and more.';

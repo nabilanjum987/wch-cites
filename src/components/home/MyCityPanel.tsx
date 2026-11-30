@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { CloudSun, Moon, Sunrise, Sunset, Coins, Newspaper, ArrowRight, MapPin } from 'lucide-react';
 import type { MyCityData } from '@/lib/home-mycity';
+import { hijriFromGregorian } from '@/lib/apis/islamic';
 import { getGoldPkr } from '@/lib/gold';
 import { useVisitorCity, nearestPublished } from './useVisitorCity';
 import PinnedClocksStrip from '@/components/clocks/PinnedClocksStrip';
@@ -72,7 +73,6 @@ async function fetchCityClient(slug: string, meta: Meta, moonPhase: string): Pro
   ]);
   const temp = w?.current?.temperature_2m;
   const timings = al?.data?.timings;
-  const hijriRaw = al?.data?.date?.hijri;
   let nextPrayer: MyCityData['nextPrayer'] = null;
   if (timings) {
     const nowLocal = new Date(new Date().toLocaleString('en-US', { timeZone: meta.tz }));
@@ -109,7 +109,10 @@ async function fetchCityClient(slug: string, meta: Meta, moonPhase: string): Pro
     goldTola: gold ? Math.round(gold.perTola) : null,
     silverOz: typeof silver?.price === 'number' ? Math.round(silver.price * 100) / 100 : null,
     sunrise: fmt12(timings?.Sunrise), sunset: fmt12(timings?.Sunset), dayLength,
-    hijri: hijriRaw ? `${hijriRaw.day} ${hijriRaw.month?.en ?? ''} ${hijriRaw.year} AH` : null,
+    // Hijri date: the site's one calendar (Intl islamic, composed in
+    // hijriFromGregorian), NOT Aladhan's own conversion, which can
+    // sit a day apart from the rest of the site.
+    hijri: hijriFromGregorian(new Intl.DateTimeFormat('en-CA', { timeZone: meta.tz }).format(now)) || null,
     moonPhase,
     facts,
     headlines: Array.isArray(news?.articles) ? news.articles.map((a: any) => a.title).filter(Boolean).slice(0, 2) : [],
@@ -273,10 +276,11 @@ export default function MyCityPanel({ initial, metas }: { initial: MyCityData; m
             style={{ background: `linear-gradient(135deg, ${data.color}40, var(--bg) 55%)`, opacity: 0.88 }} />
           <div className="relative">
           {data.image && (
-            <figure className="relative">
+            <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={data.image.url} alt={data.image.alt} className="w-full h-52 md:h-64 lg:h-36 object-cover" loading="lazy" />
-              <figcaption className="absolute bottom-0 right-0 bg-black/60 t-text-70 text-[11px] px-2.5 py-1 rounded-tl-lg">
+              {/* G3: credits sit BELOW the photo as a caption, never on it. */}
+              <figcaption className="t-text-50 text-[11px] leading-snug mt-1.5">
                 {data.image.credit}
               </figcaption>
             </figure>

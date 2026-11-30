@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (pervez-musharraf)",
+  "records": [
+    {
+      "local_path": "/images/personalities/pervez-musharraf.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Pervez_Musharraf_-_World_Economic_Forum_Annual_Meeting_Davos_-_2008_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "World Economic Forum",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sha1": "1cf4bdeb2d14d8a55c278662a2304e327bdf4aac",
+      "commons_title": "File:Pervez Musharraf - World Economic Forum Annual Meeting Davos - 2008 (cropped).jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Pervez Musharraf - World Economic Forum Annual Meeting Davos - 2008 (cropped).jpg on 2026-11-08: LicenseShortName 'CC BY-SA 2.0', Artist 'World Economic Forum' (1449x2179). Resized from 1449x2179 to 700x1052, saved as WebP quality 80. Face complete: hair, chin and both sides inside the frame with air around the head; Davos, 2008."
+    }
+  ],
+  "notes": "Portrait of Pervez Musharraf. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

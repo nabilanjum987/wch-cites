@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (mohammad-hafeez)",
+  "records": [
+    {
+      "local_path": "/images/personalities/mohammad-hafeez.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Mohammad_Hafeez_in_2017.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Pakistan Cricket",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "sha1": "e0afb44aa949377ff43cc9f7ce6aeeb74f6afac1",
+      "commons_title": "File:Mohammad Hafeez in 2017.png",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Mohammad Hafeez in 2017.png on 2026-11-08: LicenseShortName 'CC BY 3.0', Artist 'Pakistan Cricket' (520x411). Kept at native 520x411 (no upscale), saved as WebP quality 80. Face complete: hair, beard, chin and both sides inside the frame with air around the head; close-up interview still, 2017."
+    }
+  ],
+  "notes": "Portrait of Mohammad Hafeez. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

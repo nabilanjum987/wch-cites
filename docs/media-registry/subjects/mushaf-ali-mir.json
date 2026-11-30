@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (mushaf-ali-mir)",
+  "records": [
+    {
+      "local_path": "/images/personalities/mushaf-ali-mir.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Kaisertufail.mushafamir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Infoworld500",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sha1": "3b4879c81d777dd2912ad1f4e88f3e12bbfdea44",
+      "commons_title": "File:Kaisertufail.mushafamir.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Kaisertufail.mushafamir.jpg on 2026-11-08: LicenseShortName 'CC0', Artist 'Infoworld500' (715x468). Cropped to Mushaf Ali Mir (275x300 from 715x468), saved as WebP quality 80. Face complete: hair, chin and both sides inside the frame with air around the head. The Commons description confirms the identification word for word: Air Commodore Kaiser Tufail (R) with Air Chief Marshal Shaheed Mushaf Ali Mir (L); the crop keeps the man on the left, in Air Chief Marshal rank insignia."
+    }
+  ],
+  "notes": "Portrait of Mushaf Ali Mir. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: fitMetaTitle(p.name, p.title),
     description: fitMetaDescription(desc, p.name, p.title),
-    alternates: { canonical: `https://worldcityhub.vercel.app/personalities/${slug}` },
+    alternates: { canonical: `https://worldcityhub.com/personalities/${slug}` },
     openGraph: {
       title: fitOgTitle(p.name),
       description: fitMetaDescription(desc, p.name, p.title),
@@ -452,7 +452,7 @@ export default async function PersonalityPage({ params }: PageProps) {
     name: p.name,
     jobTitle: p.title,
     description: p.description,
-    url: `https://worldcityhub.vercel.app/personalities/${p.slug}`,
+    url: `https://worldcityhub.com/personalities/${p.slug}`,
     ...(p.imageUrl ? { image: p.imageUrl } : {}),
     ...(birthISO ? { birthDate: birthISO } : {}),
     ...(deathISO ? { deathDate: deathISO } : {}),

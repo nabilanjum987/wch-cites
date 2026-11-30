@@ -21,11 +21,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: 'https://worldcityhub.vercel.app/clock-widgets' },
+  alternates: { canonical: 'https://worldcityhub.com/clock-widgets' },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
-    url: 'https://worldcityhub.vercel.app/clock-widgets',
+    url: 'https://worldcityhub.com/clock-widgets',
     siteName: 'WorldCityHub',
     type: 'website',
   },
@@ -59,16 +59,16 @@ const webPageSchema = {
   '@type': 'WebPage',
   name: TITLE,
   description: DESCRIPTION,
-  url: 'https://worldcityhub.vercel.app/clock-widgets',
-  isPartOf: { '@type': 'WebSite', name: 'WorldCityHub', url: 'https://worldcityhub.vercel.app' },
+  url: 'https://worldcityhub.com/clock-widgets',
+  isPartOf: { '@type': 'WebSite', name: 'WorldCityHub', url: 'https://worldcityhub.com' },
 };
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'WorldCityHub', item: 'https://worldcityhub.vercel.app' },
-    { '@type': 'ListItem', position: 2, name: 'Free Clock Widgets', item: 'https://worldcityhub.vercel.app/clock-widgets' },
+    { '@type': 'ListItem', position: 1, name: 'WorldCityHub', item: 'https://worldcityhub.com' },
+    { '@type': 'ListItem', position: 2, name: 'Free Clock Widgets', item: 'https://worldcityhub.com/clock-widgets' },
   ],
 };
 

@@ -6,7 +6,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { hubBreadcrumbJsonLd, hubWebPageJsonLd } from '@/lib/seo/hub';
 import { HubQuestions, type AeoFaq } from '@/components/aeo/HubQuestions';
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 const HUB_DESCRIPTION =
   'Countries of the world, every capital with live time and temperature, and full country guides as they go live on WorldCityHub.';
 
@@ -111,13 +111,13 @@ export async function generateMetadata({
       title: 'Countries of the World | WorldCityHub',
       description:
         'Countries of the world, every capital with live time and temperature, and full country guides as they go live on WorldCityHub.',
-      alternates: { canonical: 'https://worldcityhub.vercel.app/countries' },
+      alternates: { canonical: 'https://worldcityhub.com/countries' },
     };
   }
   return {
     title: `Countries in ${meta.name} | WorldCityHub`,
     description: `Explore countries and cities in ${meta.name} on WorldCityHub. ${meta.desc}.`,
-    alternates: { canonical: `https://worldcityhub.vercel.app/countries?continent=${meta.slug}` },
+    alternates: { canonical: `https://worldcityhub.com/countries?continent=${meta.slug}` },
   };
 }
 

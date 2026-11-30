@@ -28,6 +28,12 @@ import {
 } from '@/components/shared/AnimatedComponents';
 import { COLORS } from '@/lib/design-system';
 
+// Heritage Products stays OFF the home page for launch (owner check,
+// 8 Nov 2026): its product pages are not live yet, so the section was
+// a two-card teaser with icon art. Component and data stay intact;
+// flip this to true the day the product pages open.
+const SHOW_HERITAGE_PRODUCTS = false;
+
 export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlot, financeSlot, eventsSlot, economySlot, sportsSlot, conflictsSlot, factCardsSlot }: {
   newsSlot?: React.ReactNode; ticker2Slot?: React.ReactNode; myCitySlot?: React.ReactNode; todaysWorldSlot?: React.ReactNode; factCardsSlot?: React.ReactNode;
   financeSlot?: React.ReactNode; eventsSlot?: React.ReactNode; economySlot?: React.ReactNode; sportsSlot?: React.ReactNode; conflictsSlot?: React.ReactNode;
@@ -234,11 +240,14 @@ export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlo
         <PlacesPanel />
       </Section>
 
-      {/* ── §18 HERITAGE PRODUCTS — content only, links HOLD ── */}
+      {/* ── §18 HERITAGE PRODUCTS — hidden for launch, see
+          SHOW_HERITAGE_PRODUCTS above ── */}
+      {SHOW_HERITAGE_PRODUCTS && (
       <Section bg="dark" title="Heritage Products"
         desc="A Lahori Khussa takes seven days of hand-stitching by a craftsman who learned the technique from his father, who learned it from his. A Kashmiri Pashmina shawl takes six months on a handloom. Murano glass has been blown on the same Venetian island since the 13th century. These are the objects cities are remembered by long after the news cycle has moved on.">
         <HeritageSpotlight />
       </Section>
+      )}
 
       {/* ── §19 ECONOMY — server slot ── */}
       <Section bg="darker" title="Economy: World"

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: isPakistan
       ? `Pakistan's national World Bank indicators, each labelled with its data year, for readers in ${cityName}: GDP, inflation, jobs and trade.`
       : `${countryName}'s national World Bank indicators, each labelled with its data year, for readers in ${cityName}: GDP, inflation, jobs and trade.`,
-    alternates: { canonical: `https://worldcityhub.vercel.app/${country}/${province}/${city}/economy` },
+    alternates: { canonical: `https://worldcityhub.com/${country}/${province}/${city}/economy` },
   };
 }
 

@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (habib-jalib)",
+  "records": [
+    {
+      "local_path": "/images/personalities/habib-jalib.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Habib_Jalib.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Amarjit Chandan",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "sha1": "add70dd33960abfcd37b98643384ec333df84a95",
+      "commons_title": "File:Habib Jalib.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Habib Jalib.jpg on 2026-11-08: LicenseShortName 'CC BY 4.0', Artist 'Amarjit Chandan' (1979x1358). Cropped slightly to a portrait frame (1385x1358 region) and resized to 700x686, saved as WebP quality 80. Face complete: the whole head is inside the frame (scalp and chin fully visible, both ears visible). The top margin is small because the original portrait is tightly framed, but nothing of the head is cut."
+    }
+  ],
+  "notes": "Portrait of Habib Jalib. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

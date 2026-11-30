@@ -13,7 +13,7 @@ import { Check, Copy } from 'lucide-react';
 import { CLOCK_CATALOGUE, getClock } from '@/components/clocks/clock-data';
 import { CLOCK_DESIGNS } from '@/components/clocks/designs';
 
-const ORIGIN = 'https://worldcityhub.vercel.app';
+const ORIGIN = 'https://worldcityhub.com';
 
 export default function WidgetBuilder({ initialCity }: { initialCity: string }) {
   const [cityId, setCityId] = useState(() => getClock(initialCity)?.id ?? 'karachi');

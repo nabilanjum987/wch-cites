@@ -87,7 +87,7 @@ export async function fetchRssFeed(feed: RssFeedDef, revalidate = 1800): Promise
   try {
     const res = await fetch(feed.url, {
       signal: AbortSignal.timeout(8000),
-      headers: { 'User-Agent': 'WorldCityHub/1.0 (+https://worldcityhub.vercel.app)' },
+      headers: { 'User-Agent': 'WorldCityHub/1.0 (+https://worldcityhub.com)' },
       next: { revalidate },
     } as RequestInit);
     if (!res.ok) return [];

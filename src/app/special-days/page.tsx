@@ -29,7 +29,7 @@ import { getBornToday } from '@/lib/personalities';
 // the Islamic calendar and can sit one day apart from the official
 // moon-sighting announcement.
 
-const BASE = 'https://worldcityhub.vercel.app';
+const BASE = 'https://worldcityhub.com';
 
 const TITLE = 'Special Days and Wish Cards | WorldCityHub';
 const DESCRIPTION =

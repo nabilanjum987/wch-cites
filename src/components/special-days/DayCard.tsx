@@ -15,7 +15,7 @@ import { useCallback, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { DayTone } from '@/lib/day-messages';
 
-const SITE_URL = 'https://worldcityhub.vercel.app';
+const SITE_URL = 'https://worldcityhub.com';
 
 export interface DayCardProps {
   /** Used for the download file name and the share title. */
@@ -193,7 +193,7 @@ export default function DayCard(props: DayCardProps) {
     }
     ctx.fillStyle = style.canvasAccent;
     ctx.font = '600 22px system-ui, sans-serif';
-    ctx.fillText('worldcityhub.vercel.app', left, H - 40);
+    ctx.fillText('worldcityhub.com', left, H - 40);
 
     canvas.toBlob((blob) => {
       if (!blob) {
@@ -242,7 +242,7 @@ export default function DayCard(props: DayCardProps) {
             View profile
           </Link>
         )}
-        <span className="text-xs text-gray-500">worldcityhub.vercel.app</span>
+        <span className="text-xs text-gray-500">worldcityhub.com</span>
       </div>
       {feedback && (
         <p className="mt-3 text-sm text-gray-300" role="status">

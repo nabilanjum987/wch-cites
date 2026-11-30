@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'List Your Event: Submit an Event | WorldCityHub',
   description:
     'Organising an event in Pakistan? Submit it to WorldCityHub for free. Every submission is verified by a person before it is listed on the city events page.',
-  alternates: { canonical: 'https://worldcityhub.vercel.app/events/submit' },
+  alternates: { canonical: 'https://worldcityhub.com/events/submit' },
 };
 
 export default function ListYourEventPage() {

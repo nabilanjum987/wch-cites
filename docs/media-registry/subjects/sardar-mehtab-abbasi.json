@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (sardar-mehtab-abbasi)",
+  "records": [
+    {
+      "local_path": "/images/personalities/sardar-mehtab-abbasi.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Sardar_Mehtab_Ahmed_Khan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Atifsati",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sha1": "1570c5bb0b9f95072af1958eb6fb0a67d1180054",
+      "commons_title": "File:Sardar Mehtab Ahmed Khan.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Sardar Mehtab Ahmed Khan.jpg on 2026-11-08: LicenseShortName 'CC BY-SA 3.0', Artist 'Atifsati' (520x373). Kept at native 520x373 (no upscale), saved as WebP quality 80. Face complete: hair, chin and both sides inside the frame with air around the head; speaking at a public meeting. A microphone sits beside his cheek and does not cover his face. Commons description: Sardar Mehtab Ahmed Khan, Governor Khyber Pakhtunkhwa."
+    }
+  ],
+  "notes": "Portrait of Sardar Mehtab Ahmed Khan. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

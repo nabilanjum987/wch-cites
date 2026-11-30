@@ -54,18 +54,17 @@ export default function HoroscopeSection() {
         <Link href={`/horoscope/${todaySign.slug}`} className="no-underline group">
           <div className="rounded-2xl border overflow-hidden transition-all group-hover:scale-[1.01] h-full"
             style={{ background: `linear-gradient(135deg, ${todaySign.color}20, var(--bg))`, borderColor: `${todaySign.color}40` }}>
-            {/* Homepage-imagery pass (2026-10-28): the 12 sign glyphs
-                below stay exactly as they are — glyphs are the correct
-                visual there. Only these three feature cards gain a
-                real photo each (records in
-                docs/media-registry/subjects/homepage-imagery-2026-10-28.json). */}
-            <div className="relative h-28 overflow-hidden">
+            {/* Owner call, 8 Nov 2026: the emoji glyphs read as
+                clip-art next to the site's real photos, so the sign
+                visuals are Sidney Hall's 1825 star plates (public
+                domain, the same plates the horoscope pages use).
+                Credits sit below each image, never on it (G3). */}
+            <div className="h-40 overflow-hidden flex items-center justify-center" style={{ background: '#0b1026' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/home28/horo-western.webp" alt="The Milky Way over the Very Large Telescope" width={900} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-              <span className="absolute bottom-0 right-0 bg-black/60 text-white/70 text-[9px] px-1.5 py-0.5 rounded-tl-md">ESO / Y. Beletsky · CC BY 4.0</span>
+              <img src={`/images/horoscope/${todaySign.slug}.webp`} alt={`${todaySign.name} star plate by Sidney Hall`} width={600} height={400} loading="lazy" decoding="async" className="h-full w-full object-contain" />
             </div>
+            <div className="px-5 pt-2 text-right text-[10px] t-text-30">Sidney Hall, Urania's Mirror (1825) · public domain</div>
             <div className="p-5">
-            <div className="text-4xl mb-3">{todaySign.emoji}</div>
             <div className="t-text-40 text-xs uppercase tracking-wider mb-1">Today's Western Sign</div>
             <div className="t-text font-bold text-xl">{todaySign.name}</div>
             <div className="sub-desc mt-1">{todaySign.dates}</div>
@@ -77,13 +76,12 @@ export default function HoroscopeSection() {
         <Link href="/horoscope" className="no-underline group">
           <div className="rounded-2xl border overflow-hidden transition-all group-hover:scale-[1.01] h-full"
             style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.15), var(--bg))', borderColor: 'rgba(245,158,11,0.3)' }}>
-            <div className="relative h-28 overflow-hidden">
+            <div className="h-28 overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/home28/horo-chinese.webp" alt="A Chinese dragon dance" width={900} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-              <span className="absolute bottom-0 right-0 bg-black/60 text-white/70 text-[9px] px-1.5 py-0.5 rounded-tl-md">Caseman · public domain</span>
+              <img src="/images/home28/horo-chinese.webp" alt="A Chinese dragon dance" width={900} height={300} loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </div>
+            <div className="px-5 pt-2 text-right text-[10px] t-text-30">Caseman · public domain</div>
             <div className="p-5">
-            <div className="text-4xl mb-3">{chineseYear.emoji}</div>
             <div className="t-text-40 text-xs uppercase tracking-wider mb-1">Chinese Zodiac {year}</div>
             <div className="t-text font-bold text-xl">Year of the {chineseYear.animal}</div>
             <div className="sub-desc mt-1">木 Wood element</div>
@@ -95,13 +93,12 @@ export default function HoroscopeSection() {
         <Link href="/horoscope" className="no-underline group">
           <div className="rounded-2xl border overflow-hidden transition-all group-hover:scale-[1.01] h-full"
             style={{ background: 'linear-gradient(135deg, rgba(16,185,129,0.15), var(--bg))', borderColor: 'rgba(16,185,129,0.3)' }}>
-            <div className="relative h-28 overflow-hidden">
+            <div className="h-28 overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/home28/horo-islamic.webp" alt="A crescent moon in the night sky" width={900} height={300} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-              <span className="absolute bottom-0 right-0 bg-black/60 text-white/70 text-[9px] px-1.5 py-0.5 rounded-tl-md">P. Bramwell Y0kwetahoe · public domain</span>
+              <img src="/images/home28/horo-islamic.webp" alt="A crescent moon in the night sky" width={900} height={300} loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </div>
+            <div className="px-5 pt-2 text-right text-[10px] t-text-30">P. Bramwell Y0kwetahoe · public domain</div>
             <div className="p-5">
-            <div className="text-4xl mb-3">☪️</div>
             <div className="t-text-40 text-xs uppercase tracking-wider mb-1">Islamic Calendar</div>
             <div className="t-text font-bold text-lg">{hijriDate}</div>
             <div className="sub-desc mt-1">Hijri date · Moon sighting</div>
@@ -115,15 +112,22 @@ export default function HoroscopeSection() {
       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
         {SIGNS.map((s) => (
           <Link key={s.slug} href={`/horoscope/${s.slug}`} className="no-underline group">
-            <div className="rounded-xl border p-3 text-center transition-all group-hover:scale-[1.03]"
+            <div className="rounded-xl border overflow-hidden transition-all group-hover:scale-[1.03]"
               style={{ backgroundColor: `${s.color}10`, borderColor: `${s.color}30` }}>
-              <div className="text-2xl mb-1">{s.emoji}</div>
-              <div className="t-text text-xs font-semibold">{s.name}</div>
-              <div className="t-text-30 text-xs">{s.element}</div>
+              <div className="h-24 flex items-center justify-center" style={{ background: '#0b1026' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/images/horoscope/${s.slug}.webp`} alt={`${s.name} star plate by Sidney Hall`} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+              </div>
+              <div className="p-2 text-center">
+                <div className="t-text text-xs font-semibold">{s.name}</div>
+                <div className="t-text-30 text-xs">{s.element}</div>
+              </div>
             </div>
           </Link>
         ))}
       </div>
+
+      <p className="text-center text-[11px] t-text-30 -mt-2">Star plates by Sidney Hall, from Urania's Mirror (1825) · public domain</p>
 
       <div className="text-center">
         <Link href="/horoscope"

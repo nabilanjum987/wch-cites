@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: 'Privacy Policy | WorldCityHub',
   description:
     'WorldCityHub privacy: your location is never stored, no analytics trackers are installed, and form submissions are kept only for human review.',
-  alternates: { canonical: 'https://worldcityhub.vercel.app/privacy' },
+  alternates: { canonical: 'https://worldcityhub.com/privacy' },
   openGraph: {
     title: 'Privacy Policy | WorldCityHub',
     description:
       'Your location is never stored, no analytics trackers are installed, and form submissions are kept only for human review.',
-    url: 'https://worldcityhub.vercel.app/privacy',
+    url: 'https://worldcityhub.com/privacy',
     siteName: 'WorldCityHub',
     type: 'website',
   },

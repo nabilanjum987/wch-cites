@@ -1,0 +1,17 @@
+{
+  "subject_context": "faces re-hunt, 8 Nov 2026 (feroz-khan-noon)",
+  "records": [
+    {
+      "local_path": "/images/personalities/feroz-khan-noon.webp",
+      "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Feroz_Khan_Noon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Unknown author",
+      "license": "Public domain",
+      "license_url": null,
+      "sha1": "0c71d10c9d73e04a547772be650740f63aa33ef2",
+      "commons_title": "File:Feroz Khan Noon.jpg",
+      "status": "VERIFIED",
+      "license_note": "Licence VERIFIED via the Wikimedia Commons API extmetadata channel for File:Feroz Khan Noon.jpg on 2026-11-08: LicenseShortName 'Public domain', Artist 'Unknown author' (1316x1600). Resized from 1316x1600 to 700x851, saved as WebP quality 80. Studio portrait; face complete: hair, chin and both sides inside the frame with air around the head."
+    }
+  ],
+  "notes": "Portrait of Feroz Khan Noon. Found in the 8 Nov 2026 faces re-hunt for the photo-less personalities; wired in by migration 0028_personality_photos.sql, which only fills rows whose image_url is still NULL."
+}

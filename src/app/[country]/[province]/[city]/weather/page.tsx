@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const targeted = WEATHER_TODAY_META[p.city]
   const title = targeted?.title ?? `${city} Weather & 7-Day Forecast | WorldCityHub`
   const description = targeted?.description ?? `${city} weather today: conditions, hourly & 10-day forecast, air quality & what to wear, ${city}, ${province}, ${country}.`
-  const canonical = `https://worldcityhub.vercel.app/${p.country}/${p.province}/${p.city}/weather`
+  const canonical = `https://worldcityhub.com/${p.country}/${p.province}/${p.city}/weather`
   return {
     title,
     description,

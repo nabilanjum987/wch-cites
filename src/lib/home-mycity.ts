@@ -6,13 +6,16 @@
 // (gold XAU tola / silver XAG via the shared F4 helper), GNews
 // (headlines, titles only).
 // A figure exists only when its source responded — otherwise the panel
-// shows less, never an invented number. Moon phase is computed from
-// the synodic cycle (deterministic astronomy, not sampled data).
+// shows less, never an invented number. Moon phase comes from the
+// site's one Moon computation (src/lib/moon.ts, deterministic computed
+// astronomy, not sampled data).
 // City facts rotate from the site's own city registry values
 // (src/lib/getCityData.ts) plus live-derived figures.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { getMoonState } from '@/lib/moon';
 import { gnewsSearch } from '@/lib/apis/news';
+import { hijriFromGregorian } from '@/lib/apis/islamic';
 import { getGoldPkr } from '@/lib/gold';
 import { CENSUS_2023_POPULATION } from '@/lib/census2023';
 
@@ -72,11 +75,12 @@ const WMO: Record<number, string> = {
 };
 
 export function moonPhaseName(date = new Date()): string {
-  const synodic = 29.530588853;
-  const known = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
-  const age = (((date.getTime() / 86400000 - known) % synodic) + synodic) % synodic;
-  const names = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
-  return names[Math.floor(((age / synodic) * 8 + 0.5)) % 8];
+  // Delegates to the site's one Moon computation (src/lib/moon.ts). This
+  // panel used to run its own synodic epoch counter with octant bands,
+  // which could name a different phase from the horoscope hub on the
+  // same day; it now returns getMoonState's phase name like every
+  // other surface.
+  return getMoonState(date).phaseName;
 }
 
 async function jget(url: string, revalidate: number): Promise<any | null> {
@@ -122,8 +126,11 @@ export async function getMyCityData(slug: string): Promise<MyCityData> {
     : null;
 
   const timings = al?.data?.timings;
-  const hijriRaw = al?.data?.date?.hijri;
-  const hijri = hijriRaw ? `${hijriRaw.day} ${hijriRaw.month?.en ?? ''} ${hijriRaw.year} AH` : null;
+  // Hijri date: the site's one calendar (Intl islamic, composed in
+  // hijriFromGregorian), NOT Aladhan's own conversion, which can sit
+  // a day apart and made the home page show two different dates.
+  const cityToday = new Intl.DateTimeFormat('en-CA', { timeZone: meta.tz }).format(now);
+  const hijri = hijriFromGregorian(cityToday) || null;
 
   let nextPrayer: MyCityData['nextPrayer'] = null;
   if (timings) {

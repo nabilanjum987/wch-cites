@@ -3,7 +3,15 @@ import HoroscopeIndexClient from '@/components/horoscope/HoroscopeIndexClient';
 import JsonLd from '@/components/seo/JsonLd';
 import { HUB_FAQS } from '@/lib/horoscope/hub-faqs';
 
-const BASE = 'https://worldcityhub.vercel.app';
+// The Sky Right Now panel shows today's computed Moon and Sun state.
+// Without a revalidate window this page was prerendered once at build
+// time and served that day's sky until the next deploy (on 8 Nov 2026
+// it was still showing the 6 Nov build's Moon). Hourly ISR keeps the
+// prerendered copy on the current day; the values themselves come from
+// the one Moon computation in src/lib/moon.ts.
+export const revalidate = 3600;
+
+const BASE = 'https://worldcityhub.com';
 const TITLE = 'Horoscope Today | All 12 Signs Daily | WorldCityHub';
 const DESCRIPTION =
   'Horoscope today for all 12 zodiac signs: daily readings composed from computed planetary positions, moon phases, tarot and numerology.';

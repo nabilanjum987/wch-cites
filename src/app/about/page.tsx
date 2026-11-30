@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   title: 'About WorldCityHub | WorldCityHub',
   description:
     'What WorldCityHub is: live city and country guides, weather, prayer times, rates, news, events and economy, built only from real public data.',
-  alternates: { canonical: 'https://worldcityhub.vercel.app/about' },
+  alternates: { canonical: 'https://worldcityhub.com/about' },
   openGraph: {
     title: 'About WorldCityHub | WorldCityHub',
     description:
       'Live city and country guides built only from real public data, no invented figures, ever.',
-    url: 'https://worldcityhub.vercel.app/about',
+    url: 'https://worldcityhub.com/about',
     siteName: 'WorldCityHub',
     type: 'website',
   },

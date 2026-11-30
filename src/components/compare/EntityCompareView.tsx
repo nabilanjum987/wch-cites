@@ -12,7 +12,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { FaqBlock } from '@/components/aeo/AnswerLayer';
 
 export default function EntityCompareView({ data }: { data: EntityCompareData }) {
-  const url = `https://worldcityhub.vercel.app/compare/${data.slug}`;
+  const url = `https://worldcityhub.com/compare/${data.slug}`;
   const title = `${data.a.name} vs ${data.b.name} | WorldCityHub`;
   const graph = {
     '@context': 'https://schema.org',
@@ -20,8 +20,8 @@ export default function EntityCompareView({ data }: { data: EntityCompareData })
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'WorldCityHub', item: 'https://worldcityhub.vercel.app/' },
-          { '@type': 'ListItem', position: 2, name: 'Compare Cities', item: 'https://worldcityhub.vercel.app/compare' },
+          { '@type': 'ListItem', position: 1, name: 'WorldCityHub', item: 'https://worldcityhub.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Compare Cities', item: 'https://worldcityhub.com/compare' },
           { '@type': 'ListItem', position: 3, name: `${data.a.name} vs ${data.b.name}`, item: url },
         ],
       },

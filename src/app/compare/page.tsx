@@ -13,7 +13,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: 'Compare Cities: Weather, Prayer Times, AQI | WorldCityHub',
   description: 'Compare cities, provinces, countries, continents and oceans on sourced data only: live weather, census figures, World Bank data and ocean facts.',
-  alternates: { canonical: 'https://worldcityhub.vercel.app/compare' },
+  alternates: { canonical: 'https://worldcityhub.com/compare' },
 };
 
 function fmtPop(n: number): string {

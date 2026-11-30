@@ -21,7 +21,7 @@
 // for their <title> metadata. Nothing is invented: a slug-derived name
 // is the page's own route segment, formatted the way the page titles it.
 
-export const SITE_URL = 'https://worldcityhub.vercel.app';
+export const SITE_URL = 'https://worldcityhub.com';
 
 export function titleCaseSlug(slug: string): string {
   return slug

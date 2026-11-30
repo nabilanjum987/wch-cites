@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `Gold Price in ${cityName} Today | WorldCityHub`,
     description: `Gold price in ${cityName} today: live 24K per gram and per tola in PKR from the gold-api XAU spot, plus dollar and currency rates.`,
-    alternates: { canonical: `https://worldcityhub.vercel.app/${country}/${province}/${city}/rates` },
+    alternates: { canonical: `https://worldcityhub.com/${country}/${province}/${city}/rates` },
   };
 }
 
