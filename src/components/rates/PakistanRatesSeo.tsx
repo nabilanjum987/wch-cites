@@ -51,7 +51,11 @@ export default async function PakistanRatesSeo() {
               <p className="mt-3 max-w-3xl leading-relaxed text-gray-300">
                 Silver in Pakistan today costs PKR {fmt(silver.per_tola)} per tola, or PKR{' '}
                 {fmt(silver.per_gram)} per gram, converted from the gold-api XAG silver spot at the
-                day&apos;s dollar rate of PKR {fmt(fx as number)} per US dollar. The figure is the
+                day&apos;s dollar rate of PKR {fmt(fx as number)} per US dollar. The full{' '}
+                <Link href="/pakistan/silver-rate" className="text-cyan-300 underline">
+                  silver rate in Pakistan today
+                </Link>{' '}
+                page lists 1 tola, 10 tola and 1 kg prices. The figure is the
                 national spot-derived rate, updated when the feed refreshes, and jewellers may charge a
                 different retail price for finished silver. The source and as-of time are shown above
                 the answer.
@@ -81,8 +85,12 @@ export default async function PakistanRatesSeo() {
             >
               OGRA&apos;s own notifications
             </a>{' '}
-            for the current price; the live dollar rate below matters too, since diesel imports move with
-            the exchange rate.
+            for the current price; the{' '}
+            <Link href="/pakistan/petrol-price" className="text-cyan-300 underline">
+              petrol price in Pakistan today
+            </Link>{' '}
+            page carries the latest notified petrol and diesel prices with their source and date.
+            The live dollar rate below matters too, since diesel imports move with the exchange rate.
           </p>
         </div>
 
@@ -100,7 +108,11 @@ export default async function PakistanRatesSeo() {
                 One US dollar buys PKR {fmt(fx)} in Pakistan today, at the ExchangeRate-API open rate used
                 across this page. That is a daily reference rate; open-market bureaus and banks may quote
                 slightly different buying and selling rates, and the rate moves through the day. The
-                converter above applies this same rate to any amount you enter.
+                converter above applies this same rate to any amount you enter, as does the{' '}
+                <Link href="/pakistan/usd-to-pkr" className="text-cyan-300 underline">
+                  USD to PKR converter
+                </Link>{' '}
+                with its amount table.
               </p>
               <h3 className="mt-6 text-xl font-bold">USD to PKR Today</h3>
               <p className="mt-3 max-w-3xl leading-relaxed text-gray-300">
@@ -134,7 +146,11 @@ export default async function PakistanRatesSeo() {
           <p className="mt-3 max-w-3xl leading-relaxed text-gray-300">
             Gold is quoted from one national spot-derived rate, so each city page below carries that
             city&apos;s gold figure from the same gold-api XAU feed, the per-gram and per-tola prices in
-            rupees, with the source and as-of time shown on the page.
+            rupees, with the source and as-of time shown on the page. The national{' '}
+            <Link href="/pakistan/gold-rate" className="text-cyan-300 underline">
+              gold rate in Pakistan today
+            </Link>{' '}
+            page lists every karat and weight in one place.
           </p>
           <ul className="mt-4 space-y-2">
             <li>

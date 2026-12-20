@@ -1,0 +1,389 @@
+[
+ {
+  "id": "06e1e3fe-7bdd-4e0f-9094-47d4340457b0",
+  "wonder_id": "7a0ee6a9-4bd9-49bd-ae19-eaaf7e012685",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons — imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "0d3f642b-ed66-4d54-bc06-f305df525f73",
+  "wonder_id": "1f832cd0-a325-4e27-8ba9-8fc2572fcc49",
+  "claim": "Commissioned 1631 by Shah Jahan for Mumtaz Mahal; 17-hectare complex; mosque and guest house",
+  "source_name": "Wikipedia — \"Taj Mahal\" (REST summary, cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:40:39.300368+00"
+ },
+ {
+  "id": "16c6623f-ad74-4c86-8e2f-b7de83349966",
+  "wonder_id": "9f5ca412-51da-427b-bb83-4e36b6dc09cc",
+  "claim": "Live weather and sun times at the site",
+  "source_name": "Open-Meteo API (forecast, at 40.431389, 116.564444)",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "2233841d-b6a9-43d3-8086-a88af2ec95b3",
+  "wonder_id": "8942a907-851f-4574-b03d-1fc2e7d18c5b",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons — imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "293990cc-b447-4427-bbaf-f3c629fa0c9f",
+  "wonder_id": "7a0ee6a9-4bd9-49bd-ae19-eaaf7e012685",
+  "claim": "UNESCO status via \"Memphis and its Necropolis\", site 86, inscribed 1979",
+  "source_name": "UNESCO World Heritage Centre — Memphis and its Necropolis (site 86)",
+  "source_url": "https://whc.unesco.org/en/list/86/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "2bdbbe53-729b-4b0c-8764-b8f3262e87bb",
+  "wonder_id": "dd3f9177-aea8-48d5-86ea-488aa4246850",
+  "claim": "UNESCO status via \"Paris, Banks of the Seine\", site 600, inscribed 1991",
+  "source_name": "UNESCO World Heritage Centre — Paris, Banks of the Seine (site 600)",
+  "source_url": "https://whc.unesco.org/en/list/600/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "2c24e6ce-ea91-46b8-9d37-564c3b64016e",
+  "wonder_id": "1f832cd0-a325-4e27-8ba9-8fc2572fcc49",
+  "claim": "UNESCO status, site ID 252, inscription year 1983, construction chronology 1632–1648–1653, architecture and significance",
+  "source_name": "UNESCO World Heritage Centre — Taj Mahal (site 252)",
+  "source_url": "https://whc.unesco.org/en/list/252/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:40:39.300368+00"
+ },
+ {
+  "id": "2c4a55dd-16c5-4e4b-a0b4-59cd39edc562",
+  "wonder_id": "bcfd00ba-d3db-4599-8661-5d65e922a57f",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons — imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "2d1746b2-2f54-42ee-939f-aeffb573afcf",
+  "wonder_id": "1f832cd0-a325-4e27-8ba9-8fc2572fcc49",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons — imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:40:39.300368+00"
+ },
+ {
+  "id": "2dece082-c904-4213-8be4-1a7de51dd582",
+  "wonder_id": "1f832cd0-a325-4e27-8ba9-8fc2572fcc49",
+  "claim": "Live weather, sunrise, sunset, UV and forecast at the site",
+  "source_name": "Open-Meteo API (forecast, at 27.175, 78.041944)",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:40:39.300368+00"
+ },
+ {
+  "id": "2f24b5e4-e8d2-45dc-aaa8-2cafd424c93a",
+  "wonder_id": "9f5ca412-51da-427b-bb83-4e36b6dc09cc",
+  "claim": "UNESCO status, site ID 438, inscription year 1987, total length 21,196 km (2012 survey)",
+  "source_name": "UNESCO World Heritage Centre — The Great Wall (site 438)",
+  "source_url": "https://whc.unesco.org/en/list/438/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "2fc3bb68-7f36-44a5-9722-c4d394769f5a",
+  "wonder_id": "3f56209b-f6c1-4b0f-800c-71b2f2cd3dd3",
+  "claim": "Identity, coordinates, height, architect, materials, official site",
+  "source_name": "Wikidata — Q12495 (Burj Khalifa)",
+  "source_url": "https://www.wikidata.org/wiki/Q12495",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "34745d1d-986c-4ec5-bcc9-508e2e6f095b",
+  "wonder_id": "dd3f9177-aea8-48d5-86ea-488aa4246850",
+  "claim": "Opening pattern, repainting cycle, height variation with temperature",
+  "source_name": "Eiffel Tower official site",
+  "source_url": "https://www.toureiffel.paris/en",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "37507f68-1634-421c-8f04-9fcc731e917e",
+  "wonder_id": "1f832cd0-a325-4e27-8ba9-8fc2572fcc49",
+  "claim": "Agra Fort and Fatehpur Sikri coordinates (nearby distances)",
+  "source_name": "Wikidata — Q171857 (Agra Fort), Q179046 (Fatehpur Sikri)",
+  "source_url": "https://www.wikidata.org/wiki/Q171857",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:40:39.300368+00"
+ },
+ {
+  "id": "484cc5f0-889e-4cca-b7c3-566df07047b4",
+  "wonder_id": "7a0ee6a9-4bd9-49bd-ae19-eaaf7e012685",
+  "claim": "Paid-workforce evidence and Merer diary",
+  "source_name": "Wikipedia — \"Egyptian pyramid construction techniques\"; \"Wadi al-Jarf\"",
+  "source_url": "https://en.wikipedia.org/wiki/Wadi_al-Jarf",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "496867ba-062a-4346-a364-d661cccf5368",
+  "wonder_id": "8942a907-851f-4574-b03d-1fc2e7d18c5b",
+  "claim": "UNESCO status via \"Historic Centre of Rome\", site 91, inscribed 1980",
+  "source_name": "UNESCO World Heritage Centre — Historic Centre of Rome (site 91)",
+  "source_url": "https://whc.unesco.org/en/list/91/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "4ac78474-a876-4619-9dde-018332c36d5a",
+  "wonder_id": "dd3f9177-aea8-48d5-86ea-488aa4246850",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons — imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "50c7b5ee-7557-49b9-8a4f-e6aa95c7aeff",
+  "wonder_id": "9f5ca412-51da-427b-bb83-4e36b6dc09cc",
+  "claim": "Space-visibility and burial legends checked against astronaut testimony and historians",
+  "source_name": "Wikipedia — \"Great Wall of China\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "59f32628-4dc3-4b56-9352-aaf454bd1f66",
+  "wonder_id": "9f5ca412-51da-427b-bb83-4e36b6dc09cc",
+  "claim": "Identity, coordinates, materials, official site, annual visitors",
+  "source_name": "Wikidata — Q12501 (Great Wall of China)",
+  "source_url": "https://www.wikidata.org/wiki/Q12501",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "6386c215-7428-42dc-8f90-c4fb8d90337d",
+  "wonder_id": "3f56209b-f6c1-4b0f-800c-71b2f2cd3dd3",
+  "claim": "Floors, opening date and renaming, Ramadan guidance, visibility reports",
+  "source_name": "Wikipedia — \"Burj Khalifa\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "6703530a-9506-40a5-a7b0-f0c9f5a08b75",
+  "wonder_id": "3f56209b-f6c1-4b0f-800c-71b2f2cd3dd3",
+  "claim": "Observation deck levels and entry route",
+  "source_name": "Burj Khalifa official site / At The Top",
+  "source_url": "https://www.burjkhalifa.ae",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "7a05c75f-0946-45a4-ab57-3b10124feb58",
+  "wonder_id": "dd3f9177-aea8-48d5-86ea-488aa4246850",
+  "claim": "Identity, coordinates, height, designers, materials, official site, visitor count",
+  "source_name": "Wikidata — Q243 (Eiffel Tower)",
+  "source_url": "https://www.wikidata.org/wiki/Q243",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "7f4f49af-e7da-4c9e-8441-8c6ba81e284f",
+  "wonder_id": "bcfd00ba-d3db-4599-8661-5d65e922a57f",
+  "claim": "UNESCO status via \"Carioca Landscapes\", site 1100, inscribed 2012",
+  "source_name": "UNESCO World Heritage Centre — Rio de Janeiro: Carioca Landscapes (site 1100)",
+  "source_url": "https://whc.unesco.org/en/list/1100/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "824d6f57-99c4-4342-bfdf-8652bc516943",
+  "wonder_id": "12124eac-b977-4436-be84-13c284553eec",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons — imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "83b387de-5068-41dc-a1c4-897127e21ad0",
+  "wonder_id": "12124eac-b977-4436-be84-13c284553eec",
+  "claim": "Live weather and sun times at the site",
+  "source_name": "Open-Meteo API (forecast, at -13.163333, -72.545556)",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "891d5319-72c5-4513-afeb-bb30c5ff16af",
+  "wonder_id": "1f832cd0-a325-4e27-8ba9-8fc2572fcc49",
+  "claim": "Identity, coordinates, height, area, material, architect, styles, official site, 2018 visitor count",
+  "source_name": "Wikidata — Q9141 (Taj Mahal)",
+  "source_url": "https://www.wikidata.org/wiki/Q9141",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:40:39.300368+00"
+ },
+ {
+  "id": "8bd00a4c-8d05-443f-9ccf-030d53c6dc11",
+  "wonder_id": "3f56209b-f6c1-4b0f-800c-71b2f2cd3dd3",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons — imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "95f7611a-e671-44e3-91d4-62c3c8287709",
+  "wonder_id": "7a0ee6a9-4bd9-49bd-ae19-eaaf7e012685",
+  "claim": "Heights, block counts, construction dates, seked geometry",
+  "source_name": "Wikipedia — \"Giza pyramid complex\" / \"Great Pyramid of Giza\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "9ed1dc59-0d3e-4d83-857e-e09095465069",
+  "wonder_id": "bcfd00ba-d3db-4599-8661-5d65e922a57f",
+  "claim": "Inauguration, funding, lightning strikes and repairs",
+  "source_name": "Wikipedia — \"Christ the Redeemer (statue)\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "a3c391df-3379-4412-af7e-2e33541e60db",
+  "wonder_id": "7a0ee6a9-4bd9-49bd-ae19-eaaf7e012685",
+  "claim": "Identity, coordinates, complex area",
+  "source_name": "Wikidata — Q12508 (Giza pyramid complex)",
+  "source_url": "https://www.wikidata.org/wiki/Q12508",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "a6f779ba-9ef7-47c2-a3ae-46a46b7fab76",
+  "wonder_id": "12124eac-b977-4436-be84-13c284553eec",
+  "claim": "Identity, coordinates, construction date, sanctuary area, visitor count",
+  "source_name": "Wikidata — Q676203 (Machu Picchu)",
+  "source_url": "https://www.wikidata.org/wiki/Q676203",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "b5efa45c-3820-41f9-900c-c5f96a7acb9e",
+  "wonder_id": "1f832cd0-a325-4e27-8ba9-8fc2572fcc49",
+  "claim": "Opening rule, Friday closure, ticket prices, gates and outlets",
+  "source_name": "Official Taj Mahal website — Visiting Hours",
+  "source_url": "https://www.tajmahal.gov.in/visiting-hours.aspx",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:40:39.300368+00"
+ },
+ {
+  "id": "b81a9d33-ce4c-4092-8bf0-017bccb69738",
+  "wonder_id": "bcfd00ba-d3db-4599-8661-5d65e922a57f",
+  "claim": "Live weather and sun times at the site",
+  "source_name": "Open-Meteo API (forecast, at -22.951916, -43.210464)",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "c2abb6ad-1b39-46ae-a979-872770f5c385",
+  "wonder_id": "dd3f9177-aea8-48d5-86ea-488aa4246850",
+  "claim": "Live weather and sun times at the site",
+  "source_name": "Open-Meteo API (forecast, at 48.858296, 2.294479)",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "cba77ce5-568f-47f2-a194-c816b18892d6",
+  "wonder_id": "8942a907-851f-4574-b03d-1fc2e7d18c5b",
+  "claim": "Live weather and sun times at the site",
+  "source_name": "Open-Meteo API (forecast, at 41.890278, 12.492222)",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "cfca3797-94a9-49d0-aed2-66ec7c13ed26",
+  "wonder_id": "bcfd00ba-d3db-4599-8661-5d65e922a57f",
+  "claim": "Identity, coordinates, height, designers, materials, official site",
+  "source_name": "Wikidata — Q79961 (Christ the Redeemer)",
+  "source_url": "https://www.wikidata.org/wiki/Q79961",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "cfd0c1c4-8764-49ea-9fdb-a49777552c06",
+  "wonder_id": "9f5ca412-51da-427b-bb83-4e36b6dc09cc",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons — imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "d6569a72-03dc-4cd8-86a8-caa5b610e73b",
+  "wonder_id": "8942a907-851f-4574-b03d-1fc2e7d18c5b",
+  "claim": "Identity, coordinates, height, materials, official site, visitor count",
+  "source_name": "Wikidata — Q10285 (Colosseum)",
+  "source_url": "https://www.wikidata.org/wiki/Q10285",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "d985b8eb-3f59-43c6-a157-eb919db33b70",
+  "wonder_id": "8942a907-851f-4574-b03d-1fc2e7d18c5b",
+  "claim": "Construction dates, capacity, hypogeum, velarium, naumachiae",
+  "source_name": "Wikipedia — \"Colosseum\" / \"Naumachia\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Colosseum",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "dd980db7-add6-4a2e-8d06-23c123a3dd52",
+  "wonder_id": "12124eac-b977-4436-be84-13c284553eec",
+  "claim": "UNESCO status, site 274, inscribed 1983, elevation and sanctuary scope",
+  "source_name": "UNESCO World Heritage Centre — Historic Sanctuary of Machu Picchu (site 274)",
+  "source_url": "https://whc.unesco.org/en/list/274/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "e63161da-e4a3-4078-b804-922ea523153e",
+  "wonder_id": "3f56209b-f6c1-4b0f-800c-71b2f2cd3dd3",
+  "claim": "Live weather and sun times at the site",
+  "source_name": "Open-Meteo API (forecast, at 25.197222, 55.274167)",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "f7ab5832-f50b-4ab5-93fd-a1a39e1dfb05",
+  "wonder_id": "7a0ee6a9-4bd9-49bd-ae19-eaaf7e012685",
+  "claim": "Live weather and sun times at the site",
+  "source_name": "Open-Meteo API (forecast, at 29.976111, 31.132778)",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ },
+ {
+  "id": "fcda992b-fbb1-4722-9e36-34d4ab9df783",
+  "wonder_id": "12124eac-b977-4436-be84-13c284553eec",
+  "claim": "Rediscovery history, function, construction evidence",
+  "source_name": "Wikipedia — \"Machu Picchu\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Machu_Picchu",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:45:31.652157+00"
+ }
+]

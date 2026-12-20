@@ -4,6 +4,9 @@
 
 import { getGoldSpot, getGoldPkr, getUsdPkrRate, TROY_OZ_GRAMS } from '@/lib/gold';
 import { fetchSilverRates, type SilverRates } from './rates';
+import { calculatePrayerTimes } from '@/lib/prayer-calc';
+import { wmoCondition } from './weather';
+import { fetchWithTimeout } from '../fetch-timeout';
 
 export interface CityParams {
   city: string;
@@ -16,25 +19,57 @@ export interface CityParams {
 }
 
 // ─── 1. WEATHER ───────────────────────────────────────────────────────────────
+// Static conversion (20 Dec 2026): keyless Open-Meteo, mapped onto the
+// shape the city page already reads. Live in the browser on weather
+// surfaces and baked as the SEO snapshot at build; no API key needed.
+async function openMeteoCurrentHourly(lat: number, lon: number) {
+  const res = await fetchWithTimeout(
+    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+      '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
+      '&hourly=temperature_2m,weather_code&forecast_days=2&timezone=auto',
+    { next: { revalidate: 3600 } } as RequestInit,
+  );
+  if (!res.ok) return null;
+  return res.json();
+}
+
 export async function fetchWeather(lat: number, lon: number) {
   try {
-    const res = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${process.env.NEXT_PUBLIC_OPENWEATHER_KEY}`,
-      { next: { revalidate: 3600 } }
-    );
-    if (!res.ok) return null;
-    return res.json();
+    const data = await openMeteoCurrentHourly(lat, lon);
+    const cur = data?.current;
+    if (!cur) return null;
+    return {
+      main: {
+        temp: cur.temperature_2m,
+        feels_like: cur.apparent_temperature,
+        humidity: Math.round(cur.relative_humidity_2m ?? 0),
+      },
+      wind: { speed: (cur.wind_speed_10m ?? 0) / 3.6 },
+      weather: [{ main: wmoCondition(cur.weather_code), description: wmoCondition(cur.weather_code) }],
+    };
   } catch { return null; }
 }
 
 export async function fetchHourlyForecast(lat: number, lon: number) {
   try {
-    const res = await fetch(
-      `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&cnt=8&appid=${process.env.NEXT_PUBLIC_OPENWEATHER_KEY}`,
-      { next: { revalidate: 3600 } }
-    );
-    if (!res.ok) return null;
-    return res.json();
+    const data = await openMeteoCurrentHourly(lat, lon);
+    const times: string[] = data?.hourly?.time ?? [];
+    if (!times.length) return null;
+    const now = Date.now();
+    let start = times.findIndex((t) => new Date(t).getTime() >= now - 3600_000);
+    if (start < 0) start = 0;
+    const list = times.slice(start, start + 8).map((t, j) => {
+      const i = start + j;
+      const cond = wmoCondition(data.hourly.weather_code?.[i]);
+      return {
+        dt: Math.floor(new Date(t).getTime() / 1000),
+        dt_txt: t.replace('T', ' '),
+        main: { temp: data.hourly.temperature_2m?.[i] },
+        weather: [{ main: cond, description: cond }],
+        sys: { pod: 'd' },
+      };
+    });
+    return { list };
   } catch { return null; }
 }
 
@@ -42,7 +77,7 @@ export async function fetchHourlyForecast(lat: number, lon: number) {
 export async function fetchSunMoon(lat: number, lon: number) {
   try {
     const today = new Date().toISOString().split('T')[0];
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://api.sunrise-sunset.org/json?lat=${lat}&lng=${lon}&date=${today}&formatted=0`,
       { next: { revalidate: 86400 } }
     );
@@ -52,17 +87,12 @@ export async function fetchSunMoon(lat: number, lon: number) {
 }
 
 // ─── 3. PRAYER TIMES ──────────────────────────────────────────────────────────
+// Computed locally (solar formula, Karachi method, Hanafi) for the
+// current date — baked at build, recomputed in the browser where the
+// client prayer components run. Never a stale baked timetable.
 export async function fetchPrayerTimes(lat: number, lon: number) {
-  try {
-    const today = new Date();
-    const dateStr = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
-    const res = await fetch(
-      `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lon}&method=1`,
-      { next: { revalidate: 86400 } }
-    );
-    if (!res.ok) return null;
-    return res.json();
-  } catch { return null; }
+  const timings = calculatePrayerTimes(new Date(), lat, lon, 1, 1);
+  return { code: 200, data: { timings } };
 }
 
 // ─── 4. GOLD & METAL RATES ───────────────────────────────────────────────────
@@ -107,7 +137,7 @@ export async function fetchGoldRates(currency = 'PKR') {
 // the same keyless USD/PKR rate the gold helper itself uses.
 export async function fetchGoldChangePercent(): Promise<number | null> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=pax-gold',
       { next: { revalidate: 3600 } }
     );
@@ -130,7 +160,7 @@ export async function fetchSilverPkr(): Promise<SilverRates | null> {
 // ─── 5. CRYPTO (CoinGecko - no key) ──────────────────────────────────────────
 export async function fetchCrypto() {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd,pkr',
       { next: { revalidate: 3600 } }
     );
@@ -143,7 +173,7 @@ export async function fetchCrypto() {
 export async function fetchCityNews(city: string, country: string) {
   try {
     const query = encodeURIComponent(`${city} ${country}`);
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://gnews.io/api/v4/search?q=${query}&lang=en&max=10&token=${process.env.NEXT_PUBLIC_GNEWS_KEY}`,
       { next: { revalidate: 3600 } }
     );
@@ -155,7 +185,7 @@ export async function fetchCityNews(city: string, country: string) {
 // ─── 7. SPORTS ────────────────────────────────────────────────────────────────
 export async function fetchSports(countryCode: string) {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?c=${countryCode}&s=Cricket`,
       { next: { revalidate: 86400 } }
     );
@@ -167,7 +197,7 @@ export async function fetchSports(countryCode: string) {
 // ─── 8. WIKIPEDIA CITY INFO ───────────────────────────────────────────────────
 export async function fetchWikiSummary(city: string) {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(city)}`,
       { next: { revalidate: 2592000 } } // 30 days
     );
@@ -179,7 +209,7 @@ export async function fetchWikiSummary(city: string) {
 // ─── 9. FAMOUS PEOPLE ─────────────────────────────────────────────────────────
 export async function fetchFamousPersonalities(city: string) {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=notable+people+born+in+${encodeURIComponent(city)}&srlimit=7&format=json&origin=*`,
       { next: { revalidate: 2592000 } }
     );
@@ -191,7 +221,7 @@ export async function fetchFamousPersonalities(city: string) {
 // ─── 10. FAMOUS PLACES ────────────────────────────────────────────────────────
 export async function fetchFamousPlaces(city: string) {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=famous+landmarks+${encodeURIComponent(city)}&srlimit=6&format=json&origin=*`,
       { next: { revalidate: 2592000 } }
     );
@@ -221,7 +251,7 @@ export async function fetchEconomy(countryCode: string) {
 // ─── 12. EMERGENCY CONTACTS ───────────────────────────────────────────────────
 export async function fetchEmergencyContacts(countryCode: string) {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://emergencynumberapi.com/api/country/${countryCode}`,
       { next: { revalidate: 2592000 } }
     );
@@ -232,8 +262,9 @@ export async function fetchEmergencyContacts(countryCode: string) {
 
 // ─── 13. AIR QUALITY ──────────────────────────────────────────────────────────
 export async function fetchAirQuality(lat: number, lon: number) {
+  if (!process.env.NEXT_PUBLIC_OPENWEATHER_KEY) return null;
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${process.env.NEXT_PUBLIC_OPENWEATHER_KEY}`,
       { next: { revalidate: 3600 } }
     );
@@ -245,9 +276,10 @@ export async function fetchAirQuality(lat: number, lon: number) {
 // ─── 14. CURRENCY RATES ───────────────────────────────────────────────────────
 export async function fetchCurrencyRates(base = 'USD') {
   try {
-    const res = await fetch(
-      `https://v6.exchangerate-api.com/v6/${process.env.NEXT_PUBLIC_EXCHANGE_KEY}/latest/${base}`,
-      { next: { revalidate: 86400 } }
+    // Keyless endpoint (static conversion): no exchange key required.
+    const res = await fetchWithTimeout(
+      `https://open.er-api.com/v6/latest/${base}`,
+      { next: { revalidate: 86400 } } as RequestInit
     );
     if (!res.ok) return null;
     return res.json();
@@ -258,7 +290,7 @@ export async function fetchCurrencyRates(base = 'USD') {
 export async function fetchHolidays(countryCode: string) {
   try {
     const year = new Date().getFullYear();
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://date.nager.at/api/v3/PublicHolidays/${year}/${countryCode}`,
       { next: { revalidate: 86400 } }
     );

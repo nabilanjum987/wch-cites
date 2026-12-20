@@ -40,5 +40,17 @@ export function buildCityGoldFaqs(
       q: `Why can the gold figure on this page differ from the site ticker?`,
       a: GOLD_TICKER_NOTE,
     },
+    {
+      q: `What is the gold rate today in ${cityName} for 1 tola 24K?`,
+      a: `Gold rate today in ${cityName} for 1 tola of 24 karat gold is PKR ${fmt(perTola)}, from the ${feedLabel} converted to rupees. One tola is 11.6638 grams, so the tola rate is the per gram rate of PKR ${fmt(perGram)} multiplied by 11.6638. The karat table above lists 22K, 21K and 18K for the same city.`,
+    },
+    {
+      q: `What is today gold rate in ${cityName} 22 carat per tola?`,
+      a: `Today gold rate in ${cityName} for 22 carat is PKR ${fmt(perTola * (22 / 24))} per tola, which is 22/24 of the 24 karat tola rate of PKR ${fmt(perTola)}. Most jewellery sold in ${cityName} is 22K or 21K, and the shop price adds making charges over this metal value, so compare the karat and weight before comparing quotes.`,
+    },
+    {
+      q: `Where can I see the gold rate in Pakistan today for all cities?`,
+      a: `The gold rate in Pakistan today for all cities is on the WorldCityHub gold rate hub, with 24K, 22K, 21K and 18K prices per gram and per tola, weights from 1 gram to 10 tola, and links to each city page. The rate is one national spot-derived figure, so ${cityName} starts from the same rate as Lahore, Karachi and Islamabad.`,
+    },
   ];
 }

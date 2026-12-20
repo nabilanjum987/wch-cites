@@ -153,19 +153,9 @@
   /* --space-subdesc is theme-independent: inherited from :root. */
 }
 
-/* Stage 2 (2026-11-03): homepage hero, LIGHT mode only. The owner
-   found the light hero washed out: the animated headline's pastel
-   indigo-to-cyan gradient sits on the near-white light background
-   and loses contrast, and the two decorative colour blobs wash the
-   panel further. Scoped to the hero section (class .home-hero, set
-   in HomeClient) so no other page or section is affected; dark mode
-   keeps the original look, which the owner approved. */
-[data-theme="light"] .home-hero h1 {
-  background-image: linear-gradient(to right, #4338ca, #7e22ce, #0e7490);
-}
-[data-theme="light"] .home-hero .blur-3xl {
-  opacity: 0.4;
-}
+/* Homepage hero (20 Dec 2026 visual self-check fix): the headline is
+   solid theme text and the glow blobs are gone in both themes, so
+   the old light-mode hero gradient/blur overrides were removed. */
 
 /* ─── GLOBAL BASE ─────────────────────────────────────────────────────────── */
 html, body {

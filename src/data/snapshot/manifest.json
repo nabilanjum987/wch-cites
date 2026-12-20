@@ -1,0 +1,26 @@
+{
+ "exported": "2026-12-20",
+ "source": "Supabase Table Editor CSV export by Sayyed",
+ "tables": {
+  "personalities": 37,
+  "cities": 5,
+  "countries": 1,
+  "provinces": 3,
+  "events": 20,
+  "wonders": 18,
+  "wonder_media": 25,
+  "wonder_sources": 43,
+  "oceans": 16,
+  "ocean_media": 14,
+  "ocean_sources": 26,
+  "oceans_seas": 6,
+  "emergency_contacts": 9,
+  "famous_foods": 6,
+  "heritage_products": 6,
+  "holidays": 8,
+  "horoscope_signs": 12,
+  "landmarks": 8,
+  "national_teams": 3,
+  "natural_resources": 6
+ }
+}

@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from './fetch-timeout';
 // ─────────────────────────────────────────────────────────────────────────────
 // Today's World (WP2 Slice 5 / Q5, frozen spec §5) — SERVER data.
 // Computed live from Open-Meteo across a fixed sample of world cities:
@@ -38,7 +39,7 @@ export interface TodaysWorldData {
 
 async function jget(url: string, revalidate: number): Promise<any | null> {
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       signal: AbortSignal.timeout(8000),
       next: { revalidate },
       headers: { 'User-Agent': 'WorldCityHub/1.0' },

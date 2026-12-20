@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pakistan Calendar by WorldCityHub</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0a0f1e; color: #fff; padding: 14px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .head h1 { font-size: 16px; font-weight: 700; }
+  .head .mo { color: #9fd8e8; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+  .wd { text-align: center; font-size: 10px; color: #8a93a6; padding: 2px 0; }
+  .cell { min-height: 40px; border-radius: 8px; padding: 4px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; }
+  .cell.empty { background: transparent; }
+  .cell.today { outline: 1.5px solid #67e8f9; background: rgba(103,232,249,.10); }
+  .cell .num { font-size: 11px; font-weight: 600; color: #c9d2e0; text-align: right; }
+  .dots { display: flex; gap: 3px; margin-top: auto; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 999px; flex: none; }
+  .dot.hol { background: #34d399; }
+  .dot.evt { background: #67e8f9; }
+  ul { list-style: none; margin-top: 12px; border-top: 1px solid rgba(255,255,255,.08); }
+  li { display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13px; }
+  li .date { color: #9fd8e8; font-weight: 600; width: 52px; flex: none; }
+  li.none { color: #8a93a6; }
+  .foot { margin-top: 12px; text-align: center; font-size: 12px; color: #8a93a6; }
+  .foot a { color: #67e8f9; font-weight: 700; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="head"><h1>Pakistan Calendar</h1><span class="mo" id="mo"></span></div>
+  <div class="grid" id="grid"></div>
+  <ul id="list"></ul>
+  <p class="foot">Calendar by <a href="https://worldcityhub.com/pakistan/calendar" target="_top" rel="noopener">WorldCityHub</a> · <a href="https://worldcityhub.com/pakistan/calendar" target="_top" rel="noopener">Full year, downloads &amp; embed</a></p>
+<script>
+// Current month rendered in the visitor's browser (Asia/Karachi
+// today) from baked snapshot entries — never a stale month.
+var ENTRIES = [{"id":"wch-1cd2fae4-15ba-4fad-81c8-b38756f6f8b1","title":"Kashmir Day","kind":"holiday","date":"2026-02-05"},{"id":"wch-bcf09b57-faee-4559-9462-40e438069fd4","title":"Pakistan Day","kind":"holiday","date":"2026-03-23"},{"id":"wch-72bd386e-5b8b-40f9-a26e-5d7087e9ef4d","title":"Labour Day","kind":"holiday","date":"2026-05-01"},{"id":"wch-99e69690-8d31-417d-82f6-4b27aa311c99","title":"Youm-e-Takbeer","kind":"holiday","date":"2026-05-28"},{"id":"wch-fd0fac32-d7b7-4706-8f23-a68267502268","title":"Independence Day","kind":"holiday","date":"2026-08-14"},{"id":"wch-a88f8fbf-a90d-4aa0-b042-8546ff831710","title":"Iqbal Day","kind":"holiday","date":"2026-11-09"},{"id":"wch-e4fb586b-4098-4751-b676-c92216748f56","title":"Sindhi Cultural Day (Ekta Day), Karachi","kind":"event","date":"2026-12-06"},{"id":"wch-458043e8-b27d-4c92-afcc-b0d51d51006b","title":"Quaid-e-Azam Day","kind":"holiday","date":"2026-12-25"},{"id":"wch-f22c887c-2a18-4ec5-8212-9b6c26ae683e","title":"Kashmir Day","kind":"holiday","date":"2027-02-05"},{"id":"wch-aa9477dd-1a38-4e80-b3d1-3879766b83a8","title":"Pakistan Day","kind":"holiday","date":"2027-03-23"},{"id":"wch-b2027d7b-633f-4de6-900f-3d6918ff53ff","title":"Pakistan Day Parade","kind":"event","date":"2027-03-23"},{"id":"wch-b9b22c21-6c37-4339-8f79-73f8feba0729","title":"Labour Day","kind":"holiday","date":"2027-05-01"},{"id":"wch-92db9af4-ca5b-48fc-a901-4eaadff552b6","title":"Youm-e-Takbeer","kind":"holiday","date":"2027-05-28"},{"id":"wch-36f2296c-e8c0-419f-ba4c-cd28329ebb74","title":"Independence Day","kind":"holiday","date":"2027-08-14"},{"id":"wch-38f3088f-66f2-4a03-86fd-a510fb907fa6","title":"Iqbal Day","kind":"holiday","date":"2027-11-09"},{"id":"wch-3bb77374-f9e8-49b1-8035-a71245dfe677","title":"Quaid-e-Azam Day","kind":"holiday","date":"2027-12-25"}];
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+var year = Number(todayIso.slice(0, 4)), monthIdx = Number(todayIso.slice(5, 7)) - 1;
+document.getElementById('mo').textContent = MONTHS[monthIdx] + ' ' + year;
+document.title = 'Pakistan Calendar ' + year + ' by WorldCityHub';
+var byDate = {};
+ENTRIES.forEach(function (e) { (byDate[e.date] = byDate[e.date] || []).push(e); });
+var esc = function (s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+var cells = ['Mo','Tu','We','Th','Fr','Sa','Su'].map(function (d) { return '<div class="wd">' + d + '</div>'; });
+var lead = (new Date(Date.UTC(year, monthIdx, 1)).getUTCDay() + 6) % 7;
+var days = new Date(Date.UTC(year, monthIdx + 1, 0)).getUTCDate();
+for (var i = 0; i < lead; i++) cells.push('<div class="cell empty"></div>');
+for (var d = 1; d <= days; d++) {
+  var iso = year + '-' + String(monthIdx + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  var dayEntries = byDate[iso] || [];
+  var dots = dayEntries.map(function (e) {
+    return '<span class="dot ' + (e.kind === 'holiday' ? 'hol' : 'evt') + '" title="' + esc(e.title) + '"></span>';
+  }).join('');
+  var cls = ['cell', iso === todayIso ? 'today' : '', dayEntries.length ? 'has' : ''].filter(Boolean).join(' ');
+  cells.push('<div class="' + cls + '"><span class="num">' + d + '</span><span class="dots">' + dots + '</span></div>');
+}
+document.getElementById('grid').innerHTML = cells.join('');
+var monthEntries = ENTRIES.filter(function (e) { return Number(e.date.slice(5, 7)) - 1 === monthIdx && Number(e.date.slice(0, 4)) === year; });
+document.getElementById('list').innerHTML = monthEntries.length
+  ? monthEntries.map(function (e) {
+      var label = new Date(e.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      return '<li><span class="date">' + label + '</span><span class="dot ' + (e.kind === 'holiday' ? 'hol' : 'evt') + '"></span><span>' + esc(e.title) + '</span></li>';
+    }).join('')
+  : '<li class="none">No holidays or events listed this month.</li>';
+</script>
+</body>
+</html>

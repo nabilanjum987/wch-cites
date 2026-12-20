@@ -4,11 +4,13 @@ import { Suspense } from 'react';
 import CountryPage from './CountryClient';
 import CountryInventory from '@/components/shared/CountryInventory';
 import ImproveCTA from '@/components/shared/ImproveCTA';
+import PakistanHubLinks from '@/components/research/PakistanHubLinks';
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbJsonLd, countryCrumbs, countryJsonLd, titleCaseSlug } from '@/lib/seo/breadcrumbs';
 import { fetchWorldBankLatest, countrySlugToIso2, type WBValues } from '@/lib/apis/worldbank';
 import { gnewsSearch, type NewsArticle } from '@/lib/apis/news';
 import { CAPITALS } from '@/lib/capitals-table';
+import { countryParams } from '@/lib/static-params';
 
 // D2 (hubs family fix, 3 Nov 2026): the [country] fallback used to serve
 // an indexable "We're building out the full country profile" shell for
@@ -131,7 +133,12 @@ export default async function Page({ params }: PageProps) {
       <Suspense fallback={null}>
         <CountryInventory countrySlug={p.country} />
       </Suspense>
+      {p.country === 'pakistan' && <PakistanHubLinks />}
       <ImproveCTA country={p.country} label={titleCase(p.country)} />
     </>
   );
+}
+
+export function generateStaticParams() {
+  return countryParams();
 }

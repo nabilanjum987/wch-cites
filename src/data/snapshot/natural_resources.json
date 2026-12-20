@@ -1,0 +1,74 @@
+[
+ {
+  "id": "29c2c48b-74e0-48b7-a79a-258635a1c6e6",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "name": "Natural Gas",
+  "emoji": "🔥",
+  "rank": "World top 20",
+  "description": "Top 20 global reserves. Provides significant domestic energy supply.",
+  "quantity": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "69f6668e-10aa-438f-8f7b-e11c4b6976ec",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "name": "Water",
+  "emoji": "🌊",
+  "rank": "Top 10 river systems",
+  "description": "Indus River system — one of the great river systems of the world, feeding all agriculture.",
+  "quantity": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "9a2d9794-d503-41f8-9111-62dac4ee078d",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "name": "Salt",
+  "emoji": "🪨",
+  "rank": "World 2nd largest mine",
+  "description": "Khewra Salt Mine — world's second largest salt mine, mined since the 1200s.",
+  "quantity": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "a5aec5b1-5f41-4995-a159-d7eda06ff6ad",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "name": "Gemstones",
+  "emoji": "💎",
+  "rank": "Globally renowned",
+  "description": "Emeralds, rubies, topaz, and tourmaline from KPK and Gilgit-Baltistan mountains.",
+  "quantity": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "d2b1fa42-1a4d-4588-9c2a-cda55001bb13",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "name": "Copper & Gold",
+  "emoji": "🟡",
+  "rank": "World top 5 deposit",
+  "description": "Reko Diq in Balochistan — one of the world's largest undeveloped copper-gold deposits.",
+  "quantity": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "dfca0de4-25e9-4f33-ba69-fe1c66dc3abd",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "name": "Coal",
+  "emoji": "⚫",
+  "rank": "2nd largest in Asia",
+  "description": "Thar Coal Field — one of the largest lignite reserves in the world.",
+  "quantity": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ }
+]

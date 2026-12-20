@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { cleanFormValue, insertFormRow, isBotTrap } from '@/lib/forms';
 
 const titleCase = (s: string) =>
   s.replace(/-/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase());
@@ -30,30 +31,36 @@ export default function ImproveForm() {
     e.preventDefault();
     if (state === 'sending') return;
     const form = new FormData(e.currentTarget);
-    setState('sending');
-    try {
-      const res = await fetch('/api/suggest', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          country,
-          city,
-          pageType: form.get('pageType'),
-          category: form.get('category'),
-          message: form.get('message'),
-          name: form.get('name'),
-          email: form.get('email'),
-          website: form.get('website'), // honeypot — humans never see this field
-          startedAt: startedAt.current,
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string };
-      if (res.ok && data.ok) setState('done');
-      else if (data.code === 'not_active') setState('inactive');
-      else setState('error');
-    } catch {
-      setState('error');
+    // Direct browser-to-Supabase insert (static conversion). Same
+    // honeypot/time-trap/validation the old /api/suggest route applied.
+    if (isBotTrap(String(form.get('website') ?? ''), startedAt.current)) {
+      setState('done');
+      return;
     }
+    const row = {
+      country: cleanFormValue(country, 60),
+      city: cleanFormValue(city, 60) || null,
+      page_type: cleanFormValue(form.get('pageType'), 30) || null,
+      category: cleanFormValue(form.get('category'), 40),
+      message: cleanFormValue(form.get('message'), 2000),
+      name: cleanFormValue(form.get('name'), 80) || null,
+      email: cleanFormValue(form.get('email'), 120) || null,
+    };
+    const CATEGORIES = ['Correction', 'Missing information', 'New place or fact', 'Broken or wrong data', 'Other'];
+    const PAGE_TYPES = ['City guide', 'Country page', 'Province page', 'Weather', 'Prayer times', 'Rates', 'News', 'Economy', 'Events', 'Sports', 'Other'];
+    if (
+      !row.country || row.message.length < 10 || !CATEGORIES.includes(row.category) ||
+      (row.page_type && !PAGE_TYPES.includes(row.page_type)) ||
+      (row.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email))
+    ) {
+      setState('error');
+      return;
+    }
+    setState('sending');
+    const result = await insertFormRow('suggestions', row);
+    if (result.ok) setState('done');
+    else if (result.code === 'not_active') setState('inactive');
+    else setState('error');
   }
 
   if (state === 'done') {

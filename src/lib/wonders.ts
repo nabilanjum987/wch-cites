@@ -14,7 +14,8 @@
 // the API is down the live blocks simply do not render (fallback rule).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { getSupabase } from '@/lib/supabase';
+import { SNAPSHOT } from '@/lib/snapshot';
+import { fetchWithTimeout } from './fetch-timeout';
 
 export interface WonderMedia {
   fileTitle: string;
@@ -5675,20 +5676,20 @@ export function heroMedia(wonder: Wonder): WonderMedia {
 
 // ── Database-first read (migration 0001) with baked fallback ───────────────
 async function getWonderFromDb(slug: string): Promise<Wonder | null> {
+  // Static conversion (20 Dec 2026): snapshot lookup instead of live
+  // Supabase. Same semantics: published row + curated payload + media
+  // required, else the baked registry record wins.
   try {
-    const supabase = getSupabase();
-    const query = supabase.from('wonders').select('*').eq('slug', slug).eq('status', 'published').single();
-    const { data: row, error } = await Promise.race([
-      query,
-      new Promise<{ data: null; error: Error }>((resolve) =>
-        setTimeout(() => resolve({ data: null, error: new Error('timeout') }), 2500),
-      ),
-    ]);
-    if (error || !row || !row.curated) return null;
-    const [{ data: media }, { data: sources }] = await Promise.all([
-      supabase.from('wonder_media').select('*').eq('wonder_id', row.id).order('sort_order'),
-      supabase.from('wonder_sources').select('*').eq('wonder_id', row.id),
-    ]);
+    const row = SNAPSHOT.wonders.find(
+      (r) => r.slug === slug && r.status === 'published',
+    ) as Record<string, any> | undefined;
+    if (!row || !row.curated) return null;
+    const media = SNAPSHOT.wonder_media
+      .filter((m) => m.wonder_id === row.id)
+      .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0)) as Record<string, any>[];
+    const sources = SNAPSHOT.wonder_sources.filter(
+      (x) => x.wonder_id === row.id,
+    ) as Record<string, any>[];
     if (!media || media.length === 0) return null; // incomplete row → baked set wins
     const c = row.curated as Wonder['architecture'] & Record<string, unknown>;
     return {
@@ -5871,7 +5872,7 @@ export async function getWonderLive(lat: number, lng: number, timezone: string):
       `&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,uv_index,is_day` +
       `&hourly=temperature_2m&daily=sunrise,sunset,uv_index_max,temperature_2m_max,temperature_2m_min` +
       `&timezone=${encodeURIComponent(timezone)}&forecast_days=3`;
-    const res = await fetch(url, { next: { revalidate: 1800 } });
+    const res = await fetchWithTimeout(url, { next: { revalidate: 1800 } });
     if (!res.ok) return null;
     const d = await res.json();
     const cur = d.current;

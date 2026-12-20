@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from '../fetch-timeout';
 export interface HijriDate {
   date: string;
   month: { en: string; ar: string; number: number };
@@ -70,7 +71,7 @@ export async function fetchMoonPhase(lat: number, lng: number): Promise<MoonPhas
     const mm = String(today.getMonth() + 1).padStart(2, '0');
     const dd = String(today.getDate()).padStart(2, '0');
     const url = `https://api.astronautica.com/v1/moon?date=${yyyy}-${mm}-${dd}&lat=${lat}&lon=${lng}`;
-    const res = await fetch(url);
+    const res = await fetchWithTimeout(url);
     if (!res.ok) return null;
     const data = await res.json();
     return {
@@ -105,7 +106,7 @@ export function getMoonPhaseName(illumination: number): string {
 
 export async function fetchGoldPrice(): Promise<number | null> {
   try {
-    const res = await fetch('https://api.metals.live/v1/spot/gold');
+    const res = await fetchWithTimeout('https://api.metals.live/v1/spot/gold');
     if (!res.ok) return null;
     const data = await res.json();
     return data[0]?.price || null;
@@ -116,7 +117,7 @@ export async function fetchGoldPrice(): Promise<number | null> {
 
 export async function fetchSilverPrice(): Promise<number | null> {
   try {
-    const res = await fetch('https://api.metals.live/v1/spot/silver');
+    const res = await fetchWithTimeout('https://api.metals.live/v1/spot/silver');
     if (!res.ok) return null;
     const data = await res.json();
     return data[0]?.price || null;
@@ -128,7 +129,7 @@ export async function fetchSilverPrice(): Promise<number | null> {
 export async function fetchQuranVerse(): Promise<{ text: string; surah: string; ayah: number } | null> {
   try {
     const ayahNum = Math.floor(Math.random() * 6236) + 1;
-    const res = await fetch(`https://api.alquran.cloud/v1/ayah/${ayahNum}/en.sahih`);
+    const res = await fetchWithTimeout(`https://api.alquran.cloud/v1/ayah/${ayahNum}/en.sahih`);
     if (!res.ok) return null;
     const data = await res.json();
     if (data.code === 200) {
@@ -146,7 +147,7 @@ export async function fetchQuranVerse(): Promise<{ text: string; surah: string; 
 
 export async function fetchHadith(): Promise<{ text: string; narrator: string; book: string } | null> {
   try {
-    const res = await fetch('https://hadithapi.com/api/hadiths?limit=1&random=true', {
+    const res = await fetchWithTimeout('https://hadithapi.com/api/hadiths?limit=1&random=true', {
       headers: { 'Content-Type': 'application/json' },
     });
     if (!res.ok) return null;

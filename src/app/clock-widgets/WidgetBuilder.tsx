@@ -8,7 +8,7 @@
 // cannot be switched off in the snippet (that is stated plainly
 // beside the code, not hidden).
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { CLOCK_CATALOGUE, getClock } from '@/components/clocks/clock-data';
 import { CLOCK_DESIGNS } from '@/components/clocks/designs';
@@ -17,6 +17,12 @@ const ORIGIN = 'https://worldcityhub.com';
 
 export default function WidgetBuilder({ initialCity }: { initialCity: string }) {
   const [cityId, setCityId] = useState(() => getClock(initialCity)?.id ?? 'karachi');
+  // ?city= preselect, read in the browser (static hosting).
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('city');
+    const found = q ? getClock(q) : undefined;
+    if (found) setCityId(found.id);
+  }, []);
   const [designId, setDesignId] = useState('auto');
   const [copied, setCopied] = useState(false);
 

@@ -1,7 +1,10 @@
 import { getGoldSpot, getGoldPkr, TROY_OZ_GRAMS, TOLA_GRAMS } from './gold';
+import { calculatePrayerTimes } from './prayer-calc';
+import { fetchWithTimeout } from './fetch-timeout';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Ticker data layer (WP2 Slice 1) — SERVER ONLY.
+// Ticker data layer — runs at build (baked snapshot) AND in the
+// visitor's browser (live refresh). All sources keyless.
 // Every figure comes from a live, free source at render time; an item is
 // emitted ONLY when its source responded. Nothing is hard-coded and
 // nothing is estimated silently — the one modelled figure (world
@@ -39,10 +42,9 @@ export interface SiteItem {
 
 async function jget(url: string, revalidate: number): Promise<any | null> {
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       signal: AbortSignal.timeout(6000),
       next: { revalidate },
-      headers: { 'User-Agent': 'WorldCityHub/1.0' },
     } as RequestInit);
     if (!res.ok) return null;
     return await res.json();
@@ -53,10 +55,9 @@ async function jget(url: string, revalidate: number): Promise<any | null> {
 
 async function tget(url: string, revalidate: number): Promise<string | null> {
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       signal: AbortSignal.timeout(6000),
       next: { revalidate },
-      headers: { 'User-Agent': 'WorldCityHub/1.0' },
     } as RequestInit);
     if (!res.ok) return null;
     return await res.text();
@@ -76,23 +77,17 @@ interface PrayerNext {
 }
 
 async function nextPrayer(lat: number, lng: number, tz: string, dateOffset = 0): Promise<PrayerNext | null> {
+  // Local solar formula (static conversion): next prayer computed for
+  // the current date in the browser / at build, no Aladhan dependency.
   const d = new Date(Date.now() + dateOffset * 86400000);
-  const dd = String(d.getUTCDate()).padStart(2, '0');
-  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
-  const data = await jget(
-    `https://api.aladhan.com/v1/timings/${dd}-${mm}-${d.getUTCFullYear()}?latitude=${lat}&longitude=${lng}&method=1`,
-    300,
-  );
-  const timings = data?.data?.timings;
-  if (!timings) return null;
+  const timings = calculatePrayerTimes(d, lat, lng, 1, 1);
   const nowLocal = new Date(new Date().toLocaleString('en-US', { timeZone: tz }));
-  for (const name of ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']) {
-    const raw: string | undefined = timings[name];
-    if (!raw) continue;
-    const [hh, mi] = raw.split(' ')[0].split(':').map(Number);
+  for (const name of ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'] as const) {
+    const raw = timings[name];
+    const [hh, mi] = raw.split(':').map(Number);
     const at = new Date(nowLocal);
     at.setHours(hh, mi, 0, 0);
-    if (at.getTime() > nowLocal.getTime()) {
+    if (dateOffset > 0 || at.getTime() > nowLocal.getTime()) {
       const h12 = ((hh + 11) % 12) + 1;
       return { name, time: `${h12}:${String(mi).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`, at: Date.now() + (at.getTime() - nowLocal.getTime()) };
     }

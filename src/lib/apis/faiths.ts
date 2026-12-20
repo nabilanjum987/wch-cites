@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from '../fetch-timeout';
 // Christian APIs
 export interface BibleVerse {
   text: string;
@@ -7,7 +8,7 @@ export interface BibleVerse {
 
 export async function fetchBibleVerse(reference: string = 'john+3:16'): Promise<BibleVerse | null> {
   try {
-    const res = await fetch(`https://bible-api.com/${reference}`);
+    const res = await fetchWithTimeout(`https://bible-api.com/${reference}`);
     if (!res.ok) return null;
     const data = await res.json();
     return {
@@ -119,7 +120,7 @@ export async function fetchShabbatTimes(lat: number, lng: number): Promise<Shabb
     friday.setDate(today.getDate() + ((5 - today.getDay() + 7) % 7 || 7));
     const dateStr = friday.toISOString().split('T')[0];
 
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://www.hebcal.com/shabbat?cfg=json&lat=${lat}&lon=${lng}&date=${dateStr}`
     );
     if (!res.ok) return null;
@@ -144,7 +145,7 @@ export async function fetchShabbatTimes(lat: number, lng: number): Promise<Shabb
 export async function fetchHebrewDate(): Promise<string> {
   try {
     const today = new Date();
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://www.hebcal.com/converter?cfg=json&date=${today.toISOString().split('T')[0]}&g2h=1`
     );
     if (!res.ok) return 'Nisan 1, 5785';
@@ -172,7 +173,7 @@ export interface Hukamnama {
 
 export async function fetchHukamnama(): Promise<Hukamnama | null> {
   try {
-    const res = await fetch('https://api.sikhnet.com/hukamnama/today');
+    const res = await fetchWithTimeout('https://api.sikhnet.com/hukamnama/today');
     if (!res.ok) return null;
     const data = await res.json();
     return {

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getHubOceans, getOceanLive, oceanHero, seaStateLabel } from '@/lib/oceans';
+import { getHubOceans, getOceanLive, oceanHero, oceanHeroSrc, seaStateLabel } from '@/lib/oceans';
 
 // Oceans hub (WP5 / marathon Q10; final28-P1), server-rendered,
 // mirroring the wonders hub treatment. The list is generated from
@@ -54,7 +54,7 @@ export default async function OceansIndex() {
           <span className="text-gray-200">Oceans</span>
         </nav>
         <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Oceans of the World</h1>
-        <p className="mt-3 max-w-3xl leading-relaxed text-gray-300">
+        <p className="mt-3 max-w-4xl leading-relaxed text-gray-300">
           An ocean guide with a pulse: the verified facts, size, depth, shores, the monsoon that rules it, checked
           against Wikidata and Wikipedia, plus a live marine layer no static page can offer: today&apos;s wave height
           and swell from the Open-Meteo Marine API and the weather on its coasts right now. Every photograph is openly
@@ -73,7 +73,7 @@ export default async function OceansIndex() {
                 className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition hover:border-sky-400/40"
               >
                 <div className="relative aspect-[16/9]">
-                  <Image src={hero.fileUrl} alt={hero.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                  <Image src={oceanHeroSrc(o.slug, hero, 800)} alt={hero.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                 </div>
                 <div className="p-5">
                   <h3 className="text-xl font-bold group-hover:text-sky-300">{o.name}</h3>

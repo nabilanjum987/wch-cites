@@ -1,0 +1,254 @@
+[
+ {
+  "id": "05be5fc8-11eb-4fc2-8e93-223a43eda366",
+  "slug": "aquarius",
+  "name": "Aquarius",
+  "tradition": "western",
+  "symbol": "♒",
+  "emoji": "🏺",
+  "date_range": "January 20 - February 18",
+  "element": "Air",
+  "ruling_planet": "Uranus",
+  "lucky_color": "Blue",
+  "lucky_number": "11",
+  "traits": [
+   "Progressive",
+   "Original",
+   "Humanitarian",
+   "Detached"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "0b907d14-7e8c-4ad3-ac4f-6ca792033c87",
+  "slug": "taurus",
+  "name": "Taurus",
+  "tradition": "western",
+  "symbol": "♉",
+  "emoji": "🐂",
+  "date_range": "April 20 - May 20",
+  "element": "Earth",
+  "ruling_planet": "Venus",
+  "lucky_color": "Green",
+  "lucky_number": "6",
+  "traits": [
+   "Patient",
+   "Reliable",
+   "Devoted",
+   "Stubborn"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "0d5e713d-7e84-4a33-a439-7d042bc3fa01",
+  "slug": "capricorn",
+  "name": "Capricorn",
+  "tradition": "western",
+  "symbol": "♑",
+  "emoji": "🐐",
+  "date_range": "December 22 - January 19",
+  "element": "Earth",
+  "ruling_planet": "Saturn",
+  "lucky_color": "Brown",
+  "lucky_number": "8",
+  "traits": [
+   "Disciplined",
+   "Responsible",
+   "Ambitious",
+   "Pessimistic"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "56d09acf-bb5a-4219-a0f5-e52913e06f4f",
+  "slug": "scorpio",
+  "name": "Scorpio",
+  "tradition": "western",
+  "symbol": "♏",
+  "emoji": "🦂",
+  "date_range": "October 23 - November 21",
+  "element": "Water",
+  "ruling_planet": "Pluto",
+  "lucky_color": "Dark Red",
+  "lucky_number": "8",
+  "traits": [
+   "Resourceful",
+   "Passionate",
+   "Loyal",
+   "Secretive"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "71c78d4b-b84d-4194-b918-808c87c0a9dd",
+  "slug": "aries",
+  "name": "Aries",
+  "tradition": "western",
+  "symbol": "♈",
+  "emoji": "🐏",
+  "date_range": "March 21 - April 19",
+  "element": "Fire",
+  "ruling_planet": "Mars",
+  "lucky_color": "Red",
+  "lucky_number": "9",
+  "traits": [
+   "Bold",
+   "Ambitious",
+   "Competitive",
+   "Energetic"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "7f352128-77d8-4303-a7c4-1b17497eeb1e",
+  "slug": "cancer",
+  "name": "Cancer",
+  "tradition": "western",
+  "symbol": "♋",
+  "emoji": "🦀",
+  "date_range": "June 21 - July 22",
+  "element": "Water",
+  "ruling_planet": "Moon",
+  "lucky_color": "Silver",
+  "lucky_number": "2",
+  "traits": [
+   "Nurturing",
+   "Intuitive",
+   "Loyal",
+   "Moody"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "9303c13b-142e-4225-ab3c-004c682df4c9",
+  "slug": "libra",
+  "name": "Libra",
+  "tradition": "western",
+  "symbol": "♎",
+  "emoji": "⚖️",
+  "date_range": "September 23 - October 22",
+  "element": "Air",
+  "ruling_planet": "Venus",
+  "lucky_color": "Pink",
+  "lucky_number": "7",
+  "traits": [
+   "Diplomatic",
+   "Gracious",
+   "Fair-minded",
+   "Indecisive"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "9827db02-b429-482a-93f5-7d5676fbfef6",
+  "slug": "pisces",
+  "name": "Pisces",
+  "tradition": "western",
+  "symbol": "♓",
+  "emoji": "🐟",
+  "date_range": "February 19 - March 20",
+  "element": "Water",
+  "ruling_planet": "Neptune",
+  "lucky_color": "Sea Green",
+  "lucky_number": "7",
+  "traits": [
+   "Compassionate",
+   "Artistic",
+   "Intuitive",
+   "Escapist"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "b8e8133c-37bb-437d-aa07-ca1a36f3a510",
+  "slug": "virgo",
+  "name": "Virgo",
+  "tradition": "western",
+  "symbol": "♍",
+  "emoji": "♍",
+  "date_range": "August 23 - September 22",
+  "element": "Earth",
+  "ruling_planet": "Mercury",
+  "lucky_color": "Brown",
+  "lucky_number": "4",
+  "traits": [
+   "Analytical",
+   "Meticulous",
+   "Helpful",
+   "Perfectionist"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "cf16244b-7515-4060-b30d-67fbdf04da59",
+  "slug": "sagittarius",
+  "name": "Sagittarius",
+  "tradition": "western",
+  "symbol": "♐",
+  "emoji": "🏹",
+  "date_range": "November 22 - December 21",
+  "element": "Fire",
+  "ruling_planet": "Jupiter",
+  "lucky_color": "Purple",
+  "lucky_number": "3",
+  "traits": [
+   "Optimistic",
+   "Adventurous",
+   "Philosophical",
+   "Tactless"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "eaf70483-3ec4-43f5-a51d-4762909b4acb",
+  "slug": "gemini",
+  "name": "Gemini",
+  "tradition": "western",
+  "symbol": "♊",
+  "emoji": "👯",
+  "date_range": "May 21 - June 20",
+  "element": "Air",
+  "ruling_planet": "Mercury",
+  "lucky_color": "Yellow",
+  "lucky_number": "5",
+  "traits": [
+   "Adaptable",
+   "Communicative",
+   "Witty",
+   "Indecisive"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "fd8d8f28-caed-462e-975b-c03fdf203efa",
+  "slug": "leo",
+  "name": "Leo",
+  "tradition": "western",
+  "symbol": "♌",
+  "emoji": "🦁",
+  "date_range": "July 23 - August 22",
+  "element": "Fire",
+  "ruling_planet": "Sun",
+  "lucky_color": "Gold",
+  "lucky_number": "1",
+  "traits": [
+   "Generous",
+   "Creative",
+   "Theatrical",
+   "Proud"
+  ],
+  "description": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ }
+]

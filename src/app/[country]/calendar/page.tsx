@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/seo/JsonLd';
 import { hubWebPageJsonLd } from '@/lib/seo/hub';
 import { breadcrumbJsonLd, SITE_URL } from '@/lib/seo/breadcrumbs';
-import CalendarYear from '@/components/calendar/CalendarYear';
-import CalendarActions from '@/components/calendar/CalendarActions';
+import CalendarYearClient from '@/components/calendar/CalendarYearClient';
+import { countryParams } from '@/lib/static-params';
 import {
   CALENDAR_COUNTRIES,
   getCalendarYear,
@@ -22,17 +22,12 @@ import {
 // The page is deliberately NOT in the sitemap (sample gate: a route
 // enters the sitemap only after owner approval).
 
-export const revalidate = 300;
+export function generateStaticParams() {
+  return countryParams();
+}
 
 interface PageProps {
   params: Promise<{ country: string }>;
-  searchParams: Promise<{ year?: string }>;
-}
-
-function resolveYear(raw: string | undefined, currentYear: number): number {
-  const y = Number(raw);
-  if (!Number.isInteger(y) || y < 2025 || y > currentYear + 2) return currentYear;
-  return y;
 }
 
 function longDate(yyyyMmDd: string): string {
@@ -46,13 +41,11 @@ function longDate(yyyyMmDd: string): string {
   });
 }
 
-export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { country } = await params;
   const cfg = CALENDAR_COUNTRIES[country];
   if (!cfg) return { title: 'Calendar | WorldCityHub' };
-  const { year: rawYear } = await searchParams;
-  const currentYear = Number(todayInTimeZone(cfg.timeZone).slice(0, 4));
-  const year = resolveYear(rawYear, currentYear);
+  const year = Number(todayInTimeZone(cfg.timeZone).slice(0, 4));
   const title = `${cfg.name} Calendar ${year}: Holidays & Events | WorldCityHub`;
   const description = `${cfg.name}'s public holidays and approved events for ${year} in one full-year calendar with Hijri dates, free ICS and PDF downloads, and a website embed.`;
   return {
@@ -63,20 +56,24 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   };
 }
 
-export default async function CountryCalendarPage({ params, searchParams }: PageProps) {
+export default async function CountryCalendarPage({ params }: PageProps) {
   const { country } = await params;
   const cfg = CALENDAR_COUNTRIES[country];
   if (!cfg) notFound();
 
   const todayIso = todayInTimeZone(cfg.timeZone);
   const currentYear = Number(todayIso.slice(0, 4));
-  const { year: rawYear } = await searchParams;
-  const year = resolveYear(rawYear, currentYear);
+  const year = currentYear;
 
-  const data = await getCalendarYear(cfg, year);
+  // Every switchable year baked from the snapshot; ?year= is read in
+  // the browser by CalendarYearClient (static conversion).
+  const bakedYears: Record<number, Awaited<ReturnType<typeof getCalendarYear>>> = {};
+  for (let y = 2025; y <= currentYear + 2; y++) {
+    bakedYears[y] = await getCalendarYear(cfg, y);
+  }
+  const data = bakedYears[year];
   const calendarPath = `/${cfg.slug}/calendar`;
   const calendarUrl = `${SITE_URL}${calendarPath}`;
-  const icsUrl = `${calendarPath}/ics?year=${year}`;
   const embedUrl = `${SITE_URL}/embed/calendar/${cfg.slug}`;
 
   const upcomingHolidays = data.holidays.filter((h) => h.date >= todayIso);
@@ -134,7 +131,6 @@ export default async function CountryCalendarPage({ params, searchParams }: Page
     { name: 'Calendar', path: calendarPath },
   ]);
 
-  const yearHref = (y: number) => (y === currentYear ? calendarPath : `${calendarPath}?year=${y}`);
 
   return (
     <main className="min-h-screen bg-[#0a0f1e] text-white">
@@ -150,7 +146,7 @@ export default async function CountryCalendarPage({ params, searchParams }: Page
           <span className="text-gray-100 font-medium">Calendar</span>
         </nav>
 
-        <h1 className="mt-6 text-4xl font-bold sm:text-5xl">
+        <h1 id="wch-calendar-h1" className="mt-6 text-4xl font-bold sm:text-5xl">
           {cfg.name} Calendar {year}
         </h1>
 
@@ -173,75 +169,14 @@ export default async function CountryCalendarPage({ params, searchParams }: Page
           </p>
         </section>
 
-        {/* Year switcher + next holiday */}
-        <div className="mt-8 flex flex-wrap items-stretch gap-4">
-          <nav aria-label="Calendar year" className="flex items-center gap-2">
-            {year - 1 >= 2025 && (
-              <Link href={yearHref(year - 1)} className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-gray-200 hover:text-white">
-                {year - 1}
-              </Link>
-            )}
-            <span className="rounded-xl border border-cyan-300/50 bg-cyan-300/10 px-4 py-2 text-sm font-bold text-cyan-200">
-              {year}
-            </span>
-            {year + 1 <= currentYear + 2 && (
-              <Link href={yearHref(year + 1)} className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-gray-200 hover:text-white">
-                {year + 1}
-              </Link>
-            )}
-          </nav>
-          {nextHoliday && (
-            <div className="rounded-xl border border-emerald-300/30 bg-emerald-300/10 px-4 py-2">
-              <span className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Next public holiday</span>
-              <p className="text-sm font-semibold text-white">
-                {nextHoliday.title} · {longDate(nextHoliday.date)} · {nextHoliday.hijri}
-              </p>
-            </div>
-          )}
-        </div>
-
-        {!data.hasHolidayData && (
-          <div className="mt-8 max-w-3xl rounded-2xl border border-amber-300/30 bg-amber-300/10 p-6">
-            <h2 className="text-lg font-semibold text-amber-200">Holiday data for {year} is not published here yet</h2>
-            <p className="mt-2 leading-relaxed text-gray-200">
-              WorldCityHub&apos;s calendar data does not carry a confirmed holiday list for {year}
-              yet, so no holidays are shown for this year rather than filling it by guesswork.
-              Events approved for {year} still appear below when they exist. The confirmed
-              holiday list joins this page as soon as it is part of the site&apos;s verified
-              events and holidays data.
-            </p>
-          </div>
-        )}
-
-        <div className="mt-10">
-          <CalendarYear
-            entries={data.entries}
-            year={year}
-            todayIso={todayIso}
-            holidayCount={data.holidays.length}
-            eventCount={data.events.length}
-          />
-        </div>
-
-        <section className="mt-14">
-          <h2 className="text-2xl font-bold text-white">Take this calendar with you</h2>
-          <p className="mt-3 max-w-3xl leading-relaxed text-gray-300">
-            Download the year as a calendar file or a printable PDF, or embed the live calendar
-            on your own website. Every copy carries the WorldCityHub name and address: the credit
-            is built into the file and the widget, and cannot be taken off.
-          </p>
-          <div className="mt-6">
-            <CalendarActions
-              entries={data.entries}
-              year={year}
-              countryName={cfg.name}
-              countrySlug={cfg.slug}
-              calendarUrl={calendarUrl}
-              icsUrl={icsUrl}
-              embedUrl={embedUrl}
-            />
-          </div>
-        </section>
+        <CalendarYearClient
+          cfg={cfg}
+          bakedYears={bakedYears}
+          bakedYear={year}
+          calendarPath={calendarPath}
+          calendarUrl={calendarUrl}
+          embedUrl={embedUrl}
+        />
 
         <section className="mt-14 max-w-3xl">
           <h2 className="text-2xl font-bold text-white">Questions about the {cfg.name} calendar</h2>

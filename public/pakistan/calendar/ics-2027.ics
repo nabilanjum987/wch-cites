@@ -1,0 +1,100 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WorldCityHub//Country Calendar//EN
+X-WR-CALNAME:WorldCityHub: Pakistan Calendar 2027
+X-WR-TIMEZONE:Asia/Karachi
+BEGIN:VEVENT
+UID:wch-f22c887c-2a18-4ec5-8212-9b6c26ae683e@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Kashmir Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: Kashmir Solidarity
+  Day\, observed across Pakistan.\nListed by WorldCityHub: https://worldcit
+ yhub.com/pakistan/calendar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-aa9477dd-1a38-4e80-b3d1-3879766b83a8@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:Pakistan Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: Pakistan Day\, com
+ memorating the Lahore Resolution of 1940.\nListed by WorldCityHub: https:/
+ /worldcityhub.com/pakistan/calendar\nSource: Government of Pakistan public
+  holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-b2027d7b-633f-4de6-900f-3d6918ff53ff@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART:20270322T190000Z
+DTEND:20270323T185900Z
+SUMMARY:Pakistan Day Parade
+DESCRIPTION:Event in Islamabad\, Pakistan.\nThe annual Pakistan Day armed-f
+ orces parade is held on 23 March at the Shakarparian Parade Ground in Isla
+ mabad\, the fixed-date national ceremony\, held at this venue in its moder
+ n editions.\nListed by WorldCityHub: https://worldcityhub.com/pakistan/cal
+ endar\nSource: Pakistan Day observance — fixed by law\; venue per the para
+ de\\u2019s modern editions
+LOCATION:Shakarparian Parade Ground\, Islamabad
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-b9b22c21-6c37-4339-8f79-73f8feba0729@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Labour Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: International Work
+ ers' Day.\nListed by WorldCityHub: https://worldcityhub.com/pakistan/calen
+ dar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-92db9af4-ca5b-48fc-a901-4eaadff552b6@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:Youm-e-Takbeer
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: Youm-e-Takbeer\, o
+ bserved on 28 May.\nListed by WorldCityHub: https://worldcityhub.com/pakis
+ tan/calendar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-36f2296c-e8c0-419f-ba4c-cd28329ebb74@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:Independence Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: Independence Day o
+ f Pakistan.\nListed by WorldCityHub: https://worldcityhub.com/pakistan/cal
+ endar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-38f3088f-66f2-4a03-86fd-a510fb907fa6@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:Iqbal Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: birthday of Allama
+  Muhammad Iqbal.\nListed by WorldCityHub: https://worldcityhub.com/pakista
+ n/calendar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-3bb77374-f9e8-49b1-8035-a71245dfe677@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Quaid-e-Azam Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: birthday of Muhamm
+ ad Ali Jinnah\, founder of Pakistan.\nListed by WorldCityHub: https://worl
+ dcityhub.com/pakistan/calendar\nSource: Government of Pakistan public holi
+ days
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+END:VCALENDAR

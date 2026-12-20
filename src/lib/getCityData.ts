@@ -1,5 +1,5 @@
 import { City } from '@/types/city';
-import { getSupabase } from './supabase';
+import { SNAPSHOT } from './snapshot';
 import { countrySlugToIso2 } from './apis/worldbank';
 import { CENSUS_2023_POPULATION, censusPopulationFor } from './census2023';
 
@@ -53,6 +53,50 @@ const MOCK_CITIES: Record<string, City> = {
     region: 'South Asia',
     is_active: true,
   },
+  // Baked families (static conversion): Faisalabad/Rawalpindi pages
+  // exist on the live site from the baked registry but have no DB row;
+  // real coordinates from CITY_DB so no stub (lat 0) content renders.
+  'pakistan/punjab/faisalabad': {
+    name: 'Faisalabad',
+    city_slug: 'faisalabad',
+    country: 'Pakistan',
+    country_code: 'PK',
+    country_slug: 'pakistan',
+    province: 'Punjab',
+    province_slug: 'punjab',
+    lat: 31.4504,
+    lng: 73.135,
+    population: CENSUS_2023_POPULATION['pakistan/punjab/faisalabad'],
+    timezone: 'Asia/Karachi',
+    major_religion: 'Islam',
+    primary_color: '#01411C',
+    secondary_color: '#FFFFFF',
+    emergency_police: '15',
+    emergency_ambulance: '1122',
+    emergency_fire: '16',
+    region: 'South Asia',
+    is_active: true,
+  } as City,
+  'pakistan/punjab/rawalpindi': {
+    name: 'Rawalpindi',
+    city_slug: 'rawalpindi',
+    country: 'Pakistan',
+    country_code: 'PK',
+    country_slug: 'pakistan',
+    province: 'Punjab',
+    province_slug: 'punjab',
+    lat: 33.5651,
+    lng: 73.0169,
+    timezone: 'Asia/Karachi',
+    major_religion: 'Islam',
+    primary_color: '#01411C',
+    secondary_color: '#FFFFFF',
+    emergency_police: '15',
+    emergency_ambulance: '1122',
+    emergency_fire: '16',
+    region: 'South Asia',
+    is_active: true,
+  } as City,
   'uae/dubai/dubai': {
     name: 'Dubai',
     city_slug: 'dubai',
@@ -158,7 +202,11 @@ const MOCK_CITIES: Record<string, City> = {
 function mapDbCityRow(row: Record<string, unknown>, fallback: City | null): City {
   const out: Record<string, unknown> = { ...(fallback ?? {}), ...row };
   out.city_slug = (row.slug as string) ?? (out.city_slug as string) ?? '';
-  if (!out.famous_for && row.tagline) out.famous_for = row.tagline;
+  // Static conversion: the generated-stub fallback carries a
+  // placeholder famous_for; the snapshot tagline must win over it.
+  if (!out.famous_for || out.famous_for === 'A city waiting to be discovered') {
+    out.famous_for = (row.tagline as string) || '';
+  }
   if (!out.major_religion && row.major_faith) out.major_religion = row.major_faith;
   if (!out.religion_percent && row.major_faith_pct) out.religion_percent = row.major_faith_pct;
   // F3 — canonical override: a stale `cities` row (e.g. the 14M/16M/2M
@@ -178,36 +226,16 @@ export async function getCityData(
   province: string,
   city: string
 ): Promise<City | null> {
-  try {
-    try {
-      const supabase = getSupabase();
-      const { data, error } = await supabase
-        .from('cities')
-        .select('*')
-        .eq('country_slug', country)
-        .eq('province_slug', province)
-        .eq('slug', city)
-        .single();
-
-      if (error) {
-        console.warn(`Database query error for ${country}/${province}/${city}:`, error.message);
-        return getMockCityData(country, province, city);
-      }
-
-      if (!data) {
-        console.info(`City not found in database, using mock data`);
-        return getMockCityData(country, province, city);
-      }
-
-      return mapDbCityRow(data as Record<string, unknown>, getMockCityData(country, province, city));
-    } catch (dbError: any) {
-      console.error('Database connection error:', dbError?.message);
-      return getMockCityData(country, province, city);
-    }
-  } catch (error: any) {
-    console.error('Error in getCityData:', error?.message);
-    return getMockCityData(country, province, city);
+  // Static conversion (20 Dec 2026): snapshot lookup instead of live
+  // Supabase. Snapshot cities (5) overlay the baked base; baked-only
+  // families (Faisalabad/Rawalpindi) resolve from the baked registry.
+  const row = SNAPSHOT.cities.find(
+    (r) => r.country_slug === country && r.province_slug === province && r.slug === city,
+  );
+  if (row) {
+    return mapDbCityRow(row as Record<string, unknown>, getMockCityData(country, province, city));
   }
+  return getMockCityData(country, province, city);
 }
 
 function getMockCityData(country: string, province: string, city: string): City | null {
@@ -258,25 +286,11 @@ function getMockCityData(country: string, province: string, city: string): City 
   return generated;
 }
 
-// Export async function to fetch multiple cities
+// Export async function to fetch multiple cities (snapshot-backed)
 export async function getCitiesData(
   citySlugs: string[]
 ): Promise<City[]> {
-  try {
-    const supabase = getSupabase();
-    const { data, error } = await supabase
-      .from('cities')
-      .select('*')
-      .in('slug', citySlugs);
-
-    if (error) {
-      console.error('Error fetching cities:', error.message);
-      return [];
-    }
-
-    return (data || []).map((r) => mapDbCityRow(r as Record<string, unknown>, null));
-  } catch (error: any) {
-    console.error('Error in getCitiesData:', error?.message);
-    return [];
-  }
+  return SNAPSHOT.cities
+    .filter((r) => citySlugs.includes(r.slug as string))
+    .map((r) => mapDbCityRow(r as Record<string, unknown>, null));
 }

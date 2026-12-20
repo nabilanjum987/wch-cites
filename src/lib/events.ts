@@ -8,7 +8,16 @@
 //     fall back silently to their previous behaviour. Nothing is faked.
 
 import type { CityEvent, EventCategory, LevelTab } from '@/types/city';
-import { getSupabase } from './supabase';
+import eventsSnapshot from '@/data/snapshot/events.json';
+import { fetchWithTimeout } from './fetch-timeout';
+
+// Loud check (static conversion): the snapshot is the source of
+// truth; a short table must fail, never silently empty the calendar.
+if (!Array.isArray(eventsSnapshot) || eventsSnapshot.length !== 20) {
+  throw new Error(
+    `SNAPSHOT FATAL: events table has ${Array.isArray(eventsSnapshot) ? eventsSnapshot.length : 'no'} rows, expected 20 (20 Dec 2026 export).`,
+  );
+}
 
 export type WchEventCategory =
   | 'sports' | 'culture' | 'food' | 'education' | 'community' | 'religious';
@@ -49,43 +58,25 @@ export async function getApprovedEvents(opts: {
   citySlug?: string;
   includeNational?: boolean;
   limit?: number;
-  // Calendar family (4 Nov 2026): a full-year calendar needs the whole
-  // year's approved rows, including months already past, so callers may
-  // pass an explicit starts_at window. When fromIso is omitted the
-  // behaviour is exactly the original upcoming-only filter.
   fromIso?: string;
   toIso?: string;
 } = {}): Promise<WchEvent[]> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anon) return [];
+  // Static conversion (20 Dec 2026): snapshot instead of live Supabase.
+  // Same rules: approved + verified only, starts_at window, ascending.
   const limit = Math.min(opts.limit ?? 100, 500);
-  const params = new URLSearchParams({
-    select: SELECT_COLS,
-    status: 'eq.approved',
-    verified: 'eq.true',
-    starts_at: `gte.${opts.fromIso ?? new Date().toISOString()}`,
-    order: 'starts_at.asc',
-    limit: String(limit),
-  });
-  if (opts.toIso) params.append('starts_at', `lt.${opts.toIso}`);
-  if (opts.citySlug) {
-    params.set('or', opts.includeNational === false
-      ? `(city_slug.eq.${opts.citySlug})`
-      : `(city_slug.eq.${opts.citySlug},city_slug.is.null)`);
-  }
-  try {
-    const res = await fetch(`${url}/rest/v1/events?${params.toString()}`, {
-      headers: { apikey: anon, Authorization: `Bearer ${anon}` },
-      signal: AbortSignal.timeout(6000),
-      next: { revalidate: 300 },
-    } as RequestInit);
-    if (!res.ok) return []; // table missing (migration unapplied) → silent fallback
-    const rows = (await res.json()) as WchEvent[];
-    return Array.isArray(rows) ? rows : [];
-  } catch {
-    return [];
-  }
+  const from = opts.fromIso ?? new Date().toISOString();
+  return (eventsSnapshot as unknown as WchEvent[])
+    .filter((e) => e.status === 'approved' && e.verified === true)
+    .filter((e) => e.starts_at >= from && (!opts.toIso || e.starts_at < opts.toIso))
+    .filter((e) =>
+      !opts.citySlug
+        ? true
+        : opts.includeNational === false
+          ? e.city_slug === opts.citySlug
+          : e.city_slug === opts.citySlug || e.city_slug == null,
+    )
+    .sort((a, b) => a.starts_at.localeCompare(b.starts_at))
+    .slice(0, limit);
 }
 
 // ── Client-side read (city events page) via the shared anon client ─────────
@@ -93,22 +84,8 @@ export async function getApprovedEvents(opts: {
 // explicit filters keep intent obvious. Any error → [] (silent fallback).
 
 export async function fetchCityDbEvents(citySlug: string): Promise<WchEvent[]> {
-  try {
-    const supabase = getSupabase();
-    const { data, error } = await supabase
-      .from('events')
-      .select(SELECT_COLS)
-      .eq('status', 'approved')
-      .eq('verified', true)
-      .or(`city_slug.eq.${citySlug},city_slug.is.null`)
-      .gte('starts_at', new Date().toISOString())
-      .order('starts_at', { ascending: true })
-      .limit(100);
-    if (error || !data) return [];
-    return data as WchEvent[];
-  } catch {
-    return [];
-  }
+  // Snapshot-backed (static conversion); same approved+verified rule.
+  return getApprovedEvents({ citySlug, limit: 100 });
 }
 
 // ── Mapping into the city page's CityEvent shape ────────────────────────────
@@ -150,7 +127,7 @@ export function mapDbEventToCityEvent(ev: WchEvent, cityName: string, country: s
 // League') once the PCB publishes the next season's schedule.
 export async function fetchPslFixtures(season: string): Promise<WchEvent[]> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=5067&s=${encodeURIComponent(season)}`,
       { signal: AbortSignal.timeout(8000) },
     );

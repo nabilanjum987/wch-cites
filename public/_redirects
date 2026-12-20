@@ -1,0 +1,44 @@
+# WorldCityHub redirects (static conversion, generated at build).
+# Replaces src/proxy.ts. Note: worldcityhub.vercel.app host redirect
+# cannot live here (that host stays on Vercel while its team is paused).
+/compare/karachi-vs-lahore /compare/lahore-vs-karachi 301
+/compare/islamabad-vs-lahore /compare/lahore-vs-islamabad 301
+/compare/islamabad-vs-karachi /compare/karachi-vs-islamabad 301
+/compare/lahore-vs-faisalabad /compare/faisalabad-vs-lahore 301
+/compare/multan-vs-faisalabad /compare/faisalabad-vs-multan 301
+/compare/multan-vs-lahore /compare/lahore-vs-multan 301
+/compare/sindh-vs-punjab /compare/punjab-vs-sindh 301
+/compare/khyber-pakhtunkhwa-vs-punjab /compare/punjab-vs-khyber-pakhtunkhwa 301
+/compare/balochistan-vs-sindh /compare/sindh-vs-balochistan 301
+/compare/india-vs-pakistan /compare/pakistan-vs-india 301
+/compare/saudi-arabia-vs-pakistan /compare/pakistan-vs-saudi-arabia 301
+/compare/united-arab-emirates-vs-pakistan /compare/pakistan-vs-united-arab-emirates 301
+/compare/saudi-arabia-vs-india /compare/india-vs-saudi-arabia 301
+/compare/united-arab-emirates-vs-india /compare/india-vs-united-arab-emirates 301
+/compare/united-arab-emirates-vs-saudi-arabia /compare/saudi-arabia-vs-united-arab-emirates 301
+/compare/africa-vs-asia /compare/asia-vs-africa 301
+/compare/europe-vs-asia /compare/asia-vs-europe 301
+/compare/north-america-vs-asia /compare/asia-vs-north-america 301
+/compare/oceania-vs-asia /compare/asia-vs-oceania 301
+/compare/europe-vs-africa /compare/africa-vs-europe 301
+/compare/north-america-vs-europe /compare/europe-vs-north-america 301
+/compare/south-america-vs-north-america /compare/north-america-vs-south-america 301
+/compare/atlantic-ocean-vs-pacific-ocean /compare/pacific-ocean-vs-atlantic-ocean 301
+/compare/indian-ocean-vs-pacific-ocean /compare/pacific-ocean-vs-indian-ocean 301
+/compare/arctic-ocean-vs-pacific-ocean /compare/pacific-ocean-vs-arctic-ocean 301
+/compare/southern-ocean-vs-pacific-ocean /compare/pacific-ocean-vs-southern-ocean 301
+/compare/arabian-sea-vs-pacific-ocean /compare/pacific-ocean-vs-arabian-sea 301
+/compare/indian-ocean-vs-atlantic-ocean /compare/atlantic-ocean-vs-indian-ocean 301
+/compare/arctic-ocean-vs-atlantic-ocean /compare/atlantic-ocean-vs-arctic-ocean 301
+/compare/southern-ocean-vs-atlantic-ocean /compare/atlantic-ocean-vs-southern-ocean 301
+/compare/arabian-sea-vs-atlantic-ocean /compare/atlantic-ocean-vs-arabian-sea 301
+/compare/arctic-ocean-vs-indian-ocean /compare/indian-ocean-vs-arctic-ocean 301
+/compare/southern-ocean-vs-indian-ocean /compare/indian-ocean-vs-southern-ocean 301
+/compare/arabian-sea-vs-indian-ocean /compare/indian-ocean-vs-arabian-sea 301
+/compare/southern-ocean-vs-arctic-ocean /compare/arctic-ocean-vs-southern-ocean 301
+/compare/arabian-sea-vs-arctic-ocean /compare/arctic-ocean-vs-arabian-sea 301
+/compare/arabian-sea-vs-southern-ocean /compare/southern-ocean-vs-arabian-sea 301
+/pakistan/islamabad/islamabad /pakistan/islamabad-capital-territory/islamabad 301
+/pakistan/kpk /pakistan/khyber-pakhtunkhwa 301
+/personalities/abdus-salam /personalities/dr-abdus-salam 301
+/personalities/muhammad-ali-jinnah /personalities/quaid-e-azam-jinnah 301

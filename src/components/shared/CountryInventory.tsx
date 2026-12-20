@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getSupabase } from '@/lib/supabase';
+import { SNAPSHOT } from '@/lib/snapshot';
 import { COMPARE_CITIES } from '@/lib/compare';
 
 // "What this country has on WorldCityHub" — a coverage inventory built
@@ -10,27 +10,19 @@ export default async function CountryInventory({ countrySlug }: { countrySlug: s
   let countryName = '';
   let provinces: { slug: string; name: string }[] = [];
   const cityMap = new Map<string, { slug: string; name: string; province_slug: string }>();
-  try {
-    const sb = getSupabase();
-    // Speed pass (2026-11-03): the three reads are independent (all
-    // keyed by countrySlug), so they run in parallel instead of three
-    // sequential round-trips.
-    const [{ data: ctry }, { data: provs }, { data: cities }] = await Promise.all([
-      sb.from('countries').select('name').eq('slug', countrySlug).maybeSingle(),
-      sb.from('provinces').select('slug,name').eq('country_slug', countrySlug),
-      sb.from('cities').select('slug,name,province_slug').eq('country_slug', countrySlug),
-    ]);
-    if (ctry?.name) countryName = ctry.name as string;
-    if (provs) provinces = provs as { slug: string; name: string }[];
-    for (const c of cities ?? []) {
-      cityMap.set(c.slug as string, {
-        slug: c.slug as string,
-        name: c.name as string,
-        province_slug: c.province_slug as string,
-      });
-    }
-  } catch {
-    /* fall through to registry data */
+  // Snapshot rows (static conversion): same coverage data the live
+  // queries returned, baked from the 20 Dec 2026 export.
+  const ctry = SNAPSHOT.countries.find((r) => r.slug === countrySlug);
+  if (ctry?.name) countryName = ctry.name as string;
+  provinces = SNAPSHOT.provinces
+    .filter((r) => r.country_slug === countrySlug)
+    .map((r) => ({ slug: r.slug as string, name: r.name as string }));
+  for (const c of SNAPSHOT.cities.filter((r) => r.country_slug === countrySlug)) {
+    cityMap.set(c.slug as string, {
+      slug: c.slug as string,
+      name: c.name as string,
+      province_slug: c.province_slug as string,
+    });
   }
   for (const c of COMPARE_CITIES) {
     if (c.countrySlug === countrySlug && !cityMap.has(c.citySlug)) {

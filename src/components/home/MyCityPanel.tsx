@@ -240,7 +240,7 @@ export default function MyCityPanel({ initial, metas }: { initial: MyCityData; m
             </button>
             {unavailable && (
               <p className="sub-desc mt-3">
-                Location was not available on this device. You can still open any city from
+                Your browser did not share a location. You can still open any city from
                 the search at the top of the page.
               </p>
             )}

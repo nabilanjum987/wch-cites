@@ -18,6 +18,7 @@ import { gnewsSearch } from '@/lib/apis/news';
 import { hijriFromGregorian } from '@/lib/apis/islamic';
 import { getGoldPkr } from '@/lib/gold';
 import { CENSUS_2023_POPULATION } from '@/lib/census2023';
+import { fetchWithTimeout } from './fetch-timeout';
 
 export interface MyCityData {
   slug: string;
@@ -85,7 +86,7 @@ export function moonPhaseName(date = new Date()): string {
 
 async function jget(url: string, revalidate: number): Promise<any | null> {
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       signal: AbortSignal.timeout(6000),
       next: { revalidate },
       headers: { 'User-Agent': 'WorldCityHub/1.0' },

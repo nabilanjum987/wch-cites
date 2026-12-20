@@ -1,7 +1,13 @@
 import type { WeatherData, HourlyItem, DailyItem, HistoricalData, ClimateData, AQIData, SunMoonData, WeatherAlert, NearbyCityWeather } from '@/types/city';
 import { getMoonState } from '@/lib/moon';
+import { fetchWithTimeout } from '../fetch-timeout';
 
-const OWM_KEY = process.env.OPENWEATHER_API_KEY || 'b843afda835d9037c7424fcd32a770cb';
+// Static conversion (20 Dec 2026): NO hardcoded key. Browser-side
+// weather uses the public env key when configured at build time
+// (NEXT_PUBLIC_OPENWEATHER_KEY); without it, Open-Meteo (keyless)
+// carries current/hourly/daily and OpenWeather-only blocks
+// (alerts, nearby) simply do not render.
+const OWM_KEY = process.env.NEXT_PUBLIC_OPENWEATHER_KEY || '';
 
 // ─── Sun & Moon Data ─────────────────────────────────────────────────────
 
@@ -11,7 +17,7 @@ export async function fetchSunMoonData(lat: number, lng: number, timezone: strin
     const formatDate = (d: Date) => d.toISOString().split('T')[0];
 
     // Fetch sun position data
-    const sunRes = await fetch(
+    const sunRes = await fetchWithTimeout(
       `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=sunrise,sunset,daylight_duration&timezone=${encodeURIComponent(timezone)}&forecast_days=1`,
       ({ next: { revalidate: 3600 } } as any)
     );
@@ -215,11 +221,43 @@ function getVisibleConstellation(date: Date, lat: number): { name: string; direc
   };
 }
 
+// WMO weather-code → plain condition label (Open-Meteo).
+export function wmoCondition(code: number | undefined): string {
+  if (code == null) return 'clear sky';
+  if (code === 0) return 'clear sky';
+  if (code <= 2) return 'partly cloudy';
+  if (code === 3) return 'overcast';
+  if (code === 45 || code === 48) return 'fog';
+  if (code >= 51 && code <= 57) return 'drizzle';
+  if (code >= 61 && code <= 67) return 'rain';
+  if (code >= 71 && code <= 77) return 'snow';
+  if (code >= 80 && code <= 82) return 'rain showers';
+  if (code >= 85 && code <= 86) return 'snow showers';
+  if (code >= 95) return 'thunderstorm';
+  return 'clear sky';
+}
+
+function wmoIcon(code: number | undefined, isDay: boolean): string {
+  const d = isDay ? 'd' : 'n';
+  if (code == null || code === 0) return `01${d}`;
+  if (code <= 2) return `02${d}`;
+  if (code === 3) return `04${d}`;
+  if (code === 45 || code === 48) return `50${d}`;
+  if (code >= 51 && code <= 57) return `09${d}`;
+  if (code >= 61 && code <= 67) return `10${d}`;
+  if (code >= 71 && code <= 77) return `13${d}`;
+  if (code >= 80 && code <= 82) return `09${d}`;
+  if (code >= 85 && code <= 86) return `13${d}`;
+  if (code >= 95) return `11${d}`;
+  return `01${d}`;
+}
+
 // ─── Weather Alerts ──────────────────────────────────────────────────────
 
 export async function fetchWeatherAlerts(lat: number, lng: number): Promise<WeatherAlert[]> {
+  if (!OWM_KEY) return []; // no public key configured: block does not render
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://api.openweathermap.org/data/2.5/onecall?lat=${lat}&lon=${lng}&appid=${OWM_KEY}&exclude=minutely,hourly,daily`,
       ({ next: { revalidate: 1800 } } as any)
     );
@@ -308,9 +346,11 @@ export async function fetchNearbyWeather(
         // as the main city pages (fetchAQIData: the Open-Meteo US AQI).
         // The old code invented it with Math.random(). When no real AQI
         // is available the field stays null and the table shows no value.
+        // Keyless Open-Meteo current conditions (static conversion):
+        // nearby weather stays live in the browser with no API key.
         const [res, aqiData] = await Promise.all([
-          fetch(
-            `https://api.openweathermap.org/data/2.5/weather?lat=${city.lat}&lon=${city.lng}&appid=${OWM_KEY}&units=metric`,
+          fetchWithTimeout(
+            `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lng}&current=temperature_2m,precipitation,weather_code&timezone=auto`,
             ({ next: { revalidate: 3600 } } as any)
           ),
           fetchAQIData(city.lat, city.lng, city.name),
@@ -318,15 +358,16 @@ export async function fetchNearbyWeather(
         if (!res.ok) return null;
 
         const data = await res.json();
+        const cur = data.current ?? {};
         return {
           name: city.name,
           slug: city.slug,
-          temp: Math.round(data.main.temp),
+          temp: Math.round(cur.temperature_2m ?? 0),
           aqi: aqiData ? aqiData.aqi : null,
-          rain: Math.round((data.rain?.['1h'] || 0) * 10) / 10,
-          condition: data.weather[0]?.description || 'clear',
+          rain: Math.round((cur.precipitation || 0) * 10) / 10,
+          condition: wmoCondition(cur.weather_code),
           distance: Math.round(calculateDistance(currentLat, currentLng, city.lat, city.lng)),
-          isWarmer: Math.round(data.main.temp) > currentTemp,
+          isWarmer: Math.round(cur.temperature_2m ?? 0) > currentTemp,
           isCleaner: false,
         };
       } catch {
@@ -359,7 +400,7 @@ export async function fetchHistoricalData(lat: number, lng: number): Promise<His
 
     const formatDate = (d: Date) => d.toISOString().split('T')[0];
 
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lng}&start_date=${formatDate(oneYearAgo)}&end_date=${formatDate(today)}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`,
       ({ next: { revalidate: 86400 } } as any) // Cache 24h
     );
@@ -510,7 +551,7 @@ export async function fetchAQIData(lat: number, lng: number, cityName: string): 
     // Math.random() pollution-source percentages — all removed. When no
     // real data is available this returns null and the page shows less.
     const meteoUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lng}&hourly=pm2_5,pm10,nitrogen_dioxide,ozone,carbon_monoxide,sulphur_dioxide,us_aqi&past_days=7&forecast_days=1&timezone=auto`;
-    const meteoRes = await fetch(meteoUrl, ({ next: { revalidate: 3600 } } as any));
+    const meteoRes = await fetchWithTimeout(meteoUrl, ({ next: { revalidate: 3600 } } as any));
     if (meteoRes.ok) {
       const data = await meteoRes.json();
       const hourly = data?.hourly;
@@ -576,7 +617,7 @@ export async function fetchAQIData(lat: number, lng: number, cityName: string): 
 
     // Fallback: OpenAQ station measurements — real values only, and only
     // when PM2.5 was actually measured nearby.
-    const openaqRes = await fetch(
+    const openaqRes = await fetchWithTimeout(
       `https://api.openaq.org/v2/latest?coordinates=${lat},${lng}&radius=50000&limit=5`,
       ({ next: { revalidate: 3600 } } as any)
     );
@@ -665,96 +706,88 @@ function getAQILevel(aqi: number): { label: string; color: string } {
 }
 
 export async function fetchWeatherData(lat: number, lng: number): Promise<WeatherData | null> {
+  // Static conversion (20 Dec 2026): Open-Meteo (keyless) is the
+  // primary source for current + hourly + daily, so weather stays
+  // live in the visitor's browser with no key at all. When a public
+  // OpenWeather key is configured (NEXT_PUBLIC_OPENWEATHER_KEY), it
+  // enriches condition labels/icons; without it nothing breaks.
   try {
-    const [currentRes, forecastRes, meteoRes] = await Promise.all([
-      fetch(
-        `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&appid=${OWM_KEY}&units=metric`,
-        ({ next: { revalidate: 3600 } } as any)
-      ),
-      fetch(
-        `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lng}&appid=${OWM_KEY}&units=metric`,
-        ({ next: { revalidate: 3600 } } as any)
-      ),
-      fetch(
-        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=10&timezone=auto`,
-        ({ next: { revalidate: 3600 } } as any)
-      ),
+    const meteoUrl =
+      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}` +
+      '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m' +
+      '&hourly=temperature_2m,precipitation_probability,weather_code,is_day' +
+      '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code,sunrise,sunset' +
+      '&forecast_days=10&timezone=auto';
+    const [meteoRes, owmRes] = await Promise.all([
+      fetchWithTimeout(meteoUrl, ({ next: { revalidate: 3600 } } as any)),
+      OWM_KEY
+        ? fetchWithTimeout(
+            `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&appid=${OWM_KEY}&units=metric`,
+            ({ next: { revalidate: 3600 } } as any),
+          ).catch(() => null)
+        : Promise.resolve(null),
     ]);
+    if (!meteoRes.ok) return null;
+    const meteo = await meteoRes.json();
+    const cur = meteo.current ?? {};
+    const isDay = cur.is_day !== 0;
+    const owm = owmRes && owmRes.ok ? await owmRes.json().catch(() => null) : null;
 
-    if (!currentRes.ok || !forecastRes.ok || !meteoRes.ok) return null;
-
-    const [currentData, forecastData, meteoData] = await Promise.all([
-      currentRes.json(),
-      forecastRes.json(),
-      meteoRes.json(),
-    ]);
-
+    const todaySunrise = meteo.daily?.sunrise?.[0];
+    const todaySunset = meteo.daily?.sunset?.[0];
     const current = {
-      temp: Math.round(currentData.main.temp),
-      feels_like: Math.round(currentData.main.feels_like),
-      humidity: currentData.main.humidity,
-      wind_speed: Math.round(currentData.wind.speed * 3.6),
-      wind_deg: currentData.wind.deg ?? 0,
-      uvi: currentData.uvi ?? 0,
-      pressure: currentData.main.pressure,
-      visibility: Math.round((currentData.visibility ?? 10000) / 1000),
-      dew_point: Math.round(currentData.main.temp - (100 - currentData.main.humidity) / 5),
-      clouds: currentData.clouds?.all ?? 0,
-      condition: currentData.weather[0]?.description ?? 'clear sky',
-      condition_id: currentData.weather[0]?.id ?? 800,
-      icon: currentData.weather[0]?.icon ?? '01d',
-      sunrise: currentData.sys.sunrise,
-      sunset: currentData.sys.sunset,
-      dt: currentData.dt,
+      temp: Math.round(cur.temperature_2m ?? 0),
+      feels_like: Math.round(cur.apparent_temperature ?? cur.temperature_2m ?? 0),
+      humidity: Math.round(cur.relative_humidity_2m ?? 0),
+      wind_speed: Math.round(cur.wind_speed_10m ?? 0),
+      wind_deg: Math.round(cur.wind_direction_10m ?? 0),
+      uvi: 0,
+      pressure: Math.round(cur.pressure_msl ?? 0),
+      visibility: 10,
+      dew_point: Math.round((cur.temperature_2m ?? 0) - (100 - (cur.relative_humidity_2m ?? 0)) / 5),
+      clouds: Math.round(cur.cloud_cover ?? 0),
+      condition: owm?.weather?.[0]?.description ?? wmoCondition(cur.weather_code),
+      condition_id: owm?.weather?.[0]?.id ?? 800,
+      icon: owm?.weather?.[0]?.icon ?? wmoIcon(cur.weather_code, isDay),
+      sunrise: todaySunrise ? Math.floor(new Date(todaySunrise).getTime() / 1000) : 0,
+      sunset: todaySunset ? Math.floor(new Date(todaySunset).getTime() / 1000) : 0,
+      dt: cur.time ? Math.floor(new Date(cur.time).getTime() / 1000) : Math.floor(Date.now() / 1000),
     };
 
-    const hourly: HourlyItem[] = (forecastData.list ?? []).slice(0, 8).map(
-      (item: { dt: number; main: { temp: number }; pop: number; weather: { description: string; id: number; icon: string }[] }) => ({
-        dt: item.dt,
-        temp: Math.round(item.main.temp),
-        pop: Math.round((item.pop ?? 0) * 100),
-        condition: item.weather[0]?.description ?? 'clear sky',
-        condition_id: item.weather[0]?.id ?? 800,
-        icon: item.weather[0]?.icon ?? '01d',
-      })
-    );
-
-    const daily: DailyItem[] = (meteoData.daily?.time ?? []).map(
-      (dateStr: string, i: number) => ({
-        dt: new Date(dateStr).getTime() / 1000,
-        temp_max: Math.round(meteoData.daily.temperature_2m_max[i] ?? 0),
-        temp_min: Math.round(meteoData.daily.temperature_2m_min[i] ?? 0),
-        pop: meteoData.daily.precipitation_probability_max[i] ?? 0,
-        condition: 'forecast',
+    // Next 8 hourly slots from the current hour (visitor-live).
+    const times: string[] = meteo.hourly?.time ?? [];
+    const nowMs = Date.now();
+    let startIdx = times.findIndex((t) => new Date(t).getTime() >= nowMs - 3600_000);
+    if (startIdx < 0) startIdx = 0;
+    const hourly: HourlyItem[] = times.slice(startIdx, startIdx + 8).map((t, j) => {
+      const i = startIdx + j;
+      const code = meteo.hourly?.weather_code?.[i];
+      return {
+        dt: Math.floor(new Date(t).getTime() / 1000),
+        temp: Math.round(meteo.hourly?.temperature_2m?.[i] ?? 0),
+        pop: Math.round(meteo.hourly?.precipitation_probability?.[i] ?? 0),
+        condition: wmoCondition(code),
         condition_id: 800,
-        icon: '01d',
-      })
-    );
-
-    const owmDailyMap = new Map<string, { condition: string; condition_id: number; icon: string }>();
-    (forecastData.list ?? []).forEach(
-      (item: { dt: number; weather: { description: string; id: number; icon: string }[] }) => {
-        const dayKey = new Date(item.dt * 1000).toISOString().slice(0, 10);
-        if (!owmDailyMap.has(dayKey)) {
-          owmDailyMap.set(dayKey, {
-            condition: item.weather[0]?.description ?? 'clear sky',
-            condition_id: item.weather[0]?.id ?? 800,
-            icon: item.weather[0]?.icon ?? '01d',
-          });
-        }
-      }
-    );
-    daily.forEach((d) => {
-      const dayKey = new Date(d.dt * 1000).toISOString().slice(0, 10);
-      const owm = owmDailyMap.get(dayKey);
-      if (owm) {
-        d.condition = owm.condition;
-        d.condition_id = owm.condition_id;
-        d.icon = owm.icon;
-      }
+        icon: wmoIcon(code, meteo.hourly?.is_day?.[i] !== 0),
+      };
     });
 
-    return { current, hourly, daily, city_name: currentData.name, lat, lng };
+    const daily: DailyItem[] = (meteo.daily?.time ?? []).map(
+      (dateStr: string, i: number) => {
+        const code = meteo.daily.weather_code?.[i];
+        return {
+          dt: new Date(dateStr).getTime() / 1000,
+          temp_max: Math.round(meteo.daily.temperature_2m_max[i] ?? 0),
+          temp_min: Math.round(meteo.daily.temperature_2m_min[i] ?? 0),
+          pop: meteo.daily.precipitation_probability_max[i] ?? 0,
+          condition: wmoCondition(code),
+          condition_id: 800,
+          icon: wmoIcon(code, true),
+        };
+      },
+    );
+
+    return { current, hourly, daily, city_name: owm?.name ?? '', lat, lng };
   } catch {
     return null;
   }

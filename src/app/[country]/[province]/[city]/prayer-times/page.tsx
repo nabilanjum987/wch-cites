@@ -3,12 +3,21 @@ import PrayerTimesPage, { type InitialPrayerTimes, type InitialZakatRates } from
 import { getCityBySlug } from '../../../../../types/city';
 import CityPageImage from '@/components/city/CityPageImage';
 import { getGoldPkr, getUsdPkrRate, TROY_OZ_GRAMS } from '@/lib/gold';
+import { calculatePrayerTimes } from '@/lib/prayer-calc';
+import { dateInTimezone } from '@/lib/apis/prayer';
 
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbJsonLd, cityJsonLd, citySubpageCrumbs, titleCaseSlug } from '@/lib/seo/breadcrumbs';
 import { getPrayerSeo, CITY_COORDS } from '@/lib/data/prayer-keywords';
-import { buildPrayerAeo } from '@/lib/data/prayer-faqs';
+import { buildPrayerAeo, formatPrayerTime } from '@/lib/data/prayer-faqs';
 import { faqPageSchema } from '@/components/aeo/AnswerLayer';
+import { cityParams } from '@/lib/static-params';
+import Link from 'next/link';
+import { HUB_CITIES } from '@/lib/data/pakistan-hubs';
+
+export function generateStaticParams() {
+  return cityParams();
+}
 
 // Server wrapper: the interactive Spiritual & Wellness Hub lives in
 // PrayerTimesClient.tsx (a client component). Metadata must be exported
@@ -40,48 +49,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-// P13(f): server-rendered initial timetable (Aladhan, Karachi method,
-// Hanafi, the same source and method the client fetches). This fills
-// the page's own row in the "Compare Prayer Times" table in RAW HTML:
-// the client-only fetch left it blank ("-") for crawlers and before
-// hydration. Any failure returns null and the client fetch takes over;
-// nothing is fabricated.
-async function fetchInitialTimes(lat: number, lng: number, tz: string): Promise<InitialPrayerTimes | null> {
-  try {
-    const dateStr = new Intl.DateTimeFormat('en-GB', {
-      day: '2-digit', month: '2-digit', year: 'numeric', timeZone: tz,
-    }).format(new Date()).replace(/\//g, '-');
-    const res = await fetch(
-      `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lng}&method=1&school=1`,
-      { next: { revalidate: 3600 } },
-    );
-    if (!res.ok) return null;
-    const json = await res.json();
-    const t = json?.data?.timings;
-    if (!t?.Fajr || !t?.Asr || !t?.Maghrib || !t?.Isha) return null;
-    return { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha };
-  } catch {
-    return null;
-  }
+// P13(f): server-rendered initial timetable, computed with the SAME
+// local solar calculation (src/lib/prayer-calc.ts, Karachi method,
+// Hanafi) and the same rounding the client and the site ticker use.
+// This page previously baked Aladhan API times here while the client
+// computed its own, which is how Zuhr read 12:00 PM in the table
+// below and 12:01 PM in the ticker on the same page (visual check,
+// 20 Dec 2026). One computed source, no mismatch. The date is the
+// city's date, read in the city's timezone.
+function initialTimesFor(lat: number, lng: number, tz: string): InitialPrayerTimes {
+  const t = calculatePrayerTimes(dateInTimezone(tz), lat, lng, 1, 1);
+  return { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha };
 }
 
 // P13(a): server-rendered Shafi'i Asr for the method section, so both
-// fiqh values are real in raw HTML (Hanafi comes from fetchInitialTimes).
-async function fetchInitialShafiiAsr(lat: number, lng: number, tz: string): Promise<string | null> {
-  try {
-    const dateStr = new Intl.DateTimeFormat('en-GB', {
-      day: '2-digit', month: '2-digit', year: 'numeric', timeZone: tz,
-    }).format(new Date()).replace(/\//g, '-');
-    const res = await fetch(
-      `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lng}&method=1&school=0`,
-      { next: { revalidate: 3600 } },
-    );
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json?.data?.timings?.Asr ?? null;
-  } catch {
-    return null;
-  }
+// fiqh values are real in raw HTML (Hanafi comes from initialTimesFor).
+function initialShafiiAsrFor(lat: number, lng: number, tz: string): string {
+  return calculatePrayerTimes(dateInTimezone(tz), lat, lng, 1, 0).Asr;
 }
 
 // P13(b): server-rendered live bullion per gram, from the F4 canonical
@@ -125,24 +109,98 @@ export default async function Page({ params }: PageProps) {
   const lat = city?.lat ?? coords?.lat ?? 31.5204;
   const lng = city?.lng ?? coords?.lng ?? 74.3587;
   const tz = city?.timezone ?? coords?.timezone ?? 'Asia/Karachi';
-  const [initialTimes, initialZakat, initialShafiiAsr] = await Promise.all([
-    fetchInitialTimes(lat, lng, tz),
-    fetchInitialZakat(),
-    fetchInitialShafiiAsr(lat, lng, tz),
-  ]);
+  const initialTimes = initialTimesFor(lat, lng, tz);
+  const initialShafiiAsr = initialShafiiAsrFor(lat, lng, tz);
+  const initialZakat = await fetchInitialZakat();
   // S2: FAQPage from the SAME array the client renders visibly
-  // (prayer-faqs.ts), composed from this page's own server-fetched
-  // Aladhan times for THIS city. Emitted only when real times were
-  // fetched, so the schema never carries the client's loading
+  // (prayer-faqs.ts), composed from this page's own computed times
+  // for THIS city, so the schema never carries the client's loading
   // placeholder; cities with no AEO layer get no FAQPage.
-  const prayerFaqs = initialTimes ? buildPrayerAeo(p.city, cityName, initialTimes) : [];
+  const prayerFaqs = buildPrayerAeo(p.city, cityName, initialTimes);
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(citySubpageCrumbs(countryName, p.country, provinceName, p.province, cityName, p.city, 'Prayer Times', 'prayer-times'))} />
       <JsonLd data={cityJsonLd(cityName, p.city, provinceName, p.province, countryName, p.country)} />
       {prayerFaqs.length > 0 && <JsonLd data={faqPageSchema(prayerFaqs)} />}
-      <CityPageImage citySlug={p.city} variant="prayer" />
+      {/* Hero framing (visual check, 20 Dec 2026): the full-width
+          banner strip cropped domes and minarets at the top. The
+          photo now sits in a contained 16/9 frame so the subject
+          stays whole, with nothing overlaid on it. Lahore uses its
+          whole-mosque hero photo; the courtyard shot showed mostly
+          empty courtyard with the minaret cut off. CityPageImage is
+          shared with other city pages, so the framing is applied
+          here, on the prayer page only. */}
+      <div className="bg-[#0a0f1e] px-4 pt-6 sm:px-6 lg:px-8 [&_figure]:mx-auto [&_figure]:max-w-5xl [&_figure]:rounded-2xl [&_img]:aspect-[16/9] [&_img]:h-auto [&_img]:object-center">
+        <CityPageImage citySlug={p.city} variant={p.city === 'lahore' ? 'hero' : 'prayer'} />
+      </div>
       <PrayerTimesPage initialTimes={initialTimes} initialZakat={initialZakat} initialShafiiAsr={initialShafiiAsr} />
+      {/* Research-add 20 Dec 2026: server-rendered keyword answer for
+          this city's prayer cluster (fajr time, namaz timing, maghrib
+          time and the rest), composed from the same initial times the
+          client and FAQ schema use, plus links to the Pakistan prayer
+          hub and the other city pages. */}
+      {(
+        <section className="bg-[#0a0e1a] px-4 py-12 text-white sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-2xl font-bold">Namaz timing in {cityName} today</h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-gray-300">
+              Prayer time in {cityName} today: Fajr at {formatPrayerTime(initialTimes.Fajr)},
+              sunrise at {formatPrayerTime(initialTimes.Sunrise)}, Zuhr at{' '}
+              {formatPrayerTime(initialTimes.Dhuhr)}, Asr at {formatPrayerTime(initialTimes.Asr)},
+              Maghrib at {formatPrayerTime(initialTimes.Maghrib)} and Isha at{' '}
+              {formatPrayerTime(initialTimes.Isha)}. Namaz time in {cityName} follows the Karachi
+              method with Hanafi Asr, and the timetable above recomputes live in your browser for
+              the current date.
+            </p>
+            <p className="mt-6 text-xs text-gray-400 sm:hidden">Swipe sideways to see the full timetable.</p>
+            <div className="mt-2 overflow-x-auto rounded-2xl border border-white/10 sm:mt-6">
+              <table className="w-full min-w-[520px] text-left text-sm">
+                <thead className="bg-white/5 text-gray-300">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Prayer</th>
+                    <th className="px-4 py-3 font-semibold">{cityName} prayer time today</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(
+                    [
+                      [`Fajr time ${cityName}`, initialTimes.Fajr],
+                      ['Sunrise (Fajr ends)', initialTimes.Sunrise],
+                      [`Zuhr time ${cityName}`, initialTimes.Dhuhr],
+                      [`Asr time ${cityName}`, initialTimes.Asr],
+                      [`Maghrib time ${cityName}`, initialTimes.Maghrib],
+                      [`Isha time ${cityName}`, initialTimes.Isha],
+                    ] as [string, string][]
+                  ).map(([label, t]) => (
+                    <tr key={label} className="border-t border-white/5 text-gray-200">
+                      <td className="px-4 py-3">{label}</td>
+                      <td className="px-4 py-3 font-semibold text-white">{formatPrayerTime(t)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 max-w-3xl leading-relaxed text-gray-300">
+              See every city side by side on the{' '}
+              <Link href="/pakistan/prayer-times" className="text-cyan-300 underline">
+                prayer times in Pakistan today
+              </Link>{' '}
+              hub, or open another city:{' '}
+              {HUB_CITIES.filter((c) => c.prayerPath && c.slug !== p.city)
+                .slice(0, 6)
+                .map((c, i, arr) => (
+                  <span key={c.slug}>
+                    <Link href={c.prayerPath as string} className="text-cyan-300 underline">
+                      prayer times in {c.name}
+                    </Link>
+                    {i < arr.length - 1 ? ', ' : '.'}
+                  </span>
+                ))}
+            </p>
+          </div>
+        </section>
+      )}
     </>
   );
 }
+

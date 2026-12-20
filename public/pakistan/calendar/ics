@@ -1,0 +1,102 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WorldCityHub//Country Calendar//EN
+X-WR-CALNAME:WorldCityHub: Pakistan Calendar 2026
+X-WR-TIMEZONE:Asia/Karachi
+BEGIN:VEVENT
+UID:wch-1cd2fae4-15ba-4fad-81c8-b38756f6f8b1@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20260205
+DTEND;VALUE=DATE:20260206
+SUMMARY:Kashmir Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: Kashmir Solidarity
+  Day\, observed across Pakistan.\nListed by WorldCityHub: https://worldcit
+ yhub.com/pakistan/calendar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-bcf09b57-faee-4559-9462-40e438069fd4@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20260323
+DTEND;VALUE=DATE:20260324
+SUMMARY:Pakistan Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: Pakistan Day\, com
+ memorating the Lahore Resolution of 1940.\nListed by WorldCityHub: https:/
+ /worldcityhub.com/pakistan/calendar\nSource: Government of Pakistan public
+  holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-72bd386e-5b8b-40f9-a26e-5d7087e9ef4d@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Labour Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: International Work
+ ers' Day.\nListed by WorldCityHub: https://worldcityhub.com/pakistan/calen
+ dar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-99e69690-8d31-417d-82f6-4b27aa311c99@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20260528
+DTEND;VALUE=DATE:20260529
+SUMMARY:Youm-e-Takbeer
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: Youm-e-Takbeer\, o
+ bserved on 28 May.\nListed by WorldCityHub: https://worldcityhub.com/pakis
+ tan/calendar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-fd0fac32-d7b7-4706-8f23-a68267502268@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20260814
+DTEND;VALUE=DATE:20260815
+SUMMARY:Independence Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: Independence Day o
+ f Pakistan.\nListed by WorldCityHub: https://worldcityhub.com/pakistan/cal
+ endar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-a88f8fbf-a90d-4aa0-b042-8546ff831710@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261110
+SUMMARY:Iqbal Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: birthday of Allama
+  Muhammad Iqbal.\nListed by WorldCityHub: https://worldcityhub.com/pakista
+ n/calendar\nSource: Government of Pakistan public holidays
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-e4fb586b-4098-4751-b676-c92216748f56@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART:20261205T190000Z
+DTEND:20261206T185900Z
+SUMMARY:Sindhi Cultural Day (Ekta Day)\, Karachi
+DESCRIPTION:Event in Karachi\, Pakistan.\nSindhi Cultural Day\, Ekta (Unity
+ ) Day\, is celebrated every year on the first Sunday of December (6 Decemb
+ er in 2026\, verified against the calendar): ajrak and Sindhi topi across 
+ the city\, rallies\, folk music and literary gatherings\, with the Karachi
+  Press Club among the focal points. Date rule and Karachi celebrations are
+  documented by Wikipedia\\u2019s "Sindhi Cultural Day" and Radio Pakistan\
+ \u2019s coverage.\nListed by WorldCityHub: https://worldcityhub.com/pakist
+ an/calendar\nSource: Wikipedia — Sindhi Cultural Day\; Radio Pakistan
+LOCATION:Karachi Press Club and gatherings across the city
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:wch-458043e8-b27d-4c92-afcc-b0d51d51006b@worldcityhub.com
+DTSTAMP:20261220T070602Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Quaid-e-Azam Day
+DESCRIPTION:Public holiday in Pakistan.\nPublic holiday: birthday of Muhamm
+ ad Ali Jinnah\, founder of Pakistan.\nListed by WorldCityHub: https://worl
+ dcityhub.com/pakistan/calendar\nSource: Government of Pakistan public holi
+ days
+URL:https://worldcityhub.com/pakistan/calendar
+END:VEVENT
+END:VCALENDAR

@@ -7,6 +7,7 @@ import { fetchWorldBankLatest, countrySlugToIso2 } from '@/lib/apis/worldbank';
 import { fetchPrayerTimes, fetchWeather, fetchGoldRates, fetchSilverPkr, fetchGoldChangePercent } from '@/lib/apis/cityData';
 import { getUsdPkrRate } from '@/lib/gold';
 import { gnewsSearch } from '@/lib/apis/news';
+import { provinceParams } from '@/lib/static-params';
 
 // Server wrapper: the interactive province page lives in
 // ProvinceClient.tsx. Metadata must be exported from a server component,
@@ -216,4 +217,8 @@ export default async function Page({ params }: PageProps) {
       </Suspense>
     </>
   );
+}
+
+export function generateStaticParams() {
+  return provinceParams();
 }

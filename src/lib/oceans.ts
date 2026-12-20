@@ -14,8 +14,9 @@
 // when a feed is down its block does not render.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { getSupabase } from '@/lib/supabase';
+import { SNAPSHOT } from '@/lib/snapshot';
 import { WMO_LABELS, weatherLabel, haversineKm } from '@/lib/wonders';
+import { fetchWithTimeout } from './fetch-timeout';
 
 export { weatherLabel, WMO_LABELS, haversineKm };
 
@@ -2733,25 +2734,60 @@ export const PUBLISHED_OCEANS: Ocean[] = [ARABIAN_SEA];
 // below), nothing is "upcoming" until a new ocean card is issued.
 export const UPCOMING_OCEANS: { name: string; note: string }[] = [];
 
+// Display-size Wikimedia thumbnail for a Commons original. The
+// static export serves images unoptimized, so hotlinking the
+// original ships multi-megabyte files (Black Sea hero: 4,800px,
+// 2.4 MB, rendered as an empty box on the 20 Dec visual check).
+// Thumb pattern: .../commons/thumb/{a}/{ab}/{file}/{w}px-{file}.
+// Non-Commons URLs and already-thumb URLs pass through unchanged.
+export function wikimediaThumb(fileUrl: string, width: number): string {
+  const clean = fileUrl.split('?')[0];
+  const m = clean.match(
+    /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/([0-9a-f])\/([0-9a-f]{2})\/([^/]+)$/,
+  );
+  if (!m) return fileUrl;
+  const [, base, a, ab, file] = m;
+  return `${base}/thumb/${a}/${ab}/${file}/${width}px-${file}`;
+}
+
+
+// Ocean heroes are served locally (public/images/oceans/<slug>-hero.jpg,
+// 1280px Wikimedia thumbs downloaded 20 Dec 2026) so the hero never
+// depends on upload.wikimedia.org availability/rate limits at view
+// time. Attribution + Commons link still render from the media record.
+const LOCAL_OCEAN_HEROES = new Set([
+  'arabian-sea','arctic-ocean','atlantic-ocean','baltic-sea','bay-of-bengal',
+  'bering-sea','black-sea','caribbean-sea','coral-sea','indian-ocean',
+  'mediterranean-sea','north-sea','pacific-ocean','persian-gulf','red-sea',
+  'southern-ocean','tasman-sea',
+]);
+export function oceanHeroSrc(slug: string, hero: OceanMedia, width: number): string {
+  if (LOCAL_OCEAN_HEROES.has(slug)) return `/images/oceans/${slug}-hero.jpg`;
+  return wikimediaThumb(hero.fileUrl, width);
+}
+
 export function oceanHero(ocean: Ocean): OceanMedia {
   return ocean.media.find((m) => m.role === 'hero') ?? ocean.media[0];
 }
 
 async function getOceanFromDb(slug: string): Promise<Ocean | null> {
+  // Static conversion (20 Dec 2026): snapshot lookup instead of live
+  // Supabase. Same semantics: published row + curated payload + media
+  // required, else the baked registry record wins. Oceans DB holds 16
+  // rows (6 published); the baked registry carries all 18 pages
+  // (Black Sea + Bay of Bengal are baked-only), so every ocean page
+  // prerenders with real content either way.
   try {
-    const supabase = getSupabase();
-    const query = supabase.from('oceans').select('*').eq('slug', slug).eq('status', 'published').single();
-    const { data: row, error } = await Promise.race([
-      query,
-      new Promise<{ data: null; error: Error }>((resolve) =>
-        setTimeout(() => resolve({ data: null, error: new Error('timeout') }), 2500),
-      ),
-    ]);
-    if (error || !row || !row.curated) return null;
-    const [{ data: media }, { data: sources }] = await Promise.all([
-      supabase.from('ocean_media').select('*').eq('ocean_id', row.id).order('sort_order'),
-      supabase.from('ocean_sources').select('*').eq('ocean_id', row.id),
-    ]);
+    const row = SNAPSHOT.oceans.find(
+      (r) => r.slug === slug && r.status === 'published',
+    ) as Record<string, any> | undefined;
+    if (!row || !row.curated) return null;
+    const media = SNAPSHOT.ocean_media
+      .filter((m) => m.ocean_id === row.id)
+      .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0)) as Record<string, any>[];
+    const sources = SNAPSHOT.ocean_sources.filter(
+      (x) => x.ocean_id === row.id,
+    ) as Record<string, any>[];
     if (!media || media.length === 0) return null;
     const c = row.curated as Record<string, unknown>;
     return {
@@ -3028,8 +3064,8 @@ export async function getOceanLive(ocean: Ocean): Promise<OceanLive | null> {
         `&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min&timezone=${encodeURIComponent(coastCity.timezone)}&forecast_days=1`
       : null;
     const [mRes, cRes] = await Promise.all([
-      fetch(marineUrl, { next: { revalidate: 1800 } }),
-      coastUrl ? fetch(coastUrl, { next: { revalidate: 1800 } }) : Promise.resolve(null),
+      fetchWithTimeout(marineUrl, { next: { revalidate: 1800 } }),
+      coastUrl ? fetchWithTimeout(coastUrl, { next: { revalidate: 1800 } }) : Promise.resolve(null),
     ]);
     if (!mRes.ok) return null;
     const m = await mRes.json();

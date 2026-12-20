@@ -7,6 +7,11 @@ import { breadcrumbJsonLd, cityJsonLd, citySubpageCrumbs, titleCaseSlug } from "
 import { WEATHER_TODAY_H1, weatherTodayFaqs } from "@/lib/data/weather-faqs"
 import { faqPageSchema } from "@/components/aeo/AnswerLayer"
 import { fetchWeatherData, fetchSunMoonData, fetchAQIData } from "@/lib/apis/weather"
+import { cityParams } from '@/lib/static-params';
+
+export function generateStaticParams() {
+  return cityParams();
+}
 
 interface PageProps {
   params: Promise<{ country: string; province: string; city: string }>
@@ -113,3 +118,4 @@ export default async function WeatherPage({ params }: PageProps) {
     return <div className="p-8 text-center">Error loading weather page</div>
   }
 }
+

@@ -70,15 +70,18 @@ export default function WorldCapitals() {
             <Link key={c.capital} href={`/${c.countrySlug}`} className="no-underline group">
               <div className="rounded-2xl border t-border t-card overflow-hidden transition-all t-group-border-hover-25 group-hover:scale-[1.02]">
                 {thumb && (
-                  <div className="relative h-32 overflow-hidden">
+                  <div className="relative h-32 overflow-hidden t-panel-2">
+                    {/* Eager (low priority): these local thumbs are the
+                        card content; lazy loading left blank cards in
+                        the 20 Dec 2026 self-check render. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={thumb.img} alt={thumb.alt} width={600} height={320} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={thumb.img} alt={thumb.alt} width={600} height={320} loading="eager" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                   </div>
                 )}
                 <div className="p-4 pt-3 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/images/flags/${c.code}.png`} alt={`Flag of ${c.country}`} width={40} height={27} className="rounded shadow" loading="lazy" decoding="async" />
+                    <img src={`/images/flags/${c.code}.png`} alt={`Flag of ${c.country}`} width={40} height={27} className="rounded shadow" loading="eager" decoding="async" />
                     {temps[i] != null && <span className="t-text font-bold text-lg">{temps[i]}°C</span>}
                   </div>
                   <div>

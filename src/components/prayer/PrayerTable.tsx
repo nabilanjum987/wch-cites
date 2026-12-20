@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { formatTime, getTimeInMinutes } from '../../lib/apis/prayer';
+import { formatTime, getTimeInMinutes, minutesSinceMidnightInTimezone } from '../../lib/apis/prayer';
 
 export interface PrayerRow {
   name: string;
@@ -12,6 +12,9 @@ export interface PrayerRow {
 interface Props {
   rows: PrayerRow[];
   accent?: string;
+  /** IANA timezone of the city the times belong to, e.g. "Asia/Karachi".
+      Current/passed status is read in this timezone, not the visitor's. */
+  timezone: string;
 }
 
 const TYPE_BADGE: Record<PrayerRow['type'], string> = {
@@ -26,17 +29,15 @@ const TYPE_LABEL: Record<PrayerRow['type'], string> = {
   optional: 'Optional',
 };
 
-function isCurrentPrayer(time: string, nextTime: string): boolean {
-  const now = new Date();
-  const nowMins = now.getHours() * 60 + now.getMinutes();
+function isCurrentPrayer(time: string, nextTime: string, nowMins: number): boolean {
   const t = getTimeInMinutes(time);
   const n = getTimeInMinutes(nextTime);
   if (n > t) return nowMins >= t && nowMins < n;
   return nowMins >= t || nowMins < n;
 }
 
-export default function PrayerTable({ rows, accent = '#10b981' }: Props) {
-  const nowMins = new Date().getHours() * 60 + new Date().getMinutes();
+export default function PrayerTable({ rows, accent = '#10b981', timezone }: Props) {
+  const nowMins = minutesSinceMidnightInTimezone(timezone);
 
   return (
     <div className="overflow-hidden rounded-2xl border" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
@@ -53,7 +54,7 @@ export default function PrayerTable({ rows, accent = '#10b981' }: Props) {
         <tbody>
           {rows.map((row, i) => {
             const next = rows[(i + 1) % rows.length];
-            const active = isCurrentPrayer(row.time, next.time);
+            const active = isCurrentPrayer(row.time, next.time, nowMins);
             const pMins = getTimeInMinutes(row.time);
             const passed = !active && pMins < nowMins;
             return (

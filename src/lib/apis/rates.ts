@@ -1,4 +1,5 @@
 import { getGoldSpot, TROY_OZ_GRAMS, TOLA_GRAMS } from '../gold';
+import { fetchWithTimeout } from '../fetch-timeout';
 
 export interface GoldRates {
   per_oz: number;
@@ -151,9 +152,9 @@ export async function fetchGoldRates(
     // (today's behaviour); a failed chart alone just empties history.
     const [spot, marketsRes, chartRes] = await Promise.all([
       getGoldSpot(),
-      fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=pax-gold')
+      fetchWithTimeout('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=pax-gold')
         .then((r) => (r.ok ? r : null)).catch(() => null),
-      fetch('https://api.coingecko.com/api/v3/coins/pax-gold/market_chart?vs_currency=usd&days=365')
+      fetchWithTimeout('https://api.coingecko.com/api/v3/coins/pax-gold/market_chart?vs_currency=usd&days=365')
         .then((r) => (r.ok ? r : null)).catch(() => null),
     ]);
     if (!spot || !marketsRes) return null;
@@ -212,7 +213,7 @@ export async function fetchSilverRates(
   currencySymbol = '$'
 ): Promise<SilverRates | null> {
   try {
-    const res = await fetch('https://api.gold-api.com/price/XAG', {
+    const res = await fetchWithTimeout('https://api.gold-api.com/price/XAG', {
       next: { revalidate: 300 },
     } as RequestInit);
     if (!res.ok) return null;
@@ -264,10 +265,10 @@ export async function fetchCryptoData(
 ): Promise<{ cryptos: CryptoData[]; market: CryptoMarket } | null> {
   try {
     const [coinsRes, fngRes] = await Promise.allSettled([
-      fetch(
+      fetchWithTimeout(
         'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10'
       ),
-      fetch('https://api.alternative.me/fng/?limit=1'),
+      fetchWithTimeout('https://api.alternative.me/fng/?limit=1'),
     ]);
     if (coinsRes.status !== 'fulfilled' || !coinsRes.value.ok) return null;
     const data = await coinsRes.value.json();
@@ -384,7 +385,7 @@ const DATED_FX_BASE = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api';
 
 async function fetchDatedUsdFile(dateOrLatest: string): Promise<{ date?: string; usd?: Record<string, number> } | null> {
   try {
-    const res = await fetch(`${DATED_FX_BASE}@${dateOrLatest}/v1/currencies/usd.json`, {
+    const res = await fetchWithTimeout(`${DATED_FX_BASE}@${dateOrLatest}/v1/currencies/usd.json`, {
       next: { revalidate: 86400 },
     } as RequestInit);
     if (!res.ok) return null;
@@ -396,7 +397,7 @@ async function fetchDatedUsdFile(dateOrLatest: string): Promise<{ date?: string;
 
 export async function fetchCurrencyPairs(): Promise<CurrencyPair[]> {
   try {
-    const res = await fetch(OPEN_FX_URL, { next: { revalidate: 3600 } } as RequestInit);
+    const res = await fetchWithTimeout(OPEN_FX_URL, { next: { revalidate: 3600 } } as RequestInit);
     if (!res.ok) return [];
     const json = await res.json();
     const rates = json?.rates as Record<string, number> | undefined;
@@ -723,7 +724,7 @@ export async function fetchFinancialNews(countrySlug: string): Promise<NewsArtic
       sortby: 'publishedAt',
     });
     params.set('apikey', key);
-    const res = await fetch(`https://gnews.io/api/v4/search?${params.toString()}`);
+    const res = await fetchWithTimeout(`https://gnews.io/api/v4/search?${params.toString()}`);
     if (!res.ok) return [];
     const json = await res.json();
     if (!json.articles) return [];

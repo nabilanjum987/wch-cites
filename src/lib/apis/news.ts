@@ -70,7 +70,7 @@ export async function gnewsSearch(
     });
     params.set('apikey', API_KEY);
     const url = `${BASE}/search?${params.toString()}`;
-    const res = await fetch(url, ({ next: { revalidate } } as any));
+    const res = await fetchWithTimeout(url, ({ next: { revalidate } } as any));
     if (!res.ok) return [];
     const json = await res.json();
     if (!json.articles) return [];
@@ -158,7 +158,7 @@ export async function fetchWorldNews(limit = 12): Promise<NewsArticle[]> {
       if (endpoint === 'search') params.set('sortby', 'publishedAt');
       params.set('apikey', API_KEY);
       const url = `${BASE}/${endpoint}?${params.toString()}`;
-      const res = await fetch(url, ({ next: { revalidate: 10800 } } as any));
+      const res = await fetchWithTimeout(url, ({ next: { revalidate: 10800 } } as any));
       if (!res.ok) continue;
       const json = await res.json();
       if (!json.articles) continue;
@@ -206,6 +206,7 @@ export function generateWeekInReview(articles: NewsArticle[]): NewsArticle[] {
 // normalized headline AND normalized URL; items older than 72h fall off.
 
 import { fetchRssByCategory, type RssItem } from '../news-rss';
+import { fetchWithTimeout } from '../fetch-timeout';
 
 export type WchNewsCategory =
   | 'world' | 'pakistan' | 'finance' | 'crypto'
@@ -311,7 +312,7 @@ export async function fetchGuardianCategory(
   if (cfg.section) params.set('section', cfg.section);
   if (cfg.q) params.set('q', cfg.q);
   try {
-    const res = await fetch(`https://content.guardianapis.com/search?${params.toString()}`, {
+    const res = await fetchWithTimeout(`https://content.guardianapis.com/search?${params.toString()}`, {
       signal: AbortSignal.timeout(8000),
       next: { revalidate: 1800 },
     } as RequestInit);

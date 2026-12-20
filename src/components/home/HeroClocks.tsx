@@ -217,7 +217,7 @@ export default function HeroClocks() {
             </button>
             <p className="sub-desc mt-2">
               {unavailable
-                ? 'Location is unavailable right now. The world clocks below are all yours.'
+                ? 'Your browser did not share a location, so no big clock yet. The world clocks below are all yours.'
                 : 'See your own city as the big clock. Location stays on your device and is never saved.'}
             </p>
           </div>

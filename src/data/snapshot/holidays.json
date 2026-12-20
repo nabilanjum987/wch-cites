@@ -1,0 +1,90 @@
+[
+ {
+  "id": "07369e62-dd42-4f1d-ba6e-fa33c106a2aa",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "name": "Ashura",
+  "date_fixed": null,
+  "date_type": "Islamic",
+  "holiday_type": "Religious",
+  "significance": "10th of Muharram observance",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "0feed0d8-f467-4c8f-bdc5-deba1cf4a6c6",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "name": "Iqbal Day",
+  "date_fixed": "November 9",
+  "date_type": "Fixed",
+  "holiday_type": "National",
+  "significance": "Birth anniversary of Allama Iqbal",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "13730eec-9188-4a33-8544-f62293605ceb",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "name": "Eid ul Fitr",
+  "date_fixed": null,
+  "date_type": "Islamic",
+  "holiday_type": "Religious",
+  "significance": "End of Ramadan fasting month",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "2dcad5ac-1493-417f-822e-7f21d4903ed2",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "name": "Defence Day",
+  "date_fixed": "September 6",
+  "date_type": "Fixed",
+  "holiday_type": "National",
+  "significance": "Commemoration of 1965 war",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "7c70512e-ee4d-4d2b-afb1-1563d3e22db6",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "name": "Independence Day",
+  "date_fixed": "August 14",
+  "date_type": "Fixed",
+  "holiday_type": "National",
+  "significance": "Independence from British India 1947",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "7d8059fa-59d3-485f-b1b7-28be85626ae5",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "name": "Eid ul Adha",
+  "date_fixed": null,
+  "date_type": "Islamic",
+  "holiday_type": "Religious",
+  "significance": "Festival of sacrifice",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "87dab7e5-a574-4ac6-9fa8-3e7d6740a0c5",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "name": "Quaid-e-Azam Day",
+  "date_fixed": "December 25",
+  "date_type": "Fixed",
+  "holiday_type": "National",
+  "significance": "Birth anniversary of Quaid-e-Azam Jinnah",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "8877d3b0-3716-4ccd-b736-03bbb5c97bc4",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "name": "Pakistan Day",
+  "date_fixed": "March 23",
+  "date_type": "Fixed",
+  "holiday_type": "National",
+  "significance": "Commemoration of Lahore Resolution 1940",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ }
+]

@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { getTimeInMinutes, formatTime } from '../../lib/apis/prayer';
+import { getTimeInMinutes, formatTime, secondsSinceMidnightInTimezone } from '../../lib/apis/prayer';
 
 interface Prayer {
   name: string;
@@ -11,29 +11,29 @@ interface Prayer {
 
 interface Props {
   prayers: Prayer[];
+  /** IANA timezone of the city the times belong to, e.g. "Asia/Karachi".
+      The countdown is read in this timezone whatever the visitor's own
+      clock says, so it always agrees with the page ticker. */
+  timezone: string;
 }
 
-function secondsUntil(timeStr: string): number {
-  const now = new Date();
-  const nowMins = now.getHours() * 60 + now.getMinutes();
-  const nowSecs = now.getSeconds();
-  const prayerMins = getTimeInMinutes(timeStr);
-  let diffMins = prayerMins - nowMins;
-  if (diffMins <= 0) diffMins += 1440;
-  return diffMins * 60 - nowSecs;
+function secondsUntil(timeStr: string, timezone: string): number {
+  const nowSecs = secondsSinceMidnightInTimezone(timezone);
+  let diff = getTimeInMinutes(timeStr) * 60 - nowSecs;
+  if (diff <= 0) diff += 86400;
+  return diff;
 }
 
-function getNextPrayer(prayers: Prayer[]): Prayer | null {
+function getNextPrayer(prayers: Prayer[], timezone: string): Prayer | null {
   if (!prayers.length) return null;
-  const now = new Date();
-  const nowMins = now.getHours() * 60 + now.getMinutes();
+  const nowMins = Math.floor(secondsSinceMidnightInTimezone(timezone) / 60);
   for (const p of prayers) {
     if (getTimeInMinutes(p.time) > nowMins) return p;
   }
   return prayers[0];
 }
 
-export default function CountdownRing({ prayers }: Props) {
+export default function CountdownRing({ prayers, timezone }: Props) {
   const [next, setNext] = useState<Prayer | null>(null);
   const [secs, setSecs] = useState(0);
   const [pulse, setPulse] = useState(false);
@@ -41,9 +41,9 @@ export default function CountdownRing({ prayers }: Props) {
 
   useEffect(() => {
     const update = () => {
-      const n = getNextPrayer(prayers);
+      const n = getNextPrayer(prayers, timezone);
       setNext(n);
-      if (n) setSecs(secondsUntil(n.time));
+      if (n) setSecs(secondsUntil(n.time, timezone));
     };
     update();
     intervalRef.current = setInterval(() => {
@@ -53,7 +53,7 @@ export default function CountdownRing({ prayers }: Props) {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [prayers]);
+  }, [prayers, timezone]);
 
   const totalSecs = 6 * 3600;
   const pct = Math.min(1, secs / totalSecs);

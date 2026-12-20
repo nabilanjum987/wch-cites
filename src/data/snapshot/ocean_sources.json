@@ -1,0 +1,236 @@
+[
+ {
+  "id": "0ce4f55f-79d9-4dee-b979-8120a705f339",
+  "ocean_id": "076793a4-820d-4ee3-9ac1-29722a3dc74a",
+  "claim": "September sea-ice decline ≈13% per decade since 1979",
+  "source_name": "NASA / NSIDC sea-ice index (reported via Wikipedia)",
+  "source_url": "https://nsidc.org/arcticseaicenews/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "151d59f0-d255-49a5-95c6-f2c94e5f1be1",
+  "ocean_id": "504e5ff7-64b0-4121-bbe3-24831584ad76",
+  "claim": "Live wave height, direction and period at 20° S, 80° E; Karachi coastal weather",
+  "source_name": "Open-Meteo Marine & Forecast APIs",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "1783f7fb-6fbf-48f5-9aad-67b801a5bb45",
+  "ocean_id": "6c7ec3b0-8c3a-4059-976e-01989684e99e",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons: imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:37:44.359185+00"
+ },
+ {
+  "id": "20a8a3b2-bff3-4df1-944b-cc168086027d",
+  "ocean_id": "6c7ec3b0-8c3a-4059-976e-01989684e99e",
+  "claim": "Maximum depth: SOURCES DIFFER: Wikipedia 5,395 m; Wikidata (P4511) 5,800 m. Both recorded; the fact card shows Wikipedia’s figure with this note",
+  "source_name": "Wikipedia: \"Arabian Sea\" / Wikidata Q58705",
+  "source_url": "https://en.wikipedia.org/wiki/Arabian_Sea",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:37:44.359185+00"
+ },
+ {
+  "id": "2249600f-0fe4-43cc-ae0c-32acaa40975d",
+  "ocean_id": "504e5ff7-64b0-4121-bbe3-24831584ad76",
+  "claim": "Identity, representative point (−20, 80), area 70,560,000 km², maximum depth 7,450 m",
+  "source_name": "Wikidata: Q1239 (Indian Ocean)",
+  "source_url": "https://www.wikidata.org/wiki/Q1239",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "296afb00-4dc8-42fe-bb3d-fecd31e9f335",
+  "ocean_id": "69b29dc8-ea34-4558-833c-22101bf44596",
+  "claim": "Identity, representative point (0, −30), area 106,460,000 km², maximum depth 8,605 m",
+  "source_name": "Wikidata: Q97 (Atlantic Ocean)",
+  "source_url": "https://www.wikidata.org/wiki/Q97",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "355d64d9-1b22-47d8-81d2-81a76f1067d5",
+  "ocean_id": "69b29dc8-ea34-4558-833c-22101bf44596",
+  "claim": "Average depth 3,646 m; Milwaukee Deep named; some references give 8,376 m for the Puerto Rico Trench",
+  "source_name": "Wikipedia: \"Atlantic Ocean\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Atlantic_Ocean",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "3949eac0-cd13-4523-97e1-3d7bf88ed48a",
+  "ocean_id": "6c7ec3b0-8c3a-4059-976e-01989684e99e",
+  "claim": "Live wave height, direction and period at 16° N, 64° E; Karachi coastal weather",
+  "source_name": "Open-Meteo Marine & Forecast APIs",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:37:44.359185+00"
+ },
+ {
+  "id": "43482667-8873-4801-814f-46c6d6ef7da7",
+  "ocean_id": "69b29dc8-ea34-4558-833c-22101bf44596",
+  "claim": "Live wave height, direction and period at 0°, 30° W",
+  "source_name": "Open-Meteo Marine API",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "4609f4e0-06c0-4199-a30c-268f16e44b33",
+  "ocean_id": "076793a4-820d-4ee3-9ac1-29722a3dc74a",
+  "claim": "Average depth 1,205 m; Molloy Deep; sea-ice cycle",
+  "source_name": "Wikipedia: \"Arctic Ocean\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Arctic_Ocean",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "47d44a79-e000-4c19-a087-dcd1d58b1563",
+  "ocean_id": "504e5ff7-64b0-4121-bbe3-24831584ad76",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons: imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "6638dfca-4f24-484f-bf2c-0786865b2dcd",
+  "ocean_id": "43cee49e-fe6d-495f-af13-33b6d7b6bc99",
+  "claim": "Identity, representative point (−65, 90), area 20,327,000 km², maximum depth 7,235 m",
+  "source_name": "Wikidata: Q7354 (Southern Ocean)",
+  "source_url": "https://www.wikidata.org/wiki/Q7354",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "6ea5a19b-c66e-4269-928e-c97c2476d1e2",
+  "ocean_id": "6c7ec3b0-8c3a-4059-976e-01989684e99e",
+  "claim": "Identity (matched on description, not name alone), representative coordinates 16° N 64° E, area, part of Indian Ocean",
+  "source_name": "Wikidata: Q58705 (Arabian Sea)",
+  "source_url": "https://www.wikidata.org/wiki/Q58705",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:37:44.359185+00"
+ },
+ {
+  "id": "7a3d8a5b-90dd-482c-96b5-032dbbb33444",
+  "ocean_id": "cb8568e1-36c1-48ef-aeb3-9ba2a49ee16a",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons: imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "87813a54-dc3d-4200-997f-d32203f9d3e6",
+  "ocean_id": "43cee49e-fe6d-495f-af13-33b6d7b6bc99",
+  "claim": "Average depth 3,270 m; IHO 2000 draft never ratified; National Geographic recognition 2021; Factorian Deep ≈7,432 m (Five Deeps, 2019)",
+  "source_name": "Wikipedia: \"Southern Ocean\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Southern_Ocean",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "88c8ffaa-78b2-49fe-b59e-5a33863613cf",
+  "ocean_id": "69b29dc8-ea34-4558-833c-22101bf44596",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons: imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "8997b37f-9bf2-4960-8ab2-1ac3dfd387a3",
+  "ocean_id": "076793a4-820d-4ee3-9ac1-29722a3dc74a",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons: imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "b09d6b91-bfcb-4135-aa58-633b8c5a181a",
+  "ocean_id": "43cee49e-fe6d-495f-af13-33b6d7b6bc99",
+  "claim": "All photographs: licence, author, dimensions",
+  "source_name": "Wikimedia Commons: imageinfo records (per-file links in the credits)",
+  "source_url": "https://commons.wikimedia.org/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "b4591ce8-b9ca-4278-bd63-e917731faedc",
+  "ocean_id": "cb8568e1-36c1-48ef-aeb3-9ba2a49ee16a",
+  "claim": "Area including adjacent seas given as 165,250,000 km²; average depth 4,280 m; Challenger Deep modern surveys ≈10,935 m",
+  "source_name": "Wikipedia: \"Pacific Ocean\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "bd68e174-d6ea-4ffa-9b06-8da1b04b38a1",
+  "ocean_id": "cb8568e1-36c1-48ef-aeb3-9ba2a49ee16a",
+  "claim": "Live wave height, direction and period at 0°, 160° W",
+  "source_name": "Open-Meteo Marine API",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "e287e2a9-994f-43fb-8f69-783aa281ed54",
+  "ocean_id": "076793a4-820d-4ee3-9ac1-29722a3dc74a",
+  "claim": "Live wave data sampled at the nearest open water (72.5° N, 20° E), because the representative point is ice-covered",
+  "source_name": "Open-Meteo Marine API",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "f06f33a0-d893-47e4-8441-0c872f737bf3",
+  "ocean_id": "43cee49e-fe6d-495f-af13-33b6d7b6bc99",
+  "claim": "Live wave height, direction and period sampled at the nearest open water (55° S, 90° E); the representative point at 65° S is ice-covered",
+  "source_name": "Open-Meteo Marine API",
+  "source_url": "https://open-meteo.com/",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "f2133fdb-06c9-4390-b406-e402fe0ff9b6",
+  "ocean_id": "504e5ff7-64b0-4121-bbe3-24831584ad76",
+  "claim": "Average depth 3,741 m; Diamantina Trench Five Deeps measurement ≈7,257 m (2019)",
+  "source_name": "Wikipedia: \"Indian Ocean\" (cross-checked)",
+  "source_url": "https://en.wikipedia.org/wiki/Indian_Ocean",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "f2c9fae2-3565-4261-8d3d-40a49173328f",
+  "ocean_id": "6c7ec3b0-8c3a-4059-976e-01989684e99e",
+  "claim": "Bounds, connections (Bab-el-Mandeb, Gulf of Oman), Arabian Basin, monsoon pattern, trade history",
+  "source_name": "Wikipedia: \"Arabian Sea\"",
+  "source_url": "https://en.wikipedia.org/wiki/Arabian_Sea",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 18:37:44.359185+00"
+ },
+ {
+  "id": "f3451e83-8f71-4f2d-b6c0-08b0b79b1ad2",
+  "ocean_id": "076793a4-820d-4ee3-9ac1-29722a3dc74a",
+  "claim": "Identity, representative point, area 14,056,000 km², maximum depth 5,550 m",
+  "source_name": "Wikidata: Q788 (Arctic Ocean)",
+  "source_url": "https://www.wikidata.org/wiki/Q788",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ },
+ {
+  "id": "fb84a49c-d081-4e41-bc43-1ffc5911c2bb",
+  "ocean_id": "cb8568e1-36c1-48ef-aeb3-9ba2a49ee16a",
+  "claim": "Identity, representative point (0, −160), area 161,760,000 km², maximum depth 11,034 m",
+  "source_name": "Wikidata: Q98 (Pacific Ocean)",
+  "source_url": "https://www.wikidata.org/wiki/Q98",
+  "checked_at": "2026-10-22",
+  "created_at": "2026-10-22 20:55:01.023284+00"
+ }
+]

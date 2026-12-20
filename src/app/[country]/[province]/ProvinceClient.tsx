@@ -6,7 +6,7 @@ import GrowthDashboard from '@/components/shared/GrowthDashboard';
 import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { getSupabase } from '@/lib/supabase';
+import { SNAPSHOT_CITIES } from '@/lib/snapshot-cities';
 import CityAssistant from '@/components/shared/CityAssistant';
 import { CENSUS_2023_POPULATION, censusPopulationOr } from '@/lib/census2023';
 import { PAKISTAN_PROVINCE_TOTAL } from '@/lib/census2023-splits';
@@ -587,40 +587,24 @@ export default function ProvincePage({ wbCountryPopulation, live }: { wbCountryP
     if (!countrySlug || !provinceSlug) return;
     let cancelled = false;
 
-    (async () => {
-      try {
-        const supabase = getSupabase();
-        const { data, error } = await supabase
-          .from('cities')
-          .select('name, city_slug:slug, population, primary_color, famous_for:tagline')
-          .eq('country_slug', countrySlug)
-          .eq('province_slug', provinceSlug)
-          .order('population', { ascending: false })
-          .limit(6);
-
-        if (!cancelled) {
-          if (error) {
-            console.warn(`Live cities query error for ${countrySlug}/${provinceSlug}:`, error.message);
-            setLiveCities([]);
-          } else {
-            // F3: canonical override: a stale live `cities` row must
-            // not outrank the census figure on the province page.
-            setLiveCities(((data || []) as SupabaseCity[]).map((row) => ({
-              ...row,
-              population: censusPopulationOr(`${countrySlug}/${provinceSlug}/${row.city_slug}`, row.population),
-            })));
-          }
-        }
-      } catch (err: any) {
-        if (!cancelled) {
-          console.error('Live cities fetch failed:', err?.message);
-          setLiveCities([]);
-        }
-      } finally {
-        // The static fallback grid stays on screen until live rows
-        // replace it: no skeleton state gates this section.
-      }
-    })();
+    // Snapshot cities (static conversion), same rows as the live query.
+    const data = SNAPSHOT_CITIES
+      .filter((r) => r.country_slug === countrySlug && r.province_slug === provinceSlug)
+      .sort((a, b) => Number(b.population ?? 0) - Number(a.population ?? 0))
+      .slice(0, 6)
+      .map((r) => ({
+        name: r.name as string,
+        city_slug: r.slug as string,
+        population: r.population as number,
+        primary_color: r.primary_color as string,
+        famous_for: r.tagline as string,
+      }));
+    if (!cancelled) {
+      setLiveCities(data.map((row) => ({
+        ...row,
+        population: censusPopulationOr(`${countrySlug}/${provinceSlug}/${row.city_slug}`, row.population),
+      })));
+    }
 
     return () => { cancelled = true; };
   }, [params]);

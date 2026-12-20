@@ -1,0 +1,101 @@
+[
+ {
+  "id": "0168acfa-105f-445a-ab87-dc243ff5fd3c",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "service": "Edhi Foundation",
+  "number": "115",
+  "color": "#059669",
+  "notes": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "4b8eaa3d-1346-49f2-adbd-6ff8b1f6bcab",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "service": "Police",
+  "number": "15",
+  "color": "#1d4ed8",
+  "notes": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "514631c9-818b-48bd-ba6d-cc714b62cf08",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "service": "Fire",
+  "number": "16",
+  "color": "#ea580c",
+  "notes": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "6898d310-1240-4422-85ef-0204263a12e2",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "service": "Women Helpline",
+  "number": "1043",
+  "color": "#db2777",
+  "notes": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "78da12ce-f0b1-4b9a-985e-04b429294b5c",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "service": "Disaster",
+  "number": "1700",
+  "color": "#b45309",
+  "notes": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "8a76bdd2-ac1f-45bf-8477-7aa0acb4802f",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "service": "Ambulance",
+  "number": "1122",
+  "color": "#dc2626",
+  "notes": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "9a7ea6ca-6860-4259-9e36-5e813de40f76",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "service": "Rescue",
+  "number": "1122",
+  "color": "#16a34a",
+  "notes": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "bc5044d6-f990-46ac-a449-9865f83f26b3",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "service": "Emergency",
+  "number": "115",
+  "color": "#7c3aed",
+  "notes": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "eae50655-f970-48a3-bd90-ab621f3a39ca",
+  "country_slug": "pakistan",
+  "province_slug": null,
+  "city_slug": null,
+  "service": "Child Helpline",
+  "number": "1121",
+  "color": "#0891b2",
+  "notes": null,
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ }
+]

@@ -21,11 +21,7 @@ import HoroscopeSection from '@/components/home/HoroscopeSection';
 import CompareSection from '@/components/home/CompareSection';
 import PersonalitiesPanel from '@/components/home/PersonalitiesPanel';
 import PlacesPanel from '@/components/home/PlacesPanel';
-import {
-  AuroraBackground,
-  AnimatedGradientText,
-  ScrollAnimation,
-} from '@/components/shared/AnimatedComponents';
+import { ScrollAnimation } from '@/components/shared/AnimatedComponents';
 import { COLORS } from '@/lib/design-system';
 
 // Heritage Products stays OFF the home page for launch (owner check,
@@ -34,9 +30,9 @@ import { COLORS } from '@/lib/design-system';
 // flip this to true the day the product pages open.
 const SHOW_HERITAGE_PRODUCTS = false;
 
-export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlot, financeSlot, eventsSlot, economySlot, sportsSlot, conflictsSlot, factCardsSlot }: {
+export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlot, financeSlot, eventsSlot, economySlot, sportsSlot, conflictsSlot, factCardsSlot, pakistanHubSlot }: {
   newsSlot?: React.ReactNode; ticker2Slot?: React.ReactNode; myCitySlot?: React.ReactNode; todaysWorldSlot?: React.ReactNode; factCardsSlot?: React.ReactNode;
-  financeSlot?: React.ReactNode; eventsSlot?: React.ReactNode; economySlot?: React.ReactNode; sportsSlot?: React.ReactNode; conflictsSlot?: React.ReactNode;
+  financeSlot?: React.ReactNode; eventsSlot?: React.ReactNode; economySlot?: React.ReactNode; sportsSlot?: React.ReactNode; conflictsSlot?: React.ReactNode; pakistanHubSlot?: React.ReactNode;
 }) {
   const handleCitySelect = (city: { country_slug: string; province_slug: string; city_slug: string }) => {
     if (city) window.location.href = `/${city.country_slug}/${city.province_slug}/${city.city_slug}`;
@@ -45,19 +41,16 @@ export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlo
   return (
     <>
       {/* ── HERO — WORLD TIME RIGHT NOW (§3) ── */}
-      <AuroraBackground>
-        <section className="home-hero relative flex items-center justify-center px-4 py-24 overflow-hidden">
-          <motion.div className="absolute top-20 right-1/4 w-72 h-72 bg-indigo-500/20 rounded-full filter blur-3xl"
-            animate={{ y: [0, -50, 0] }} transition={{ duration: 8, repeat: Infinity }} />
-          <motion.div className="absolute bottom-20 left-1/4 w-72 h-72 bg-cyan-500/20 rounded-full filter blur-3xl"
-            animate={{ y: [0, 50, 0] }} transition={{ duration: 8, repeat: Infinity, delay: 4 }} />
+      {/* Hero background is the plain section surface: the old aurora
+          glow blobs + gradient headline were removed in the 20 Dec
+          2026 visual self-check fix (no purple gradient / glow). */}
+      <section className="home-hero t-bg relative flex items-center justify-center px-4 py-16 md:py-20 overflow-hidden">
 
           <div className="max-w-4xl mx-auto w-full z-10 text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-              <AnimatedGradientText
-                text="Every City. Every Culture. Every Day."
-                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight block"
-              />
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight block t-text">
+                Every City. Every Culture. Every Day.
+              </h1>
               <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
                 className="text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed"
                 style={{ color: COLORS.textSecondary }}>
@@ -80,13 +73,7 @@ export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlo
             </motion.div>
           </div>
 
-          <motion.div className="absolute bottom-10" animate={{ y: [0, 10, 0] }} transition={{ duration: 2, repeat: Infinity }}>
-            <svg className="w-6 h-6 mx-auto" style={{ color: COLORS.accent }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </motion.div>
-        </section>
-      </AuroraBackground>
+      </section>
 
       {/* ── DAY/NIGHT WORLD BAND (owner addendum 2026-10-23, Polish
           Card 4) — directly under the hero; the terminator is computed
@@ -103,7 +90,14 @@ export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlo
           lg. The 340px column is reserved in the server-rendered
           grid, so the rail causes no layout shift (CLS 0). The H1
           stays in the hero; the rail is an <aside> with its own
-          labelled heading (the panel's §4 h2). */}
+          labelled heading (the panel's §4 h2).
+          20 Dec 2026 self-check fix: the rail grid now ends after
+          §8 Oceans. It previously ran the full page height, so on
+          desktop the reserved 340px column sat blank beside ~78%
+          width content for most of the page. From §9 Countries on,
+          sections are full width (their inner max-w-6xl centres as
+          on every other page) and the rail sticks only through the
+          opening sections. Mobile DOM order is unchanged. */}
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-6">
         <aside aria-label="My City" className="rail-scroll lg:col-start-2 lg:row-start-1 lg:self-start lg:sticky lg:top-20 lg:z-30 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto">
           {myCitySlot}
@@ -139,6 +133,9 @@ export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlo
         desc="The Pacific alone covers more area than every landmass on earth combined. The Indian Ocean's monsoon season determines whether hundreds of millions of South Asians have enough water to grow food. The Arctic is melting at a rate that will redraw coastlines within this century. Each ocean is getting its own page with live surface conditions, marine life, seasonal patterns, and the cities that live by what happens offshore.">
         <OceansToday />
       </Section>
+
+        </div>
+      </div>
 
       {/* ── §9 COUNTRIES (Q5) ── */}
       <Section bg="dark" title="Countries of the World"
@@ -290,10 +287,13 @@ export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlo
         </Link>
       </Section>
 
-        </div>
-      </div>
+      {/* ── Pakistan hub links (server slot from page.tsx): content
+          order is sections, then hub links, then About, then the
+          layout footer. This block previously rendered below the
+          footer. ── */}
+      {pakistanHubSlot}
 
-      {/* ── §24 FOOTER ── */}
+      {/* ── §24 ABOUT (site footer now comes from the root layout) ── */}
       <AboutAndFooter />
 
       {/* ── B9: Homepage Assistant — floating widget only, no new page

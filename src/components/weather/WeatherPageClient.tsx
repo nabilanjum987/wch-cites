@@ -1096,7 +1096,10 @@ export default function WeatherPageClient({ cityName, country, province, lat, ln
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
+    // Live refresh after load (static conversion): baked snapshot
+    // stays on screen while fresh browser data loads; spinner only
+    // when there is no baked weather to show.
+    if (!initialWeather) setLoading(true);
     setError(false);
     Promise.all([
       fetchWeatherData(lat, lng),
@@ -1108,7 +1111,7 @@ export default function WeatherPageClient({ cityName, country, province, lat, ln
       if (w) {
         setWeather(w);
         fetchNearbyWeather(citySlug || cityName.toLowerCase(), w.current.temp, lat, lng).then(setNearbyWeather);
-      } else setError(true);
+      } else if (!initialWeather) setError(true);
       if (h) {
         setHistorical(h);
         const c = getClimateData(citySlug || cityName, h.monthlyAverages);

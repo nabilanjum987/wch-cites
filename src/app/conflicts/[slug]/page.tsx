@@ -1,3 +1,4 @@
+import { MAJOR_CONFLICTS } from '@/lib/conflicts';
 import { redirect } from 'next/navigation';
 
 // The original per-conflict client page rendered hard-coded mock data —
@@ -9,4 +10,8 @@ import { redirect } from 'next/navigation';
 // factual world overview.
 export default function ConflictSlugRedirect() {
   redirect('/conflicts');
+}
+
+export function generateStaticParams() {
+  return MAJOR_CONFLICTS.map((c) => ({ slug: c.slug }));
 }

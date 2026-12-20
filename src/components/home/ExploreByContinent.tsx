@@ -13,30 +13,32 @@
 // docs/media-registry/subjects/homepage-imagery-2026-10-28.json).
 // Credits for all seven photos are listed under the grid.
 // Stage 3 card standard (2026-11-03): the photo is a clean block at
-// the top of the card with nothing overlaid on it (the globe and ice
-// emojis that sat on the photos are gone); the emoji now sits beside
-// the continent name in the data block below the photo. The North
+// the top of the card with nothing overlaid on it. A small lucide
+// icon sits beside the continent name below the photo (emoji labels
+// removed in the 20 Dec 2026 self-check fix; images load eagerly at
+// low priority so cards never render photo-blank). The North
 // America photo is anchored to the top of its frame: the Statue of
 // Liberty asset is well framed at source, and the old wide, short
 // crop cut the statue; top anchoring keeps the whole statue, torch
 // to pedestal, in frame.
 
 import Link from 'next/link';
+import { Globe, Snowflake } from 'lucide-react';
 
 const CONTINENTS = [
-  { name: 'Asia',          emoji: '🌏', color: '#FF6B35', desc: 'Largest continent', slug: 'asia',
+  { name: 'Asia',          color: '#FF6B35', desc: 'Largest continent', slug: 'asia',
     img: '/images/home28/cont-asia.webp', imgAlt: 'The Great Wall of China winding over green hills' },
-  { name: 'Africa',        emoji: '🌍', color: '#F7B731', desc: 'Richest biodiversity',    slug: 'africa',
+  { name: 'Africa',        color: '#F7B731', desc: 'Richest biodiversity',    slug: 'africa',
     img: '/images/home28/cont-africa.webp', imgAlt: 'Mount Kilimanjaro rising above the Amboseli plain' },
-  { name: 'Europe',        emoji: '🌍', color: '#4ECDC4', desc: 'Art & culture hub',          slug: 'europe',
+  { name: 'Europe',        color: '#4ECDC4', desc: 'Art & culture hub',          slug: 'europe',
     img: '/images/home28/cont-europe.webp', imgAlt: 'The Colosseum in Rome' },
-  { name: 'North America', emoji: '🌎', color: '#45B7D1', desc: 'Arctic to Caribbean',      slug: 'north-america',
+  { name: 'North America', color: '#45B7D1', desc: 'Arctic to Caribbean',      slug: 'north-america',
     img: '/images/home28/cont-namerica.webp', imgAlt: 'The Statue of Liberty in New York Harbour', imgPos: 'object-top' },
-  { name: 'South America', emoji: '🌎', color: '#96CEB4', desc: 'Amazon & the Andes',     slug: 'south-america',
+  { name: 'South America', color: '#96CEB4', desc: 'Amazon & the Andes',     slug: 'south-america',
     img: '/images/home28/cont-samerica.webp', imgAlt: 'Machu Picchu above the Urubamba valley' },
-  { name: 'Oceania',       emoji: '🌏', color: '#FFEAA7', desc: 'Pacific & Australia',         slug: 'oceania',
+  { name: 'Oceania',       color: '#FFEAA7', desc: 'Pacific & Australia',         slug: 'oceania',
     img: '/images/home28/cont-oceania.webp', imgAlt: 'Sydney Opera House on the harbour' },
-  { name: 'Antarctica',    emoji: '🧊', color: '#DFE6E9', desc: 'The frozen continent',            slug: 'antarctica',
+  { name: 'Antarctica',    color: '#DFE6E9', desc: 'The frozen continent',            slug: 'antarctica',
     img: '/images/home28/cont-antarctica.webp', imgAlt: 'McMurdo Station in Antarctica, seen from Observation Hill' },
 ];
 
@@ -47,16 +49,20 @@ export default function ExploreByContinent() {
     <div className="mb-4">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         {CONTINENTS.map((c) => (
-          <Link key={c.slug} href={c.slug === 'asia' ? '/continents/asia' : `/countries?continent=${c.slug}`} className="no-underline group">
+          // Asia spans two columns on lg so seven cards fill two
+          // complete rows instead of leaving a blank grid slot.
+          <Link key={c.slug} href={c.slug === 'asia' ? '/continents/asia' : `/countries?continent=${c.slug}`} className={`no-underline group ${c.slug === 'asia' ? 'lg:col-span-2' : ''}`}>
             <div className="rounded-2xl overflow-hidden border transition-all group-hover:scale-[1.02] h-full"
               style={{ background: `linear-gradient(135deg, ${c.color}20, var(--bg))`, borderColor: `${c.color}30` }}>
-              <div className="relative h-36 overflow-hidden">
+              <div className="relative h-36 overflow-hidden t-panel-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.img} alt={c.imgAlt} width={900} height={600} loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-cover ${'imgPos' in c && c.imgPos ? c.imgPos : ''}`} />
+                <img src={c.img} alt={c.imgAlt} width={900} height={600} loading="eager" decoding="async" className={`absolute inset-0 h-full w-full object-cover ${'imgPos' in c && c.imgPos ? c.imgPos : ''}`} />
               </div>
               <div className="p-3">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base">{c.emoji}</span>
+                  {c.slug === 'antarctica'
+                    ? <Snowflake className="w-4 h-4 t-text-50" aria-hidden="true" />
+                    : <Globe className="w-4 h-4 t-text-50" aria-hidden="true" />}
                   <div className="t-text font-bold text-sm">{c.name}</div>
                 </div>
                 <div className="sub-desc mt-0.5">{c.desc}</div>

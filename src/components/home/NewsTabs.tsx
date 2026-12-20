@@ -74,7 +74,12 @@ export default function NewsTabs({ categories }: { categories: NewsCategoryData[
     return () => { cancelled = true; };
   }, [visitor, country]);
 
-  const tabs: (NewsCategoryData & { dynamic?: 'country' | 'city' })[] = [...categories];
+  // Categories whose feed returned nothing are not offered as tabs
+  // (20 Dec 2026 self-check: eight tabs each showing a quiet note).
+  // Personal tabs are always offered once opted in; their empty
+  // state is explained in place below.
+  const tabs: (NewsCategoryData & { dynamic?: 'country' | 'city' })[] =
+    categories.filter((c) => c.headlines.length > 0);
   if (visitor) {
     tabs.push({
       slug: 'your-country',
@@ -110,6 +115,16 @@ export default function NewsTabs({ categories }: { categories: NewsCategoryData[
   const currentLoading = current?.dynamic
     ? (dyn[current.slug]?.loading ?? (current.dynamic === 'country' && !country))
     : false;
+
+  if (tabs.length === 0) {
+    return (
+      <p className="sub-desc">
+        No headlines loaded on this visit.{' '}
+        <Link href="/news" className="t-link font-medium">Open the news page</Link>{' '}
+        for the full wire, with sources.
+      </p>
+    );
+  }
 
   return (
     <div>
@@ -149,7 +164,9 @@ export default function NewsTabs({ categories }: { categories: NewsCategoryData[
         </div>
       ) : (
         <p className="sub-desc">
-          This category's feed is quiet right now. The news page carries the full wire.
+          No headlines came back for this tab on this visit.{' '}
+          <Link href="/news" className="t-link font-medium">Open the news page</Link>{' '}
+          for the full wire, with sources.
         </p>
       )}
     </div>

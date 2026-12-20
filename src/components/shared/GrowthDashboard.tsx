@@ -32,7 +32,7 @@ function GrowthChart({
     return (
       <div className="rounded-2xl border border-white/8 p-5">
         <h3 className="font-bold text-white mb-3">{title}</h3>
-        <p className="text-sm text-gray-500">Trend data is temporarily unavailable.</p>
+        <p className="text-sm text-gray-500">No World Bank trend series was returned for this chart in the latest snapshot.</p>
       </div>
     );
   }

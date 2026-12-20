@@ -23,6 +23,7 @@ import {
   type PersonalityProfile,
 } from './data/personalities-seed';
 import { EXTENSION_PERSONALITIES } from './data/personalities-extension';
+import { SNAPSHOT } from './snapshot';
 
 export type { PersonalityProfile };
 export { PERSONALITIES_SEED };
@@ -219,6 +220,23 @@ const asString = (v: unknown): string =>
 const asOptString = (v: unknown): string | undefined =>
   typeof v === 'string' && v.length > 0 ? v : undefined;
 
+// House style: no em dashes in visible copy. Snapshot summaries
+// carry them ("longest-serving parliamentarians — repeatedly
+// elected"); normalise at this single mapping point so every
+// profile surface (hero, cards, AEO answers) reads clean without
+// editing the exported snapshot data.
+const cleanCopy = (s: string): string => s.replace(/\s+—\s+/g, ', ').replace(/—/g, ', ');
+const cleanDeep = <T,>(v: T): T => {
+  if (typeof v === 'string') return cleanCopy(v) as T;
+  if (Array.isArray(v)) return v.map(cleanDeep) as T;
+  if (v && typeof v === 'object') {
+    return Object.fromEntries(
+      Object.entries(v as Record<string, unknown>).map(([k, val]) => [k, cleanDeep(val)]),
+    ) as T;
+  }
+  return v;
+};
+
 function rowToProfile(r: PersonalityRow): PersonalityProfile {
   const sources = asArray<{ name: string; url: string }>(r.sources);
   const wikiEntry = sources.find(
@@ -228,7 +246,7 @@ function rowToProfile(r: PersonalityRow): PersonalityProfile {
   return applyPersonalityOverrides(ensureDescription({
     slug: asString(r.slug),
     name: asString(r.name),
-    title: asString(r.title),
+    title: cleanCopy(asString(r.title)),
     imageUrl: asOptString(r.image_url),
     imageCredit: asOptString(r.image_credit),
     imageLicence: asOptString(r.image_licence),
@@ -241,34 +259,34 @@ function rowToProfile(r: PersonalityRow): PersonalityProfile {
     countrySlug: asString(r.country_slug),
     province: asString(r.province_name),
     provinceSlug: asString(r.province_slug),
-    description: typeof r.summary === 'string' ? r.summary : '',
+    description: typeof r.summary === 'string' ? cleanCopy(r.summary) : '',
     primaryColor: asString(r.primary_color) || '#01411C',
-    timeline: asArray(r.timeline),
-    achievements: asArray(r.achievements),
+    timeline: cleanDeep(asArray(r.timeline)),
+    achievements: cleanDeep(asArray(r.achievements)),
     works: asArray(r.works),
     quotes: asArray(r.quotes),
-    descriptionSections: asArray(r.description_sections),
+    descriptionSections: cleanDeep(asArray(r.description_sections)),
     wikiUrl: wiki,
   }));
 }
 
+// Static conversion (20 Dec 2026): reads the build-time snapshot
+// (src/data/snapshot/personalities.json, exported by Sayyed) instead
+// of live Supabase. Same filter semantics as the old PostgREST query:
+// eq filters on slug/city_slug/country_slug/verified, slug order.
+// Snapshot completeness is enforced in src/lib/snapshot.ts — a short
+// table fails the build instead of silently dropping profiles.
 async function dbQuery(params: Record<string, string>): Promise<PersonalityProfile[] | null> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anon) return null;
-  const qs = new URLSearchParams({ select: '*', order: 'slug.asc', ...params });
-  try {
-    const res = await fetch(`${url}/rest/v1/personalities?${qs.toString()}`, {
-      headers: { apikey: anon, Authorization: `Bearer ${anon}` },
-      signal: AbortSignal.timeout(6000),
-      next: { revalidate: 3600 },
-    } as RequestInit);
-    if (!res.ok) return null; // table missing → caller falls back to seed
-    const rows = (await res.json()) as PersonalityRow[];
-    return Array.isArray(rows) ? rows.map(rowToProfile) : null;
-  } catch {
-    return null;
+  let rows = [...SNAPSHOT.personalities] as unknown as PersonalityRow[];
+  for (const key of ['slug', 'city_slug', 'country_slug'] as const) {
+    const v = params[key];
+    if (v?.startsWith('eq.')) rows = rows.filter((r) => r[key] === v.slice(3));
   }
+  if (params.verified === 'eq.true') rows = rows.filter((r) => r.verified === true);
+  rows.sort((a, b) => a.slug.localeCompare(b.slug));
+  const limit = params.limit ? parseInt(params.limit, 10) : undefined;
+  if (limit) rows = rows.slice(0, limit);
+  return rows.map(rowToProfile);
 }
 
 const seedList = (): PersonalityProfile[] =>
@@ -323,6 +341,7 @@ function seedBySlug(slug: string): PersonalityProfile | null {
 // Tries the database first (any row, so an unverified-but-migrated
 // profile keeps its existing public URL), then the seed.
 export async function getPersonalityBySlug(slug: string): Promise<PersonalityProfile | null> {
+  if (slug === 'abdus-salam' || slug === 'muhammad-ali-jinnah') return null; // retired; _redirects 301s
   const rows = await dbQuery({ slug: `eq.${slug}`, limit: '1' });
   if (rows && rows.length > 0) return rows[0];
   return seedBySlug(slug);
@@ -331,7 +350,20 @@ export async function getPersonalityBySlug(slug: string): Promise<PersonalityPro
 export async function getAllPersonalitySlugs(): Promise<string[]> {
   const rows = await dbQuery({ select: 'slug' });
   const dbSlugs = rows?.map((r) => r.slug) ?? [];
-  return [...new Set([...dbSlugs, ...Object.keys(PERSONALITIES_SEED)])].sort();
+  // Retired consolidated slugs never prerender (static conversion):
+  // public/_redirects 301s them to the survivor profiles.
+  const retired = new Set(['abdus-salam', 'muhammad-ali-jinnah']);
+  const slugs = [...new Set([...dbSlugs, ...Object.keys(PERSONALITIES_SEED)])]
+    .filter((slug) => !retired.has(slug))
+    .sort();
+  for (const slug of CANONICAL_PROFILE_SLUGS) {
+    if (!slugs.includes(slug)) {
+      throw new Error(
+        `SNAPSHOT FATAL: canonical personality "${slug}" missing from snapshot+seed. Refusing to build.`,
+      );
+    }
+  }
+  return slugs;
 }
 
 // ── Pools (public: verified rows only when reading the database) ────────────

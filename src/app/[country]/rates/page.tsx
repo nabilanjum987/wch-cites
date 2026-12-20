@@ -3,6 +3,7 @@ import RatesPageClient from '@/components/rates/RatesPageClient';
 import PakistanRatesSeo from '@/components/rates/PakistanRatesSeo';
 import { COUNTRY_CURRENCIES } from '@/types/city';
 import { fetchGoldRates, fetchCryptoData, fetchCurrencyPairs, type GoldRates, type CryptoData, type CryptoMarket } from '@/lib/apis/rates';
+import { countryParams } from '@/lib/static-params';
 
 interface PageProps {
   params: Promise<{ country: string }>;
@@ -68,4 +69,8 @@ export default async function CountryRatesPage({ params }: PageProps) {
       {country === 'pakistan' && <PakistanRatesSeo />}
     </>
   );
+}
+
+export function generateStaticParams() {
+  return countryParams();
 }

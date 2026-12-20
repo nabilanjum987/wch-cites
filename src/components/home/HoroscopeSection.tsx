@@ -3,24 +3,24 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 
 const SIGNS = [
-  { name: 'Aries',       emoji: '♈', dates: 'Mar 21 – Apr 19', element: 'Fire',  color: '#ef4444', slug: 'aries'       },
-  { name: 'Taurus',      emoji: '♉', dates: 'Apr 20 – May 20', element: 'Earth', color: '#10b981', slug: 'taurus'      },
-  { name: 'Gemini',      emoji: '♊', dates: 'May 21 – Jun 20', element: 'Air',   color: '#f59e0b', slug: 'gemini'      },
-  { name: 'Cancer',      emoji: '♋', dates: 'Jun 21 – Jul 22', element: 'Water', color: '#3b82f6', slug: 'cancer'      },
-  { name: 'Leo',         emoji: '♌', dates: 'Jul 23 – Aug 22', element: 'Fire',  color: '#f97316', slug: 'leo'         },
-  { name: 'Virgo',       emoji: '♍', dates: 'Aug 23 – Sep 22', element: 'Earth', color: '#10b981', slug: 'virgo'       },
-  { name: 'Libra',       emoji: '♎', dates: 'Sep 23 – Oct 22', element: 'Air',   color: '#a855f7', slug: 'libra'       },
-  { name: 'Scorpio',     emoji: '♏', dates: 'Oct 23 – Nov 21', element: 'Water', color: '#6366f1', slug: 'scorpio'     },
-  { name: 'Sagittarius', emoji: '♐', dates: 'Nov 22 – Dec 21', element: 'Fire',  color: '#ef4444', slug: 'sagittarius' },
-  { name: 'Capricorn',   emoji: '♑', dates: 'Dec 22 – Jan 19', element: 'Earth', color: '#84cc16', slug: 'capricorn'   },
-  { name: 'Aquarius',    emoji: '♒', dates: 'Jan 20 – Feb 18', element: 'Air',   color: '#06b6d4', slug: 'aquarius'    },
-  { name: 'Pisces',      emoji: '♓', dates: 'Feb 19 – Mar 20', element: 'Water', color: '#8b5cf6', slug: 'pisces'      },
+  { name: 'Aries',       dates: 'Mar 21 – Apr 19', element: 'Fire',  color: '#ef4444', slug: 'aries'       },
+  { name: 'Taurus',      dates: 'Apr 20 – May 20', element: 'Earth', color: '#10b981', slug: 'taurus'      },
+  { name: 'Gemini',      dates: 'May 21 – Jun 20', element: 'Air',   color: '#f59e0b', slug: 'gemini'      },
+  { name: 'Cancer',      dates: 'Jun 21 – Jul 22', element: 'Water', color: '#3b82f6', slug: 'cancer'      },
+  { name: 'Leo',         dates: 'Jul 23 – Aug 22', element: 'Fire',  color: '#f97316', slug: 'leo'         },
+  { name: 'Virgo',       dates: 'Aug 23 – Sep 22', element: 'Earth', color: '#10b981', slug: 'virgo'       },
+  { name: 'Libra',       dates: 'Sep 23 – Oct 22', element: 'Air',   color: '#a855f7', slug: 'libra'       },
+  { name: 'Scorpio',     dates: 'Oct 23 – Nov 21', element: 'Water', color: '#6366f1', slug: 'scorpio'     },
+  { name: 'Sagittarius', dates: 'Nov 22 – Dec 21', element: 'Fire',  color: '#ef4444', slug: 'sagittarius' },
+  { name: 'Capricorn',   dates: 'Dec 22 – Jan 19', element: 'Earth', color: '#84cc16', slug: 'capricorn'   },
+  { name: 'Aquarius',    dates: 'Jan 20 – Feb 18', element: 'Air',   color: '#06b6d4', slug: 'aquarius'    },
+  { name: 'Pisces',      dates: 'Feb 19 – Mar 20', element: 'Water', color: '#8b5cf6', slug: 'pisces'      },
 ];
 
-const CHINESE_YEARS: Record<number, { animal: string; emoji: string }> = {
-  2024: { animal: 'Dragon', emoji: '🐉' },
-  2025: { animal: 'Snake',  emoji: '🐍' },
-  2026: { animal: 'Horse',  emoji: '🐎' },
+const CHINESE_YEARS: Record<number, { animal: string }> = {
+  2024: { animal: 'Dragon' },
+  2025: { animal: 'Snake' },
+  2026: { animal: 'Horse' },
 };
 
 function getTodaySign() {
@@ -44,7 +44,7 @@ function getTodaySign() {
 export default function HoroscopeSection() {
   const todaySign = useMemo(() => getTodaySign(), []);
   const year = new Date().getFullYear();
-  const chineseYear = CHINESE_YEARS[year] || { animal: 'Dragon', emoji: '🐉' };
+  const chineseYear = CHINESE_YEARS[year] || { animal: 'Dragon' };
   const hijriDate = new Date().toLocaleDateString('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
@@ -61,7 +61,7 @@ export default function HoroscopeSection() {
                 Credits sit below each image, never on it (G3). */}
             <div className="h-40 overflow-hidden flex items-center justify-center" style={{ background: '#0b1026' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/images/horoscope/${todaySign.slug}.webp`} alt={`${todaySign.name} star plate by Sidney Hall`} width={600} height={400} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+              <img src={`/images/horoscope/${todaySign.slug}.webp`} alt={`${todaySign.name} star plate by Sidney Hall`} width={600} height={400} loading="eager" decoding="async" className="h-full w-full object-contain" />
             </div>
             <div className="px-5 pt-2 text-right text-[10px] t-text-30">Sidney Hall, Urania's Mirror (1825) · public domain</div>
             <div className="p-5">
@@ -76,9 +76,9 @@ export default function HoroscopeSection() {
         <Link href="/horoscope" className="no-underline group">
           <div className="rounded-2xl border overflow-hidden transition-all group-hover:scale-[1.01] h-full"
             style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.15), var(--bg))', borderColor: 'rgba(245,158,11,0.3)' }}>
-            <div className="h-28 overflow-hidden">
+            <div className="h-40 overflow-hidden t-panel-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/home28/horo-chinese.webp" alt="A Chinese dragon dance" width={900} height={300} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <img src="/images/home28/horo-chinese.webp" alt="A Chinese dragon dance" width={900} height={300} loading="eager" decoding="async" className="h-full w-full object-cover" />
             </div>
             <div className="px-5 pt-2 text-right text-[10px] t-text-30">Caseman · public domain</div>
             <div className="p-5">
@@ -93,9 +93,9 @@ export default function HoroscopeSection() {
         <Link href="/horoscope" className="no-underline group">
           <div className="rounded-2xl border overflow-hidden transition-all group-hover:scale-[1.01] h-full"
             style={{ background: 'linear-gradient(135deg, rgba(16,185,129,0.15), var(--bg))', borderColor: 'rgba(16,185,129,0.3)' }}>
-            <div className="h-28 overflow-hidden">
+            <div className="h-40 overflow-hidden t-panel-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/home28/horo-islamic.webp" alt="A crescent moon in the night sky" width={900} height={300} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <img src="/images/home28/horo-islamic.webp" alt="A crescent moon in the night sky" width={900} height={300} loading="eager" decoding="async" className="h-full w-full object-cover" />
             </div>
             <div className="px-5 pt-2 text-right text-[10px] t-text-30">P. Bramwell Y0kwetahoe · public domain</div>
             <div className="p-5">
@@ -116,7 +116,7 @@ export default function HoroscopeSection() {
               style={{ backgroundColor: `${s.color}10`, borderColor: `${s.color}30` }}>
               <div className="h-24 flex items-center justify-center" style={{ background: '#0b1026' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/horoscope/${s.slug}.webp`} alt={`${s.name} star plate by Sidney Hall`} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                <img src={`/images/horoscope/${s.slug}.webp`} alt={`${s.name} star plate by Sidney Hall`} loading="eager" decoding="async" className="h-full w-full object-contain" />
               </div>
               <div className="p-2 text-center">
                 <div className="t-text text-xs font-semibold">{s.name}</div>

@@ -375,7 +375,7 @@ const WB_PAIR_INDICATORS: { code: string; label: string; format: (v: number) => 
 
 async function wbLatest(iso2: string, indicator: string): Promise<{ value: number; year: string } | null> {
   try {
-    const r = await fetch(`https://api.worldbank.org/v2/country/${iso2}/indicator/${indicator}?format=json&mrv=1`, { next: { revalidate: 86400 } });
+    const r = await fetchWithTimeout(`https://api.worldbank.org/v2/country/${iso2}/indicator/${indicator}?format=json&mrv=1`, { next: { revalidate: 86400 } });
     if (!r.ok) return null;
     const j = await r.json();
     const row = Array.isArray(j) ? j[1]?.[0] : null;
@@ -550,9 +550,9 @@ interface ContinentTotals {
 async function fetchContinentTotals(): Promise<Map<string, ContinentTotals> | null> {
   try {
     const [countriesRes, popRes, landRes] = await Promise.all([
-      fetch('https://api.worldbank.org/v2/country?format=json&per_page=20000', { next: { revalidate: 86400 } }),
-      fetch('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2022:2024', { next: { revalidate: 86400 } }),
-      fetch('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=20000&date=2022:2024', { next: { revalidate: 86400 } }),
+      fetchWithTimeout('https://api.worldbank.org/v2/country?format=json&per_page=20000', { next: { revalidate: 86400 } }),
+      fetchWithTimeout('https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=2022:2024', { next: { revalidate: 86400 } }),
+      fetchWithTimeout('https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=20000&date=2022:2024', { next: { revalidate: 86400 } }),
     ]);
     if (!countriesRes.ok || !popRes.ok || !landRes.ok) return null;
     const [countriesJson, popJson, landJson] = await Promise.all([countriesRes.json(), popRes.json(), landRes.json()]);
@@ -672,6 +672,7 @@ export async function getContinentCompare(aSlug: string, bSlug: string): Promise
 // area and maximum depth only. Ocean volume is not a fact any ocean page
 // prints, so it is never compared.
 import { getOcean, type Ocean } from '@/lib/oceans';
+import { fetchWithTimeout } from './fetch-timeout';
 
 export interface CompareOcean {
   slug: string;

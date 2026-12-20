@@ -75,7 +75,7 @@ export default async function PersonalitiesIndex() {
 
         <h1 className="mt-6 text-4xl font-bold sm:text-5xl">Personalities</h1>
 
-        <section className="mt-6 max-w-3xl">
+        <section className="mt-6 max-w-4xl">
           <h2 className="text-xl font-semibold text-white">Lives that shaped Pakistan</h2>
           <p className="mt-3 leading-relaxed text-gray-300">
             Pakistan&apos;s story is carried by the people on this page: the poet who
@@ -119,7 +119,7 @@ export default async function PersonalitiesIndex() {
                     style={{ backgroundColor: `${p.primaryColor}33` }}
                     aria-hidden="true"
                   >
-                    <span className="text-5xl font-bold" style={{ color: p.primaryColor }}>
+                    <span className="text-5xl font-bold text-gray-100">
                       {p.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}
                     </span>
                   </span>
@@ -132,16 +132,44 @@ export default async function PersonalitiesIndex() {
                   {lifeDates(p) && (
                     <span className="mt-2 block text-xs text-gray-500">{lifeDates(p)}</span>
                   )}
-                  <span className="mt-1 block text-xs text-gray-500">
-                    {p.city}, {p.country}
-                  </span>
+                  {[p.city, p.country].filter(Boolean).join(', ') && (
+                    <span className="mt-1 block text-xs text-gray-500">
+                      {[p.city, p.country].filter(Boolean).join(', ')}
+                    </span>
+                  )}
                 </span>
               </Link>
             </li>
           ))}
         </ul>
 
-        <section className="mt-12 max-w-3xl">
+        {/* Research-add 20 Dec 2026: console winners first. These
+            profiles carried the site's search impressions before the
+            hosting pause, so the hub links them by name as well as
+            through the index above. */}
+        <section className="mt-12 max-w-4xl">
+          <h2 className="text-xl font-semibold text-white">Most read profiles</h2>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {[
+              ['khurshid-ahmed-shah', 'Khurshid Ahmed Shah'],
+              ['habib-jalib', 'Habib Jalib'],
+              ['quaid-e-azam-jinnah', 'Quaid-e-Azam Muhammad Ali Jinnah'],
+              ['dr-abdus-salam', 'Dr Abdus Salam'],
+              ['allama-iqbal', 'Allama Iqbal'],
+              ['benazir-bhutto', 'Benazir Bhutto'],
+              ['abdul-sattar-edhi', 'Abdul Sattar Edhi'],
+              ['nusrat-fateh-ali-khan', 'Nusrat Fateh Ali Khan'],
+            ].map(([slug, name]) => (
+              <li key={slug}>
+                <Link href={`/personalities/${slug}`} className="text-cyan-300 underline">
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-12 max-w-4xl">
           <h2 className="text-xl font-semibold text-white">About these profiles</h2>
           <p className="mt-3 leading-relaxed text-gray-300">
             Each profile is built from the person&apos;s own record: dated facts,

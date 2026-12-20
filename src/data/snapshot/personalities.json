@@ -1,0 +1,3558 @@
+[
+ {
+  "id": "01345b49-abcd-4117-acb7-0f6fd1f31908",
+  "slug": "benazir-bhutto",
+  "name": "Benazir Bhutto",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "islamabad-capital-territory",
+  "city_slug": "islamabad",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Twice Prime Minister of Pakistan",
+  "occupation": "Politician",
+  "birth_date": "21 June 1953",
+  "death_date": "27 December 2007",
+  "city_name": "Islamabad",
+  "province_name": "Islamabad Capital Territory",
+  "country_name": "Pakistan",
+  "summary": "Benazir Bhutto, born in Karachi, led the Pakistan Peoples Party from exile to power and twice governed from Islamabad as prime minister — the first woman to lead a Muslim-majority country. She was assassinated in Rawalpindi in 2007 while campaigning for a third term.",
+  "timeline": [
+   {
+    "year": "1953",
+    "title": "Born in Karachi",
+    "description": "Born to Zulfikar Ali Bhutto and Begum Nusrat Bhutto."
+   },
+   {
+    "year": "1988",
+    "title": "Prime Minister",
+    "description": "Wins the 1988 election; governs from Islamabad at 35."
+   },
+   {
+    "year": "1993",
+    "title": "Second Term",
+    "description": "Returns as prime minister after the 1993 election."
+   },
+   {
+    "year": "2007",
+    "title": "Assassinated",
+    "description": "Killed in an attack after a rally in Rawalpindi’s Liaquat Bagh."
+   }
+  ],
+  "works": [
+   {
+    "type": "Book",
+    "year": "1988",
+    "title": "Daughter of the East",
+    "description": "Her autobiography, written in exile."
+   },
+   {
+    "type": "Book",
+    "year": "2008",
+    "title": "Reconciliation",
+    "description": "Posthumous book on Islam, democracy and the West."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/benazir-bhutto.webp",
+  "image_credit": "Oliver Mark, via Wikimedia Commons",
+  "image_licence": "CC BY-SA 4.0",
+  "primary_color": "#7A2040",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Benazir_Bhutto",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q34413",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🗳️",
+    "title": "First Woman PM of a Muslim-Majority State",
+    "description": "Her 1988 victory broke a global barrier."
+   },
+   {
+    "icon": "📚",
+    "title": "Oxford & Harvard",
+    "description": "President of the Oxford Union before politics claimed her."
+   },
+   {
+    "icon": "✊",
+    "title": "Democracy’s Martyr",
+    "description": "Her assassination reshaped Pakistan’s politics."
+   }
+  ]
+ },
+ {
+  "id": "0a4bb545-5841-49dd-a22a-9e5862f983c1",
+  "slug": "ameer-haider-khan-hoti",
+  "name": "Ameer Haider Khan Hoti",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "khyber-pakhtunkhwa",
+  "city_slug": "mardan",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Chief Minister of Khyber Pakhtunkhwa (2008–2013)",
+  "occupation": "Politician",
+  "birth_date": "5 February 1971",
+  "death_date": null,
+  "city_name": "Mardan",
+  "province_name": "Khyber Pakhtunkhwa",
+  "country_name": "Pakistan",
+  "summary": "Ameer Haider Khan Hoti of Mardan led Khyber Pakhtunkhwa as its chief minister from 2008 to 2013 — the ANP government that governed through the province's hardest militancy years and renamed the province itself in the 18th Amendment era.",
+  "timeline": [
+   {
+    "year": "1971",
+    "title": "Born in Mardan",
+    "description": "Born on 5 February 1971 into Mardan’s Hoti family."
+   },
+   {
+    "year": "2008",
+    "title": "Chief Minister",
+    "description": "Takes office as the province’s chief minister."
+   },
+   {
+    "year": "2013",
+    "title": "Term ends",
+    "description": "Completes the full assembly term."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Ameer_Haider_Khan_Hoti",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q2842534",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏛️",
+    "title": "Chief Minister (2008–13)",
+    "description": "Led the ANP-led provincial government for a full term."
+   },
+   {
+    "icon": "📜",
+    "title": "The Renaming Era",
+    "description": "His tenure covered the province’s renaming to Khyber Pakhtunkhwa (2010)."
+   }
+  ]
+ },
+ {
+  "id": "0b94b7ee-d4de-4bcd-91e4-bb7f8e81a146",
+  "slug": "imran-khan",
+  "name": "Imran Khan",
+  "profession": "Cricketer & Politician",
+  "category": "Sports",
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": "1952",
+  "death_year": null,
+  "birth_city": "Lahore",
+  "nationality": "Pakistani",
+  "achievements_text_legacy": "World Cup captain 1992, 22nd Prime Minister",
+  "photo_url": "/images/personalities/imran-khan.webp",
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "title": "Cricketer, Philanthropist & Former Prime Minister",
+  "occupation": "Cricketer and politician",
+  "birth_date": "5 October 1952",
+  "death_date": null,
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Imran Khan is widely regarded as one of the finest all-rounders of his era, leading Pakistan to its only ICC Cricket World Cup title in 1992. He later founded Shaukat Khanum Cancer Hospital and PTI political party, becoming Pakistan's 22nd Prime Minister in 2018.",
+  "timeline": [
+   {
+    "year": "1971",
+    "title": "Test debut",
+    "description": "Made Test cricket debut for Pakistan at Edgbaston, Birmingham."
+   },
+   {
+    "year": "1992",
+    "title": "World Cup victory",
+    "description": "Led Pakistan to its only Cricket World Cup title at the Melbourne Cricket Ground."
+   },
+   {
+    "year": "1994",
+    "title": "Shaukat Khanum Hospital",
+    "description": "Opened Pakistan's first dedicated cancer hospital, where — by the hospital's own published figures — more than 75% of patients are treated free of charge or with financial support."
+   },
+   {
+    "year": "1996",
+    "title": "Founded PTI",
+    "description": "Founded Pakistan Tehreek-e-Insaf political party with an anti-corruption platform."
+   },
+   {
+    "year": "2018",
+    "title": "Prime Minister",
+    "description": "Elected as Pakistan's 22nd Prime Minister after PTI's election victory."
+   }
+  ],
+  "works": [
+   {
+    "type": "Book",
+    "year": "2011",
+    "title": "Pakistan: A Personal History",
+    "description": "Memoir and political manifesto outlining his vision for Pakistan."
+   },
+   {
+    "type": "Book",
+    "year": "1988",
+    "title": "All Round View",
+    "description": "Autobiography of his cricket career."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "When you've won the World Cup, you know that anything is possible if you believe.",
+    "context": "Post-1992 World Cup speech"
+   },
+   {
+    "text": "I am not a politician by nature. I came into politics because I saw the direction in which the country was heading.",
+    "context": "Interview, 2013"
+   }
+  ],
+  "description_sections": [
+   {
+    "title": "Cricket Career",
+    "content": "Imran Khan played international cricket for Pakistan from 1971 to 1992, captaining the side for much of that period. His all-round ability — combining 362 Test wickets with 3,807 Test runs — placed him among the greatest all-rounders of the 20th century."
+   },
+   {
+    "title": "Humanitarian Work",
+    "content": "After retiring from cricket, Imran devoted himself to philanthropy. Shaukat Khanum Memorial Cancer Hospital, which he built in memory of his mother, now treats more than 75% of its patients free of charge or with financial support (the hospital's own published figure) and forms what Shaukat Khanum describes as the largest cancer-care network in Pakistan."
+   }
+  ],
+  "image_url": "/images/personalities/imran-khan.webp",
+  "image_credit": "World Economic Forum, via Wikimedia Commons",
+  "image_licence": "CC BY-SA 2.0",
+  "primary_color": "#006400",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Imran_Khan",
+    "name": "Wikipedia"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏆",
+    "title": "World Cup Champion",
+    "description": "Led Pakistan to the 1992 Cricket World Cup — the team's only World Cup win."
+   },
+   {
+    "icon": "🏥",
+    "title": "Cancer Hospital Founder",
+    "description": "Founded Shaukat Khanum Memorial Cancer Hospital treating thousands annually."
+   },
+   {
+    "icon": "📿",
+    "title": "362 Test Wickets",
+    "description": "One of only eight players to have scored 3,000 runs and taken 300 wickets in Tests."
+   },
+   {
+    "icon": "🎓",
+    "title": "Namal University",
+    "description": "Founded Namal University in Mianwali to provide higher education to rural Pakistan."
+   }
+  ]
+ },
+ {
+  "id": "17a2acb1-969c-4147-a857-45d146cae301",
+  "slug": "bahawal-khan-i",
+  "name": "Bahawal Khan I",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "bahawalpur",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Founder of Bahawalpur",
+  "occupation": "Ruler",
+  "birth_date": "1715",
+  "death_date": "12 June 1750",
+  "city_name": "Bahawalpur",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Nawab Bahawal Khan I, of the Daudpotra Abbasi family, founded Bahawalpur in 1748 after migrating from Sindh, and made it his clan's capital in place of Derawar. The city still carries his name. (Dates are year-precise at best on Wikidata: born c. 1715, died 12 June 1750.)",
+  "timeline": [
+   {
+    "year": "1715",
+    "title": "Born",
+    "description": "Born into the Daudpotra family of Sindh (year per Wikidata)."
+   },
+   {
+    "year": "1748",
+    "title": "Founds Bahawalpur",
+    "description": "Establishes the city and his capital."
+   },
+   {
+    "year": "1750",
+    "title": "Dies",
+    "description": "Dies on 12 June 1750 (Wikidata); the succession continues the Abbasi line of Nawabs."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/bahawal-khan-i.webp",
+  "image_credit": "Post of Bahawalpur, via Wikimedia Commons",
+  "image_licence": "Public domain",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Bahawal_Khan_I",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q20885288",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏙️",
+    "title": "Founded Bahawalpur (1748)",
+    "description": "Established the city that became the capital of the Bahawalpur princely state."
+   },
+   {
+    "icon": "🏰",
+    "title": "Shifted the Capital",
+    "description": "Moved the seat of power from Derawar to the new city on the Sutlej trade routes."
+   }
+  ]
+ },
+ {
+  "id": "26c7cdd0-9144-4d4a-a91f-f902d2c33cd8",
+  "slug": "faiz-ahmed-faiz",
+  "name": "Faiz Ahmed Faiz",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": "/images/personalities/faiz-ahmed-faiz.webp",
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Poet of Resistance & Romance",
+  "occupation": "Poet",
+  "birth_date": "13 February 1911",
+  "death_date": "20 November 1984",
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Faiz Ahmed Faiz, born in Narowal district and formed by Lahore, fused romance and revolution in Urdu poetry. Editor, trade unionist and exile, he spent his last years in Lahore, where he died in 1984 and where his verse remains part of the city’s air.",
+  "timeline": [
+   {
+    "year": "1911",
+    "title": "Born near Sialkot",
+    "description": "Born in Kala Qader village, Sialkot district (now Narowal)."
+   },
+   {
+    "year": "1935",
+    "title": "First collection",
+    "description": "Begins publishing the poetry that becomes Naqsh-e-Faryadi (1941)."
+   },
+   {
+    "year": "1947",
+    "title": "Editor in Lahore",
+    "description": "Becomes the first editor of the Pakistan Times in Lahore."
+   },
+   {
+    "year": "1962",
+    "title": "Lenin Peace Prize",
+    "description": "Receives the Lenin Peace Prize for his poetry and activism."
+   },
+   {
+    "year": "1984",
+    "title": "Dies in Lahore",
+    "description": "Passes away in Lahore; his funeral draws the city’s literary world."
+   }
+  ],
+  "works": [
+   {
+    "type": "Poetry",
+    "year": "1941",
+    "title": "Naqsh-e-Faryadi",
+    "description": "First major collection, blending love and social conscience."
+   },
+   {
+    "type": "Poetry",
+    "title": "Nuskha Haye Wafa",
+    "description": "The collected works (kulliyat) of his poetry."
+   },
+   {
+    "type": "Poem",
+    "title": "Mujh Se Pehli Si Mohabbat",
+    "description": "His most quoted poem — a turn from private love to public sorrow."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "Mujh se pehli si mohabbat mere mehboob na maang",
+    "context": "From his poem \"Mujh Se Pehli Si Mohabbat\" — Do not ask of me, my love, the love I once had for you"
+   },
+   {
+    "text": "Bol ke lab azaad hain tere",
+    "context": "From his poem \"Bol\" — Speak, for your lips are free"
+   }
+  ],
+  "description_sections": [],
+  "image_url": "/images/personalities/faiz-ahmed-faiz.webp",
+  "image_credit": "Amarjit Chandan, via Wikimedia Commons",
+  "image_licence": "CC BY-SA 4.0",
+  "primary_color": "#7A1F1F",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Faiz_Ahmed_Faiz",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q381296",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🖊️",
+    "title": "Voice of a Generation",
+    "description": "His ghazals and nazms made political longing singable across South Asia."
+   },
+   {
+    "icon": "🕊️",
+    "title": "Lenin Peace Prize (1962)",
+    "description": "Awarded the international peace prize for literature and activism."
+   },
+   {
+    "icon": "📰",
+    "title": "Founding Editor",
+    "description": "First editor of the Pakistan Times, shaping post-Partition journalism."
+   }
+  ]
+ },
+ {
+  "id": "2a4b789d-cbb7-46e6-86c1-89e17dc0846b",
+  "slug": "nusrat-fateh-ali-khan",
+  "name": "Nusrat Fateh Ali Khan",
+  "profession": "Musician",
+  "category": "Arts",
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "faisalabad",
+  "birth_year": "1948",
+  "death_year": "1997",
+  "birth_city": "Faisalabad",
+  "nationality": "Pakistani",
+  "achievements_text_legacy": "King of Qawwali, recorded 125+ albums",
+  "photo_url": "/images/personalities/nusrat-fateh-ali-khan.webp",
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "title": "Shahenshah-e-Qawwali",
+  "occupation": "Qawwali singer",
+  "birth_date": "13 October 1948",
+  "death_date": "16 August 1997",
+  "city_name": "Faisalabad",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Nusrat Fateh Ali Khan (1948–1997) was Pakistan's Shahenshah-e-Qawwali, whose voice carried Sufi music from Faisalabad to audiences worldwide.",
+  "timeline": [
+   {
+    "year": "1948",
+    "title": "Born in Lyallpur",
+    "description": "Born on 13 October 1948 in Lyallpur, now Faisalabad, into a family of qawwals led by his father, Fateh Ali Khan."
+   },
+   {
+    "year": "1964",
+    "title": "First performance at father's chehlum",
+    "description": "Following his father's death in 1964, sings at his father's chehlum — his first public performance, at age 15 — and trains with his uncles Mubarak Ali Khan and Salamat Ali Khan."
+   },
+   {
+    "year": "1965",
+    "title": "First performance as leader",
+    "description": "His first performance as leader of the family qawwali party comes in March 1965, at a studio recording broadcast as part of Radio Pakistan's Jashn-e-Baharan festival; he had become lead singer alongside his uncle Mubarak Ali Khan in 1964."
+   },
+   {
+    "year": "1971",
+    "title": "Leads the family party",
+    "description": "Becomes head of the family qawwali party after the death of his uncle Mubarak Ali Khan."
+   },
+   {
+    "year": "1980s",
+    "title": "Signed in Britain",
+    "description": "Signed by Oriental Star Agencies in Birmingham in the early 1980s and begins taking qawwali to audiences beyond Pakistan."
+   },
+   {
+    "year": "1990",
+    "title": "Mustt Mustt",
+    "description": "Releases Mustt Mustt with Canadian guitarist Michael Brook; its Massive Attack remix carries qawwali to a British crossover audience."
+   },
+   {
+    "year": "1995",
+    "title": "UNESCO Music Prize",
+    "description": "Receives the UNESCO Music Prize for his contribution to music."
+   },
+   {
+    "year": "1997",
+    "title": "Dies in London",
+    "description": "Dies in London on 16 August 1997, aged 48, in a year that also brings two Grammy nominations; he is buried in Faisalabad."
+   }
+  ],
+  "works": [
+   {
+    "type": "Album",
+    "year": "1990",
+    "title": "Mustt Mustt",
+    "description": "Fusion album with Michael Brook on Real World; its title track, remixed by Massive Attack, carried qawwali to a British crossover audience."
+   },
+   {
+    "type": "Album",
+    "year": "1996",
+    "title": "Night Song",
+    "description": "Second collaboration with Michael Brook, nominated for a Grammy Award."
+   },
+   {
+    "type": "Album",
+    "title": "Shahen-Shah",
+    "description": "His Real World album introducing his qawwali party's sound to international listeners."
+   },
+   {
+    "type": "Song",
+    "title": "Allah Hoo",
+    "description": "A signature traditional qawwali recording, sung in praise of God."
+   },
+   {
+    "type": "Song",
+    "title": "Dama Dam Mast Qalandar",
+    "description": "A signature devotional song honouring Lal Shahbaz Qalandar, a staple of his concerts."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "To be a qawwal is more than being a performer, more than being an artist. One must be willing to release one's mind and soul from one's body to achieve ecstasy through music. Qawwali is enlightenment itself.",
+    "context": "Interview, Chicago, 1993"
+   },
+   {
+    "text": "Sufi music tries to banish the hatred living within all human beings. It does not belong to any one culture, but to all of us.",
+    "context": "Outlook interview, January 1996"
+   },
+   {
+    "text": "A man learns all his life, and dies the day he thinks that he has learnt everything.",
+    "context": "Rediff interview, 1997"
+   }
+  ],
+  "description_sections": [
+   {
+    "title": "The Qawwali Tradition",
+    "content": "Nusrat was born into a family that had sung qawwali for generations. His father, Fateh Ali Khan, was a noted qawwal, and after his father's death in 1964 Nusrat trained with his uncles Mubarak Ali Khan and Salamat Ali Khan before taking over the family party in 1971. He sang mainly in Urdu and Punjabi, and occasionally in Persian, building a style of extraordinary range, stamina and improvisation."
+   },
+   {
+    "title": "Going Global",
+    "content": "From the 1980s Nusrat carried qawwali to more than 40 countries, recording for Peter Gabriel's Real World label and collaborating with Michael Brook and Eddie Vedder, while also composing and singing for Indian films. His musical legacy is carried forward by his nephews Rahat Fateh Ali Khan and Rizwan-Muazzam."
+   }
+  ],
+  "image_url": "/images/personalities/nusrat-fateh-ali-khan.webp",
+  "image_credit": "Thomas Rome, via Wikimedia Commons",
+  "image_licence": "CC BY 2.0",
+  "primary_color": "#7A2E1F",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Nusrat_Fateh_Ali_Khan",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "http://www.britannica.com/biography/Nusrat-Fateh-Ali-Khan",
+    "name": "Britannica"
+   },
+   {
+    "url": "https://en.wikiquote.org/wiki/Nusrat_Fateh_Ali_Khan",
+    "name": "Wikiquote"
+   },
+   {
+    "url": "http://www.outlookindia.com/article.aspx?200673",
+    "name": "Outlook"
+   },
+   {
+    "url": "http://www.rediff.com/entertai/apr/05nusra1.htm",
+    "name": "Rediff"
+   }
+  ],
+  "verified": false,
+  "achievements": [
+   {
+    "icon": "👑",
+    "title": "Shahenshah-e-Qawwali",
+    "description": "Known as the King of Kings of Qawwali, the title by which audiences around the world knew him."
+   },
+   {
+    "icon": "🎙️",
+    "title": "125+ Qawwali Albums",
+    "description": "Recorded more than 125 qawwali albums, a Guinness World Record for the most qawwali recordings (as of 2001)."
+   },
+   {
+    "icon": "🏅",
+    "title": "UNESCO Music Prize (1995)",
+    "description": "Received the UNESCO Music Prize in 1995, after Pakistan's Pride of Performance award in 1987."
+   },
+   {
+    "icon": "🌍",
+    "title": "Qawwali Goes Global",
+    "description": "Toured in more than 40 countries and recorded with Peter Gabriel, Michael Brook and Eddie Vedder."
+   }
+  ]
+ },
+ {
+  "id": "2f670e6b-0f4d-4973-9351-b90a34880399",
+  "slug": "noor-jehan",
+  "name": "Noor Jehan",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Malika-e-Tarannum: Queen of Melody",
+  "occupation": "Singer and actress",
+  "birth_date": "21 September 1926",
+  "death_date": "23 December 2000",
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Noor Jehan, born Allah Rakhi Wasai in Kasur, became the defining voice of South Asian film music — first in Lahore’s studios and Bombay, then as the grande dame of Pakistan’s own cinema. Her wartime anthem singing in 1965 made her a national institution.",
+  "timeline": [
+   {
+    "year": "1926",
+    "title": "Born in Kasur",
+    "description": "Born into a family of musicians in Kasur, Punjab."
+   },
+   {
+    "year": "1940s",
+    "title": "Bombay Stardom",
+    "description": "Child star turned leading singer-actress of Indian cinema."
+   },
+   {
+    "year": "1947",
+    "title": "Chooses Pakistan",
+    "description": "Migrates to Lahore and helps build its film industry."
+   },
+   {
+    "year": "1965",
+    "title": "Voice of a Nation",
+    "description": "Her patriotic songs during the 1965 war become immortal."
+   },
+   {
+    "year": "2000",
+    "title": "Dies in Karachi",
+    "description": "Passes away in Karachi; mourned across South Asia."
+   }
+  ],
+  "works": [
+   {
+    "type": "Film",
+    "year": "1946",
+    "title": "Anmol Ghadi",
+    "description": "Her breakthrough Bombay film as singer-actress."
+   },
+   {
+    "type": "Film",
+    "year": "1951",
+    "title": "Chanway",
+    "description": "The first film she directed in Pakistan."
+   },
+   {
+    "type": "Song",
+    "year": "1965",
+    "title": "Ae Watan Ke Sajiley Jawano",
+    "description": "The patriotic anthem of the 1965 war."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/noor-jehan.webp",
+  "image_credit": "Filmindia magazine, via Wikimedia Commons",
+  "image_licence": "Public domain",
+  "primary_color": "#7A5B12",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Noor_Jehan",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q466955",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "👑",
+    "title": "Malika-e-Tarannum",
+    "description": "The title \"Queen of Melody\" was conferred by a grateful industry."
+   },
+   {
+    "icon": "🎙️",
+    "title": "Thousands of Songs",
+    "description": "Recorded an estimated ten thousand songs across languages and decades."
+   },
+   {
+    "icon": "🇵🇰",
+    "title": "National Icon",
+    "description": "Awarded the Pride of Performance; her 1965 anthems are canon."
+   }
+  ]
+ },
+ {
+  "id": "3ea05e07-a8e7-455c-bb78-0830fc60d92b",
+  "slug": "abdul-sattar-edhi",
+  "name": "Abdul Sattar Edhi",
+  "profession": "Philanthropist",
+  "category": "Leaders",
+  "country_slug": "pakistan",
+  "province_slug": "sindh",
+  "city_slug": "karachi",
+  "birth_year": "1928",
+  "death_year": "2016",
+  "birth_city": "Bantva",
+  "nationality": null,
+  "achievements_text_legacy": "Founded world's largest volunteer ambulance network",
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "title": "Edhi Foundation Founder",
+  "occupation": "Philanthropist",
+  "birth_date": "1928",
+  "death_date": "2016",
+  "city_name": null,
+  "province_name": null,
+  "country_name": null,
+  "summary": "Abdul Sattar Edhi, born in Bantva and settled in Karachi, built from one small dispensary Pakistan's largest volunteer ambulance and welfare network.",
+  "timeline": [],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#01411C",
+  "sources": [],
+  "verified": true,
+  "achievements": []
+ },
+ {
+  "id": "3f181e9a-1db5-4b15-ab56-638c1d4e3778",
+  "slug": "sadequain",
+  "name": "Sadequain",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "sindh",
+  "city_slug": "karachi",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Painter & Calligrapher",
+  "occupation": "Painter and calligrapher",
+  "birth_date": "30 June 1923",
+  "death_date": "10 February 1987",
+  "city_name": "Karachi",
+  "province_name": "Sindh",
+  "country_name": "Pakistan",
+  "summary": "Sadequain, born Syed Ahmed Ali in Amroha and based in Karachi, fused calligraphy and modern painting into a style recognised worldwide — giant murals, cactus-thorn figures and Quranic calligraphy panels, most of them given away rather than sold. He died in Karachi in 1987.",
+  "timeline": [
+   {
+    "year": "1923",
+    "title": "Born in Amroha",
+    "description": "Born in British India; trains as a calligrapher-copyist."
+   },
+   {
+    "year": "1940s–50s",
+    "title": "Karachi Canvas",
+    "description": "Settles in Karachi after Partition; fame grows through the 1950s."
+   },
+   {
+    "year": "1960s",
+    "title": "Murals & Calligraphy",
+    "description": "Paints monumental works for public buildings across Pakistan."
+   },
+   {
+    "year": "1987",
+    "title": "Dies in Karachi",
+    "description": "Passes away in Karachi, leaving thousands of works."
+   }
+  ],
+  "works": [
+   {
+    "type": "Mural",
+    "title": "Frere Hall Ceiling, Karachi",
+    "description": "His vast calligraphic ceiling mural — a Karachi landmark."
+   },
+   {
+    "type": "Illustration",
+    "title": "Rubaiyat Illustrations",
+    "description": "Illustrated editions of Omar Khayyam’s quatrains in his own hand."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#4A2E5C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Sadequain",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q732347",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🎨",
+    "title": "Calligraphy-Modernist",
+    "description": "Merged Islamic calligraphy with modernist figuration."
+   },
+   {
+    "icon": "🖼️",
+    "title": "Public Murals",
+    "description": "His ceiling and wall works anchor major Pakistani institutions."
+   },
+   {
+    "icon": "🎁",
+    "title": "Art Given Away",
+    "description": "Donated the bulk of his enormous output to institutions and friends."
+   }
+  ]
+ },
+ {
+  "id": "43c40c97-ee24-471f-8268-8898169d6830",
+  "slug": "ashfaq-ahmed",
+  "name": "Ashfaq Ahmed",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Writer, Playwright & Sage of the Airwaves",
+  "occupation": "Writer and broadcaster",
+  "birth_date": "22 August 1925",
+  "death_date": "7 September 2004",
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Ashfaq Ahmed, born in Muktsar and based in Lahore, wrote fiction and drama steeped in Punjabi soil and Sufi reflection. His radio and television presence — above all the storytelling persona of Baba Sahib in \"Zavia\" — made him a household sage across Pakistan.",
+  "timeline": [
+   {
+    "year": "1925",
+    "title": "Born in Muktsar",
+    "description": "Born in Punjab’s Muktsar; educated at Government College Lahore."
+   },
+   {
+    "year": "1950s",
+    "title": "Radio Pakistan",
+    "description": "Begins the broadcasting career that defines his public voice."
+   },
+   {
+    "year": "1960s",
+    "title": "\"Aik Mohabbat Sau Afsanay\"",
+    "description": "His celebrated short-story collection appears."
+   },
+   {
+    "year": "2004",
+    "title": "Dies in Lahore",
+    "description": "Passes away in Lahore, where he had lived and worked for decades."
+   }
+  ],
+  "works": [
+   {
+    "type": "Stories",
+    "title": "Aik Mohabbat Sau Afsanay",
+    "description": "One love, a hundred tales — his signature story collection."
+   },
+   {
+    "type": "Novel",
+    "year": "1948",
+    "title": "Gaddarya",
+    "description": "Early novel of Partition-era Punjab."
+   },
+   {
+    "type": "TV",
+    "title": "Zavia",
+    "description": "Television talks in the voice of the wise elder."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#33523B",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Ashfaq_Ahmed",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q3246402",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "📚",
+    "title": "Master Storyteller",
+    "description": "Among Urdu’s most loved short-story writers."
+   },
+   {
+    "icon": "📻",
+    "title": "Voice of Radio & PTV",
+    "description": "\"Talqeen Shah\" and \"Zavia\" reached millions."
+   },
+   {
+    "icon": "🏅",
+    "title": "Pride of Performance",
+    "description": "Received Pakistan’s Pride of Performance and Sitara-e-Imtiaz."
+   }
+  ]
+ },
+ {
+  "id": "477873fd-5d73-46b9-9479-34b71e864e25",
+  "slug": "amrita-pritam",
+  "name": "Amrita Pritam",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Punjabi Poet of Love and Partition",
+  "occupation": "Poet and novelist",
+  "birth_date": "31 August 1919",
+  "death_date": "31 October 2005",
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Amrita Pritam, born in Gujranwala and formed in Lahore’s literary circles, became the foremost woman’s voice in Punjabi letters. Her elegy \"Ajj Aakhaan Waris Shah Nu\" — addressed to Punjab’s great Sufi poet amid Partition’s violence — is recited on both sides of the border.",
+  "timeline": [
+   {
+    "year": "1919",
+    "title": "Born in Gujranwala",
+    "description": "Born in Punjab; begins publishing poetry as a teenager."
+   },
+   {
+    "year": "1930s–40s",
+    "title": "Lahore’s Literary World",
+    "description": "Rises in the Progressive Writers’ circle in Lahore."
+   },
+   {
+    "year": "1947",
+    "title": "Partition Elegy",
+    "description": "Writes \"Ajj Aakhaan Waris Shah Nu\" as Punjab burns."
+   },
+   {
+    "year": "2005",
+    "title": "Dies in Delhi",
+    "description": "Passes away in Delhi, honoured in both India and Pakistan."
+   }
+  ],
+  "works": [
+   {
+    "type": "Poem",
+    "year": "1947",
+    "title": "Ajj Aakhaan Waris Shah Nu",
+    "description": "Ode to Waris Shah over a wounded Punjab."
+   },
+   {
+    "type": "Novel",
+    "year": "1950",
+    "title": "Pinjar",
+    "description": "Novel of a woman abducted in Partition’s chaos; later a film."
+   },
+   {
+    "type": "Memoir",
+    "year": "1976",
+    "title": "Rasidi Ticket",
+    "description": "Her candid autobiography — \"The Revenue Stamp\"."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "Ajj aakhaan Waris Shah nu, kiton qabran vichon bol.",
+    "context": "Opening of her 1947 elegy: \"Today I call on Waris Shah — speak, from among the graves.\""
+   }
+  ],
+  "description_sections": [],
+  "image_url": "/images/personalities/amrita-pritam.webp",
+  "image_credit": "Amarjit Chandan, via Wikimedia Commons",
+  "image_licence": "CC BY-SA 4.0",
+  "primary_color": "#8A3324",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Amrita_Pritam",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q1705018",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🖊️",
+    "title": "First Woman of Punjabi Letters",
+    "description": "The dominant female voice of modern Punjabi poetry."
+   },
+   {
+    "icon": "📜",
+    "title": "\"Ajj Aakhaan Waris Shah Nu\"",
+    "description": "Partition’s most famous elegy."
+   },
+   {
+    "icon": "🏅",
+    "title": "Jnanpith Award (1982)",
+    "description": "India’s highest literary honour, among many awards."
+   }
+  ]
+ },
+ {
+  "id": "4c7072dc-8711-4af7-aebe-209cd3521244",
+  "slug": "mir-muhammad-masum",
+  "name": "Mir Muhammad Masum",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "sindh",
+  "city_slug": "sukkur",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Historian of Sindh: author of Tarikh-i-Masumi",
+  "occupation": "Historian and poet",
+  "birth_date": "1538",
+  "death_date": "1606",
+  "city_name": "Sukkur",
+  "province_name": "Sindh",
+  "country_name": "Pakistan",
+  "summary": "Mir Muhammad Masum of Bhakkar, in the Sukkur region, was a Mughal-era historian, poet and physician whose Tarikh-i-Masumi (c. 1600) remains a foundational history of Sindh. Sukkur's great minaret — the Minar of Masum Shah — was raised by his son Mir Buzurg in his memory in 1607. (Years per Wikidata Q20101203; the R4B package seed's birth year is corrected here from 1576 to 1538.)",
+  "timeline": [
+   {
+    "year": "1538",
+    "title": "Born",
+    "description": "Born in Bhakkar, in the Sukkur region (year per Wikidata)."
+   },
+   {
+    "year": "c. 1600",
+    "title": "Tarikh-i-Masumi",
+    "description": "Completes his history of Sindh at Akbar’s court."
+   },
+   {
+    "year": "1606",
+    "title": "Dies",
+    "description": "Dies in 1606 (year per Wikidata)."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Mir_Muhammad_Masum",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q20101203",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "📜",
+    "title": "Tarikh-i-Masumi",
+    "description": "His Persian history of Sindh is a primary source for the region’s medieval centuries."
+   },
+   {
+    "icon": "🗼",
+    "title": "The Minaret",
+    "description": "Sukkur’s 1607 Masum Shah minaret memorialises his family’s seat in the city."
+   }
+  ]
+ },
+ {
+  "id": "4d064bbb-b9d3-4333-9f77-5cfea7f9f490",
+  "slug": "sadiq-muhammad-khan-v",
+  "name": "Sadiq Muhammad Khan V",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "bahawalpur",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Last Nawab of Bahawalpur",
+  "occupation": "Ruler",
+  "birth_date": "29 September 1904",
+  "death_date": "24 May 1966",
+  "city_name": "Bahawalpur",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Sadiq Muhammad Khan V, the twelfth and last ruling Nawab of Bahawalpur (r. 1907–1955), was the first princely ruler to pledge his state's resources to the Allied war effort in 1939, and he acceded Bahawalpur to Pakistan on 7 October 1947. His palaces — Noor Mahal, Darbar Mahal, Gulzar Mahal — remain the city's architectural inheritance.",
+  "timeline": [
+   {
+    "year": "1904",
+    "title": "Born",
+    "description": "Born on 29 September 1904 at Derawar."
+   },
+   {
+    "year": "1907",
+    "title": "Ascends the throne",
+    "description": "Becomes Nawab as a child on his father’s death."
+   },
+   {
+    "year": "1947",
+    "title": "Accession",
+    "description": "Bahawalpur accedes to Pakistan under his signature."
+   },
+   {
+    "year": "1966",
+    "title": "Dies",
+    "description": "Dies on 24 May 1966 in London."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/sadiq-muhammad-khan-v.webp",
+  "image_credit": "Imperial War Museum, via Wikimedia Commons",
+  "image_licence": "Public domain",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Sadiq_Muhammad_Khan_V",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q7397806",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🤝",
+    "title": "Acceded to Pakistan (1947)",
+    "description": "Signed Bahawalpur’s accession to Pakistan on 7 October 1947."
+   },
+   {
+    "icon": "🎖️",
+    "title": "First to Offer War Support (1939)",
+    "description": "The first princely ruler to place his state’s resources at the Crown’s disposal in WWII."
+   },
+   {
+    "icon": "🏛️",
+    "title": "Palace Builder’s Heir",
+    "description": "Presided over the court that maintained Darbar Mahal and the state’s institutions."
+   }
+  ]
+ },
+ {
+  "id": "599a893d-d36b-467c-835e-08013157a7ab",
+  "slug": "fatima-jinnah",
+  "name": "Fatima Jinnah",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "sindh",
+  "city_slug": "karachi",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Madar-e-Millat: Mother of the Nation",
+  "occupation": "Dental surgeon and stateswoman",
+  "birth_date": "31 July 1893",
+  "death_date": "9 July 1967",
+  "city_name": "Karachi",
+  "province_name": "Sindh",
+  "country_name": "Pakistan",
+  "summary": "Fatima Jinnah, born in Karachi, was a dental surgeon who left her practice to stand beside her brother Muhammad Ali Jinnah through the Pakistan Movement. In 1965 she contested the presidency itself, and Pakistan remembers her as Madar-e-Millat — Mother of the Nation.",
+  "timeline": [
+   {
+    "year": "1893",
+    "title": "Born in Karachi",
+    "description": "Born in Karachi, youngest of the Jinnah siblings."
+   },
+   {
+    "year": "1923",
+    "title": "Dental Surgeon",
+    "description": "Qualifies and opens a dental clinic in Bombay."
+   },
+   {
+    "year": "1947",
+    "title": "First Lady of the Movement",
+    "description": "At the Quaid’s side through independence; settles in Karachi."
+   },
+   {
+    "year": "1965",
+    "title": "Runs for President",
+    "description": "Contests the presidential election against Ayub Khan."
+   },
+   {
+    "year": "1967",
+    "title": "Dies in Karachi",
+    "description": "Passes away in Karachi; buried beside her brother."
+   }
+  ],
+  "works": [
+   {
+    "type": "Biography",
+    "year": "1987",
+    "title": "My Brother",
+    "description": "Her biography of Muhammad Ali Jinnah, published posthumously."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/fatima-jinnah.webp",
+  "image_credit": "Magazine photograph, CC0, via Wikimedia Commons",
+  "image_licence": "CC0",
+  "primary_color": "#2E5E4E",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Fatima_Jinnah",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q464947",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🦷",
+    "title": "Pioneer Professional",
+    "description": "Among the first Muslim women dental surgeons of the subcontinent."
+   },
+   {
+    "icon": "🗳️",
+    "title": "Presidential Candidate (1965)",
+    "description": "Her campaign electrified the country’s politics."
+   },
+   {
+    "icon": "🇵🇰",
+    "title": "Madar-e-Millat",
+    "description": "Honoured as Mother of the Nation for her role in the movement."
+   }
+  ]
+ },
+ {
+  "id": "5b90a656-49df-41bf-862e-3d8268bdef41",
+  "slug": "khurshid-ahmed-shah",
+  "name": "Syed Khurshid Ahmed Shah",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "sindh",
+  "city_slug": "sukkur",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Veteran Parliamentarian from Sukkur",
+  "occupation": "Politician",
+  "birth_date": "20 April 1952",
+  "death_date": null,
+  "city_name": "Sukkur",
+  "province_name": "Sindh",
+  "country_name": "Pakistan",
+  "summary": "Syed Khurshid Ahmed Shah, born in Sukkur in 1952, is among Pakistan's longest-serving parliamentarians — repeatedly elected from Sukkur since 1988, a federal minister in several governments, and Leader of the Opposition in the National Assembly (2013–18). (Birth date per Wikidata; some references give 13 April 1952.)",
+  "timeline": [
+   {
+    "year": "1952",
+    "title": "Born in Sukkur",
+    "description": "Born in Sukkur, Sindh (date per Wikidata Q17388811)."
+   },
+   {
+    "year": "1988",
+    "title": "Enters the Assembly",
+    "description": "Begins his parliamentary career from Sukkur."
+   },
+   {
+    "year": "2013",
+    "title": "Opposition Leader",
+    "description": "Becomes Leader of the Opposition in the National Assembly."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/khurshid-ahmed-shah.webp",
+  "image_credit": "USAID Pakistan, via Wikimedia Commons",
+  "image_licence": "Public domain",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Syed_Khurshid_Ahmed_Shah",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q17388811",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏛️",
+    "title": "Leader of the Opposition (2013–18)",
+    "description": "Led the opposition benches in the National Assembly."
+   },
+   {
+    "icon": "🗳️",
+    "title": "Sukkur’s Long-Serving MNA",
+    "description": "Elected from Sukkur constituencies across four decades."
+   }
+  ]
+ },
+ {
+  "id": "6001367d-6441-466b-afe8-fe80303f60bc",
+  "slug": "bano-qudsia",
+  "name": "Bano Qudsia",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Novelist of the Inner Life",
+  "occupation": "Novelist",
+  "birth_date": "28 November 1928",
+  "death_date": "4 February 2017",
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Bano Qudsia, born in Amritsar and settled in Lahore after Partition, wrote \"Raja Gidh\" — among the most debated Urdu novels of the twentieth century. Wife of Ashfaq Ahmed, she built her own towering reputation in fiction and drama from Lahore.",
+  "timeline": [
+   {
+    "year": "1928",
+    "title": "Born in Amritsar",
+    "description": "Born in British Punjab; migrates to Lahore in 1947."
+   },
+   {
+    "year": "1981",
+    "title": "\"Raja Gidh\" Published",
+    "description": "Her landmark novel on morality and heredity appears."
+   },
+   {
+    "year": "2017",
+    "title": "Dies in Lahore",
+    "description": "Passes away in Lahore at 88."
+   }
+  ],
+  "works": [
+   {
+    "type": "Novel",
+    "year": "1981",
+    "title": "Raja Gidh",
+    "description": "The vulture king — a novel of sin, heredity and society."
+   },
+   {
+    "type": "Stories",
+    "title": "Aatish-e-Zer-e-Paa",
+    "description": "Stories of women and inner conflict."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#6E3B5C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Bano_Qudsia",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q4857023",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "📖",
+    "title": "\"Raja Gidh\"",
+    "description": "A canonical Urdu novel, still argued over in classrooms."
+   },
+   {
+    "icon": "🎭",
+    "title": "Drama Writer",
+    "description": "Her plays were staples of Pakistani television."
+   },
+   {
+    "icon": "🏅",
+    "title": "Hilal-e-Imtiaz",
+    "description": "Received one of Pakistan’s highest civil awards."
+   }
+  ]
+ },
+ {
+  "id": "6b61b646-6d43-474d-9b24-b50fc05c8d3f",
+  "slug": "malala-yousafzai",
+  "name": "Malala Yousafzai",
+  "profession": "Education Activist",
+  "category": "Leaders",
+  "country_slug": "pakistan",
+  "province_slug": "khyber-pakhtunkhwa",
+  "city_slug": "mingora",
+  "birth_year": "1997",
+  "death_year": null,
+  "birth_city": "Swat",
+  "nationality": "Pakistani",
+  "achievements_text_legacy": "Nobel Peace Prize 2014, youngest Nobel laureate ever",
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "title": "Nobel Peace Laureate",
+  "occupation": "Education Activist",
+  "birth_date": "1997",
+  "death_date": null,
+  "city_name": "Mingora",
+  "province_name": "Khyber Pakhtunkhwa",
+  "country_name": "Pakistan",
+  "summary": "Malala Yousafzai, born in Mingora, Swat, is a Pakistani education activist and the youngest Nobel Peace Prize laureate, honoured in 2014.",
+  "timeline": [
+   {
+    "year": "1997",
+    "title": "Born in Mingora",
+    "description": "Born on 12 July 1997 in Mingora, in Pakistan's Swat Valley."
+   },
+   {
+    "year": "2009",
+    "title": "The Gul Makai diary",
+    "description": "Writes an anonymous diary for BBC Urdu under the name Gul Makai, describing life under the Pakistani Taliban's ban on girls' education in Swat."
+   },
+   {
+    "year": "2011",
+    "title": "National Youth Peace Prize",
+    "description": "Receives Pakistan's first National Youth Peace Prize for her campaigning for girls' education."
+   },
+   {
+    "year": "2012",
+    "title": "Shot by the Pakistani Taliban",
+    "description": "On 9 October 2012 she is shot by the Pakistani Taliban for her outspoken campaigning. She survives the attack."
+   },
+   {
+    "year": "2013",
+    "title": "Speaks at the United Nations",
+    "description": "On her 16th birthday, 12 July 2013, she addresses the United Nations in New York. The same year she co-founds the Malala Fund to campaign for girls' education worldwide."
+   },
+   {
+    "year": "2014",
+    "title": "Nobel Peace Prize",
+    "description": "Awarded the Nobel Peace Prize at 17, the youngest laureate in the prize's history, sharing the award with Kailash Satyarthi."
+   },
+   {
+    "year": "2017",
+    "title": "UN Messenger of Peace",
+    "description": "Named a United Nations Messenger of Peace, the youngest person to hold the role."
+   }
+  ],
+  "works": [
+   {
+    "type": "Book",
+    "year": "2013",
+    "title": "I Am Malala",
+    "description": "Her memoir, written with Christina Lamb, telling the story of her childhood in Swat and the attack that made her a global voice."
+   },
+   {
+    "type": "Book",
+    "year": "2017",
+    "title": "Malala's Magic Pencil",
+    "description": "A picture book for young readers about wishing for a better world and working to change it."
+   },
+   {
+    "type": "Book",
+    "year": "2019",
+    "title": "We Are Displaced",
+    "description": "Stories of refugee girls from around the world, introduced by her own experience of displacement."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "One child, one teacher, one book, one pen can change the world.",
+    "context": "Address to the United Nations Youth Assembly, 12 July 2013"
+   },
+   {
+    "text": "I raise up my voice — not so that I can shout, but so that those without a voice can be heard.",
+    "context": "Documented statement of her campaign's message"
+   }
+  ],
+  "description_sections": [
+   {
+    "title": "The Diary of Gul Makai",
+    "content": "Malala grew up in Mingora, the main town of the Swat Valley, where her father ran a school. When the Pakistani Taliban moved to ban girls' education in Swat, she began writing an anonymous diary for BBC Urdu under the name Gul Makai, describing everyday life under the ban. She was 11 years old. As her identity became known she spoke publicly for girls' schooling, and in 2011 she received Pakistan's National Youth Peace Prize."
+   },
+   {
+    "title": "A Global Voice for Girls' Education",
+    "content": "On 9 October 2012 Malala was shot by the Pakistani Taliban for her campaigning. She survived, and her recovery carried her cause to a worldwide audience. On 12 July 2013, her 16th birthday, she addressed the United Nations; the same year she co-founded the Malala Fund. In 2014 she received the Nobel Peace Prize at 17, the youngest laureate in its history, and in 2017 she became the youngest UN Messenger of Peace."
+   }
+  ],
+  "image_url": "/images/personalities/malala-yousafzai.webp",
+  "image_credit": "flowcomm, via Wikimedia Commons",
+  "image_licence": "CC BY 2.0",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Malala_Yousafzai",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.nobelprize.org/prizes/peace/2014/yousafzai/facts/",
+    "name": "Nobel Prize"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏆",
+    "title": "Youngest Nobel Laureate",
+    "description": "Received the Nobel Peace Prize in 2014 at 17, the youngest laureate ever, shared with Kailash Satyarthi."
+   },
+   {
+    "icon": "✍️",
+    "title": "The Gul Makai Diary",
+    "description": "Her 2009 BBC Urdu diary, written under a pen name at 11, first brought Swat's ban on girls' schooling to the world."
+   },
+   {
+    "icon": "🎓",
+    "title": "Malala Fund Co-founder",
+    "description": "Co-founded the Malala Fund in 2013 to campaign for girls' right to education around the world."
+   },
+   {
+    "icon": "🕊️",
+    "title": "UN Messenger of Peace",
+    "description": "Named a United Nations Messenger of Peace in 2017, the youngest person appointed to the role."
+   }
+  ]
+ },
+ {
+  "id": "6b75cb4a-b860-4a9b-9cce-5312a17bc6a3",
+  "slug": "allama-iqbal",
+  "name": "Allama Iqbal",
+  "profession": "Poet of the East",
+  "category": "Leaders",
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": "1877",
+  "death_year": "1938",
+  "birth_city": "Sialkot",
+  "nationality": "British Indian (Pakistani)",
+  "achievements_text_legacy": "Philosophical father of Pakistan, national poet",
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "title": "Poet of the East",
+  "occupation": "Poet and philosopher",
+  "birth_date": "9 November 1877",
+  "death_date": "21 April 1938",
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Sir Muhammad Iqbal, known as Allama Iqbal, was one of the most significant Muslim poets and philosophers of the 20th century. His poetry in Urdu and Persian revived Islamic spiritual and political thought and laid the philosophical foundation for Pakistan.",
+  "timeline": [
+   {
+    "year": "1877",
+    "title": "Born in Sialkot",
+    "description": "Born into a Kashmiri family of artisans in Sialkot, Punjab."
+   },
+   {
+    "year": "1905",
+    "title": "Studies in Europe",
+    "description": "Travels to Europe to study philosophy at Cambridge and Munich, earning his doctorate."
+   },
+   {
+    "year": "1915",
+    "title": "Asrar-e-Khudi Published",
+    "description": "Publishes his landmark Persian poem on the philosophy of the self (ego)."
+   },
+   {
+    "year": "1930",
+    "title": "Allahabad Address",
+    "description": "Delivers his historic presidential address envisioning a separate Muslim state in the northwest of India."
+   },
+   {
+    "year": "1938",
+    "title": "Passes Away in Lahore",
+    "description": "Dies in Lahore at age 60. His mausoleum is at the entrance of Badshahi Mosque."
+   }
+  ],
+  "works": [
+   {
+    "type": "Poetry",
+    "year": "1915",
+    "title": "Asrar-e-Khudi (Secrets of the Self)",
+    "description": "Persian poetry on self-realisation and ego development."
+   },
+   {
+    "type": "Poetry",
+    "year": "1924",
+    "title": "Bang-e-Dra (The Call of the Marching Bell)",
+    "description": "First Urdu collection spanning three phases of his life."
+   },
+   {
+    "type": "Poetry",
+    "year": "1935",
+    "title": "Bal-e-Jibril (Gabriel's Wing)",
+    "description": "Considered his most mature Urdu poetry."
+   },
+   {
+    "type": "Poetry",
+    "year": "1932",
+    "title": "Javid Nama (Book of Eternity)",
+    "description": "Persian epic inspired by Dante's Divine Comedy."
+   },
+   {
+    "type": "Philosophy",
+    "year": "1930",
+    "title": "The Reconstruction of Religious Thought in Islam",
+    "description": "His most important philosophical prose work in English."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "Khudi ko kar buland itna ke har taqdeer se pehle, Khuda bande se khud pooche bata teri raza kya hai.",
+    "context": "From Bang-e-Dra — on elevating the self"
+   },
+   {
+    "text": "Nations are born in the hearts of poets, they prosper and die in the hands of politicians.",
+    "context": "Widely attributed to Iqbal (attributed saying, not verbatim-sourced)"
+   },
+   {
+    "text": "Rise above sectional interests and private ambitions... Pass from matter to spirit.",
+    "context": "Allahabad Address, 1930"
+   }
+  ],
+  "description_sections": [
+   {
+    "title": "Early Life & Education",
+    "content": "Born in Sialkot in 1877, Iqbal showed early aptitude for Persian and Urdu poetry. He studied at Government College Lahore under Sir Thomas Arnold, who encouraged him to study Western philosophy. He later studied at Cambridge, then earned a doctorate in Munich with his thesis on Persian metaphysics."
+   },
+   {
+    "title": "Philosophy of Khudi (Self)",
+    "content": "Iqbal's central philosophical concept is Khudi — the development of the individual self through action, love and creative power. Drawing on Rumi, Nietzsche and Bergson, he argued that spiritual vitality begins with self-affirmation, not self-negation. This philosophy became the intellectual foundation for Muslim political awakening in South Asia."
+   },
+   {
+    "title": "Legacy in Pakistan",
+    "content": "Iqbal's Allahabad Address of 1930 is considered the intellectual seed of Pakistan. He is buried at the entrance of Lahore's Badshahi Mosque. His birthday, 9 November, is marked in Pakistan as Iqbal Day."
+   }
+  ],
+  "image_url": "/images/home28/pers-iqbal-wide.webp",
+  "image_credit": "Iqbal Academy Pakistan",
+  "image_licence": "public domain",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Muhammad_Iqbal",
+    "name": "Wikipedia"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🖊️",
+    "title": "National Poet of Pakistan",
+    "description": "Declared Shair-e-Mashriq (Poet of the East) and national poet of Pakistan."
+   },
+   {
+    "icon": "🎓",
+    "title": "PhD from Munich (1908)",
+    "description": "Earned his doctorate in philosophy from Ludwig Maximilian University of Munich in 1908; his thesis examined the development of metaphysics in Persia."
+   },
+   {
+    "icon": "🏛️",
+    "title": "Knighthood",
+    "description": "Knighted by the British Crown in 1922 for his literary contributions."
+   },
+   {
+    "icon": "🌍",
+    "title": "Pan-Islamic Philosopher",
+    "description": "His poetry inspired Muslim intellectuals from Egypt to Indonesia."
+   }
+  ]
+ },
+ {
+  "id": "6c0df1d7-b15c-417c-ab43-a453a8168a22",
+  "slug": "quaid-e-azam-jinnah",
+  "name": "Quaid-e-Azam Muhammad Ali Jinnah",
+  "profession": "Father of the Nation",
+  "category": "Leaders",
+  "country_slug": "pakistan",
+  "province_slug": "sindh",
+  "city_slug": "karachi",
+  "birth_year": "1876",
+  "death_year": "1948",
+  "birth_city": "Karachi",
+  "nationality": "Pakistani",
+  "achievements_text_legacy": "Founded Pakistan on August 14, 1947",
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "title": "Founder",
+  "occupation": "Father of the Nation",
+  "birth_date": "25 December 1876",
+  "death_date": "11 September 1948",
+  "city_name": "Karachi",
+  "province_name": "Sindh",
+  "country_name": "Pakistan",
+  "summary": "Quaid-e-Azam Muhammad Ali Jinnah, born in Karachi, was the barrister who led the Pakistan Movement and became Pakistan's first Governor-General in 1947.",
+  "timeline": [
+   {
+    "year": "1876",
+    "title": "Born in Karachi",
+    "description": "Born in Wazir Mansion, Karachi, to a Khoja merchant family."
+   },
+   {
+    "year": "1890s",
+    "title": "Called to the Bar",
+    "description": "Qualifies at Lincoln's Inn, London; builds a Bombay practice."
+   },
+   {
+    "year": "1940",
+    "title": "Lahore Resolution",
+    "description": "Presides over the Muslim League session that demands separate states."
+   },
+   {
+    "year": "1947",
+    "title": "Governor-General of Pakistan",
+    "description": "Leads the new dominion; Karachi is its first capital."
+   },
+   {
+    "year": "1948",
+    "title": "Dies in Karachi",
+    "description": "Passes away in Karachi a year after independence."
+   }
+  ],
+  "works": [
+   {
+    "type": "Politics",
+    "year": "1940",
+    "title": "Lahore Resolution",
+    "description": "The session he presided over that set Pakistan's course."
+   },
+   {
+    "type": "Speech",
+    "title": "11 August 1947 Address",
+    "description": "His founding speech on citizenship and equal rights."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "Unity, Faith, Discipline.",
+    "context": "His guiding motto for the new nation."
+   },
+   {
+    "text": "No power on earth can undo Pakistan.",
+    "context": "From his public addresses in the movement's final years."
+   }
+  ],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Jinnah",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q160554",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🇵🇰",
+    "title": "Founder of Pakistan",
+    "description": "Negotiated a sovereign state into being through constitutional politics."
+   },
+   {
+    "icon": "⚖️",
+    "title": "Ambassador of Hindu-Muslim Unity",
+    "description": "Gokhale's famous tribute to his early bridge-building career."
+   },
+   {
+    "icon": "🏛️",
+    "title": "First Governor-General",
+    "description": "Head of state of the new Pakistan, 1947–48."
+   }
+  ]
+ },
+ {
+  "id": "6cebe111-eebd-472d-8d9a-f0591345b023",
+  "slug": "muhammad-ali-jinnah",
+  "name": "Muhammad Ali Jinnah",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "sindh",
+  "city_slug": "karachi",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Quaid-e-Azam: Founder of Pakistan",
+  "occupation": "Statesman",
+  "birth_date": "25 December 1876",
+  "death_date": "11 September 1948",
+  "city_name": "Karachi",
+  "province_name": "Sindh",
+  "country_name": "Pakistan",
+  "summary": "Muhammad Ali Jinnah, born in Karachi, was the barrister who led the Pakistan Movement and became the country’s first Governor-General in 1947. Karachi is his birthplace, his political cradle and his burial place — the mausoleum Mazar-e-Quaid stands at the city’s heart.",
+  "timeline": [
+   {
+    "year": "1876",
+    "title": "Born in Karachi",
+    "description": "Born in Wazir Mansion, Karachi, to a Khoja merchant family."
+   },
+   {
+    "year": "1890s",
+    "title": "Called to the Bar",
+    "description": "Qualifies at Lincoln’s Inn, London; builds a Bombay practice."
+   },
+   {
+    "year": "1940",
+    "title": "Lahore Resolution",
+    "description": "Presides over the Muslim League session that demands separate states."
+   },
+   {
+    "year": "1947",
+    "title": "Governor-General of Pakistan",
+    "description": "Leads the new dominion; Karachi is its first capital."
+   },
+   {
+    "year": "1948",
+    "title": "Dies in Karachi",
+    "description": "Passes away in Karachi a year after independence."
+   }
+  ],
+  "works": [
+   {
+    "type": "Politics",
+    "year": "1940",
+    "title": "Lahore Resolution",
+    "description": "The session he presided over that set Pakistan’s course."
+   },
+   {
+    "type": "Speech",
+    "title": "11 August 1947 Address",
+    "description": "His founding speech on citizenship and equal rights."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "Unity, Faith, Discipline.",
+    "context": "His guiding motto for the new nation."
+   },
+   {
+    "text": "No power on earth can undo Pakistan.",
+    "context": "From his public addresses in the movement’s final years."
+   }
+  ],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Jinnah",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q160554",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🇵🇰",
+    "title": "Founder of Pakistan",
+    "description": "Negotiated a sovereign state into being through constitutional politics."
+   },
+   {
+    "icon": "⚖️",
+    "title": "Ambassador of Hindu-Muslim Unity",
+    "description": "Gokhale’s famous tribute to his early bridge-building career."
+   },
+   {
+    "icon": "🏛️",
+    "title": "First Governor-General",
+    "description": "Head of state of the new Pakistan, 1947–48."
+   }
+  ]
+ },
+ {
+  "id": "7709bf2c-8a24-4b64-9d1d-d1b831c60814",
+  "slug": "haider-zaman-khan",
+  "name": "Haider Zaman Khan",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "khyber-pakhtunkhwa",
+  "city_slug": "abbottabad",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Leader of the Hazara Province Movement",
+  "occupation": "Politician",
+  "birth_date": "1936",
+  "death_date": "24 October 2018",
+  "city_name": "Abbottabad",
+  "province_name": "Khyber Pakhtunkhwa",
+  "country_name": "Pakistan",
+  "summary": "Baba Haider Zaman Khan of Abbottabad led the movement demanding a separate Hazara province — the cause that defined Abbottabad's politics after 2010, when the province was renamed Khyber Pakhtunkhwa. A long-serving district nazim, his funeral in 2018 drew the region's political class. (Birth year only on Wikidata: 1936.)",
+  "timeline": [
+   {
+    "year": "1936",
+    "title": "Born",
+    "description": "Born in Abbottabad district (year per Wikidata)."
+   },
+   {
+    "year": "2010",
+    "title": "Leads the Hazara movement",
+    "description": "Heads the campaign for a separate Hazara province."
+   },
+   {
+    "year": "2018",
+    "title": "Dies",
+    "description": "Dies on 24 October 2018 in Islamabad."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Haider_Zaman_Khan",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q3694907",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "✊",
+    "title": "Hazara Movement Leader",
+    "description": "Fronted Tehreek-e-Suba Hazara after the 2010 renaming of the province."
+   },
+   {
+    "icon": "🏛️",
+    "title": "District Nazim",
+    "description": "Served as Abbottabad’s district nazim in the Musharraf-era local government."
+   }
+  ]
+ },
+ {
+  "id": "7a5d295a-62a0-4436-8999-a1538689b834",
+  "slug": "abdus-salam",
+  "name": "Abdus Salam",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Nobel Laureate Theoretical Physicist",
+  "occupation": "Physicist",
+  "birth_date": "29 January 1926",
+  "death_date": "21 November 1996",
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Abdus Salam, born in Jhang and educated at Government College Lahore, shared the 1979 Nobel Prize in Physics for electroweak unification — the first Pakistani and first Muslim Nobel laureate in science. He founded the ICTP in Trieste so scientists from the developing world could work at the frontier.",
+  "timeline": [
+   {
+    "year": "1926",
+    "title": "Born in Jhang",
+    "description": "Born in Punjab; a prodigy at Government College Lahore and Cambridge."
+   },
+   {
+    "year": "1951",
+    "title": "Professor at Lahore",
+    "description": "Returns to head mathematics at Government College Lahore."
+   },
+   {
+    "year": "1964",
+    "title": "Founds the ICTP",
+    "description": "Establishes the International Centre for Theoretical Physics in Trieste."
+   },
+   {
+    "year": "1979",
+    "title": "Nobel Prize in Physics",
+    "description": "Shares the Nobel for the electroweak theory."
+   },
+   {
+    "year": "1996",
+    "title": "Dies in Oxford",
+    "description": "Passes away in Oxford; buried in Rabwah, Pakistan."
+   }
+  ],
+  "works": [
+   {
+    "type": "Physics",
+    "year": "1979",
+    "title": "Gauge Unification of Fundamental Forces",
+    "description": "His Nobel lecture and summation of the electroweak work."
+   },
+   {
+    "type": "Essays",
+    "title": "Ideals and Realities",
+    "description": "Essays on science, faith and the developing world."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#1F3A5F",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Abdus_Salam",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q28189",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏆",
+    "title": "Nobel Prize (1979)",
+    "description": "First Pakistani Nobel laureate; shared the Physics prize."
+   },
+   {
+    "icon": "🔬",
+    "title": "Electroweak Unification",
+    "description": "Unified two fundamental forces on paper before experiment confirmed it."
+   },
+   {
+    "icon": "🌍",
+    "title": "ICTP Founder",
+    "description": "Built a home for developing-world physicists in Trieste."
+   }
+  ]
+ },
+ {
+  "id": "7bb38c69-beb9-43b0-9519-dcefe59e16d4",
+  "slug": "sadiq-muhammad-khan-iv",
+  "name": "Sadiq Muhammad Khan IV",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "bahawalpur",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Nawab of Bahawalpur (r. 1866–1899)",
+  "occupation": "Ruler",
+  "birth_date": "11 November 1861",
+  "death_date": "14 February 1899",
+  "city_name": "Bahawalpur",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Sadiq Muhammad Khan IV ruled Bahawalpur state for over three decades of its princely-era consolidation. The Noor Mahal — the city's signature palace — was built in his reign (1872), and the state's treaty relations with the British Crown were formalised in his time.",
+  "timeline": [
+   {
+    "year": "1861",
+    "title": "Born",
+    "description": "Born on 11 November 1861."
+   },
+   {
+    "year": "1866",
+    "title": "Ascends the throne",
+    "description": "Becomes Nawab as a minor; the state is administered with British oversight during his minority."
+   },
+   {
+    "year": "1872",
+    "title": "Noor Mahal built",
+    "description": "The palace is constructed in Bahawalpur city."
+   },
+   {
+    "year": "1899",
+    "title": "Dies",
+    "description": "Dies on 14 February 1899."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/sadiq-muhammad-khan-iv.webp",
+  "image_credit": "Bahawalpur Royal Family, via Wikimedia Commons",
+  "image_licence": "CC0",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Sadiq_Muhammad_Khan_IV",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q55418437",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏰",
+    "title": "Noor Mahal Era",
+    "description": "The Palace of Light was built in 1872 during his reign as a royal residence."
+   },
+   {
+    "icon": "📜",
+    "title": "Princely Consolidation",
+    "description": "A 33-year reign that stabilised the state’s administration and court culture."
+   }
+  ]
+ },
+ {
+  "id": "897f891a-00a6-48a0-9c45-375900000d0a",
+  "slug": "mehdi-hasan",
+  "name": "Mehdi Hasan",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "sindh",
+  "city_slug": "karachi",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Shahenshah-e-Ghazal: King of Ghazal",
+  "occupation": "Singer",
+  "birth_date": "18 July 1927",
+  "death_date": "13 June 2012",
+  "city_name": "Karachi",
+  "province_name": "Sindh",
+  "country_name": "Pakistan",
+  "summary": "Mehdi Hasan, born in Luna, Rajasthan and settled in Karachi, gave the Urdu ghazal its modern concert voice — a classically trained, velvet delivery that made poets from Ghalib to Faiz beloved of millions. Pakistan named him Shahenshah-e-Ghazal, the Emperor of Ghazal.",
+  "timeline": [
+   {
+    "year": "1927",
+    "title": "Born in Luna",
+    "description": "Born into a family of court musicians in Rajasthan."
+   },
+   {
+    "year": "1947",
+    "title": "Settles in Karachi",
+    "description": "Migrates to Pakistan; works briefly as a mechanic before music claims him."
+   },
+   {
+    "year": "1950s–60s",
+    "title": "Radio to Playback",
+    "description": "Rises on Radio Pakistan, then dominates film playback."
+   },
+   {
+    "year": "2012",
+    "title": "Dies in Karachi",
+    "description": "Passes away in Karachi after a long illness."
+   }
+  ],
+  "works": [
+   {
+    "type": "Song",
+    "title": "Ranjish Hi Sahi",
+    "description": "His signature ghazal — longing rendered in velvet."
+   },
+   {
+    "type": "Song",
+    "title": "Ab Ke Hum Bichde",
+    "description": "The farewell ghazal generations know by heart."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/mehdi-hasan.webp",
+  "image_credit": "Abrar Shah Termezi, Amarjit Chandan collection, via Wikimedia Commons",
+  "image_licence": "CC0",
+  "primary_color": "#274156",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Mehdi_Hasan",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q395249",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "👑",
+    "title": "Shahenshah-e-Ghazal",
+    "description": "The undisputed emperor of the sung ghazal."
+   },
+   {
+    "icon": "🎼",
+    "title": "Classical Foundation",
+    "description": "Brought raga discipline to popular singing."
+   },
+   {
+    "icon": "🏅",
+    "title": "Pride of Performance",
+    "description": "Among many national honours for a six-decade career."
+   }
+  ]
+ },
+ {
+  "id": "9a89c2a5-b7ca-448c-a27a-08822d658507",
+  "slug": "sardar-mehtab-abbasi",
+  "name": "Sardar Mehtab Ahmed Khan",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "khyber-pakhtunkhwa",
+  "city_slug": "abbottabad",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Sardar of Abbottabad: former Chief Minister & Governor of KP",
+  "occupation": "Politician",
+  "birth_date": "15 December 1952",
+  "death_date": null,
+  "city_name": "Abbottabad",
+  "province_name": "Khyber Pakhtunkhwa",
+  "country_name": "Pakistan",
+  "summary": "Sardar Mehtab Ahmed Khan Abbasi, born in Malkot in Abbottabad district in 1952, is Hazara's most prominent modern politician: Chief Minister of the North-West Frontier Province (1997–99) and later Governor of Khyber Pakhtunkhwa (2014–16), besides federal aviation office.",
+  "timeline": [
+   {
+    "year": "1952",
+    "title": "Born in Abbottabad district",
+    "description": "Born on 15 December 1952 in Malkot village."
+   },
+   {
+    "year": "1997",
+    "title": "Chief Minister",
+    "description": "Takes office as NWFP chief minister."
+   },
+   {
+    "year": "2014",
+    "title": "Governor",
+    "description": "Appointed Governor of Khyber Pakhtunkhwa."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/sardar-mehtab-abbasi.webp",
+  "image_credit": "Atifsati, via Wikimedia Commons",
+  "image_licence": "CC BY-SA 3.0",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Sardar_Mehtab_Ahmed_Khan",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q6809885",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏛️",
+    "title": "Chief Minister (1997–99)",
+    "description": "Led the NWFP government in the late 1990s."
+   },
+   {
+    "icon": "🎖️",
+    "title": "Governor of KP (2014–16)",
+    "description": "Served as the province’s governor."
+   },
+   {
+    "icon": "✈️",
+    "title": "Federal Aviation Role",
+    "description": "Chaired Pakistan International Airlines and served as aviation minister."
+   }
+  ]
+ },
+ {
+  "id": "9f32af62-e41a-4663-8971-b0fa9f29b59f",
+  "slug": "mohammad-hafeez",
+  "name": "Mohammad Hafeez",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "sargodha",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "The Professor: Pakistan All-Rounder",
+  "occupation": "Cricketer",
+  "birth_date": "17 October 1980",
+  "death_date": null,
+  "city_name": "Sargodha",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Mohammad Hafeez, born in Sargodha in 1980, served Pakistan cricket for two decades as an opening batter and off-spinner — nicknamed 'The Professor' for his analytical game. He captained Pakistan's T20 side and played in the team that won the 2017 Champions Trophy.",
+  "timeline": [
+   {
+    "year": "1980",
+    "title": "Born in Sargodha",
+    "description": "Born on 17 October 1980 in Sargodha, Punjab."
+   },
+   {
+    "year": "2003",
+    "title": "International debut",
+    "description": "Makes his Pakistan debut against Zimbabwe."
+   },
+   {
+    "year": "2017",
+    "title": "Champions Trophy",
+    "description": "Wins the ICC Champions Trophy with Pakistan at The Oval."
+   },
+   {
+    "year": "2022",
+    "title": "Retires",
+    "description": "Announces retirement from international cricket in January 2022."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/mohammad-hafeez.webp",
+  "image_credit": "Pakistan Cricket, via Wikimedia Commons",
+  "image_licence": "CC BY 3.0",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Mohammad_Hafeez",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q3535271",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏏",
+    "title": "Two Decades for Pakistan",
+    "description": "Represented Pakistan from 2003 to 2021 across all three formats."
+   },
+   {
+    "icon": "🏆",
+    "title": "Champions Trophy Winner (2017)",
+    "description": "Part of the Pakistan squad that won the ICC Champions Trophy in England."
+   },
+   {
+    "icon": "🧢",
+    "title": "T20 Captain",
+    "description": "Led Pakistan in T20 internationals, including a World T20 semi-final run."
+   }
+  ]
+ },
+ {
+  "id": "a13710a9-da89-4cc7-9467-43f0b3982414",
+  "slug": "dr-abdus-salam",
+  "name": "Dr Abdus Salam",
+  "profession": "Physicist",
+  "category": "Science",
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "jhang",
+  "birth_year": "1926",
+  "death_year": "1996",
+  "birth_city": "Jhang",
+  "nationality": "Pakistani",
+  "achievements_text_legacy": "Nobel Prize in Physics 1979, first Pakistani Nobel laureate",
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "title": "Nobel Laureate Physicist",
+  "occupation": "Physicist",
+  "birth_date": "29 January 1926",
+  "death_date": "21 November 1996",
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Dr Abdus Salam, born in Jhang and educated at Government College Lahore, shared the 1979 Nobel Prize in Physics for electroweak unification.",
+  "timeline": [
+   {
+    "year": "1926",
+    "title": "Born in Jhang",
+    "description": "Born in Punjab; a prodigy at Government College Lahore and Cambridge."
+   },
+   {
+    "year": "1951",
+    "title": "Professor at Lahore",
+    "description": "Returns to head mathematics at Government College Lahore."
+   },
+   {
+    "year": "1964",
+    "title": "Founds the ICTP",
+    "description": "Establishes the International Centre for Theoretical Physics in Trieste."
+   },
+   {
+    "year": "1979",
+    "title": "Nobel Prize in Physics",
+    "description": "Shares the Nobel for the electroweak theory."
+   },
+   {
+    "year": "1996",
+    "title": "Dies in Oxford",
+    "description": "Passes away in Oxford; buried in Rabwah, Pakistan."
+   }
+  ],
+  "works": [
+   {
+    "type": "Physics",
+    "year": "1979",
+    "title": "Gauge Unification of Fundamental Forces",
+    "description": "His Nobel lecture and summation of the electroweak work."
+   },
+   {
+    "type": "Essays",
+    "title": "Ideals and Realities",
+    "description": "Essays on science, faith and the developing world."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Abdus_Salam",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q28189",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏆",
+    "title": "Nobel Prize (1979)",
+    "description": "First Pakistani Nobel laureate; shared the Physics prize."
+   },
+   {
+    "icon": "🔬",
+    "title": "Electroweak Unification",
+    "description": "Unified two fundamental forces on paper before experiment confirmed it."
+   },
+   {
+    "icon": "🌍",
+    "title": "ICTP Founder",
+    "description": "Built a home for developing-world physicists in Trieste."
+   }
+  ]
+ },
+ {
+  "id": "a95621e6-fd14-44f8-ac0d-36e82715e6ad",
+  "slug": "mushaf-ali-mir",
+  "name": "Mushaf Ali Mir",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "sargodha",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Air Chief Marshal: Chief of Air Staff (2000–2003)",
+  "occupation": "Air force officer",
+  "birth_date": "5 March 1947",
+  "death_date": "20 February 2003",
+  "city_name": "Sargodha",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Air Chief Marshal Mushaf Ali Mir led the Pakistan Air Force from 2000 until his death in a Fokker F27 crash near Kohat in 2003. PAF Base Mushaf — Sargodha's great air base and the source of its 'City of Eagles' identity — is named in his honour; his association with the city is institutional rather than by birth, and it is recorded that way.",
+  "timeline": [
+   {
+    "year": "1947",
+    "title": "Born",
+    "description": "Born on 5 March 1947."
+   },
+   {
+    "year": "2000",
+    "title": "Air Chief",
+    "description": "Becomes Chief of the Air Staff of the Pakistan Air Force."
+   },
+   {
+    "year": "2003",
+    "title": "Dies in service",
+    "description": "Killed in the Kohat Fokker crash on 20 February 2003, with senior officers and his wife."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/mushaf-ali-mir.webp",
+  "image_credit": "Kaiser Tufail, via Wikimedia Commons",
+  "image_licence": "CC0",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Mushaf_Ali_Mir",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q6941222",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "✈️",
+    "title": "Chief of Air Staff",
+    "description": "Headed the Pakistan Air Force from November 2000 to February 2003."
+   },
+   {
+    "icon": "🏅",
+    "title": "Decorated Fighter Pilot",
+    "description": "Rose through fighter squadrons over a 37-year career."
+   },
+   {
+    "icon": "🛩️",
+    "title": "PAF Base Mushaf Namesake",
+    "description": "Sargodha’s principal air base carries his name."
+   }
+  ]
+ },
+ {
+  "id": "acf80bb2-ecab-462a-b21e-afbcef0fd100",
+  "slug": "azam-khan-hoti",
+  "name": "Azam Khan Hoti",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "khyber-pakhtunkhwa",
+  "city_slug": "mardan",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Senator and Federal Minister from Mardan",
+  "occupation": "Politician",
+  "birth_date": "27 April 1946",
+  "death_date": "15 April 2015",
+  "city_name": "Mardan",
+  "province_name": "Khyber Pakhtunkhwa",
+  "country_name": "Pakistan",
+  "summary": "Azam Khan Hoti (1946–2015), of Mardan's Hoti family, was a senator and federal minister (communications) and a pillar of the Awami National Party in the Mardan valley; his son Ameer Haider Khan Hoti became the province's chief minister.",
+  "timeline": [
+   {
+    "year": "1946",
+    "title": "Born",
+    "description": "Born on 27 April 1946."
+   },
+   {
+    "year": "1990s",
+    "title": "Federal office",
+    "description": "Serves as federal minister and senator."
+   },
+   {
+    "year": "2015",
+    "title": "Dies",
+    "description": "Dies on 15 April 2015 in Islamabad."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Azam_Khan_Hoti",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q6677741",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏛️",
+    "title": "Senator & Federal Minister",
+    "description": "Served in the Senate and held the federal communications portfolio."
+   },
+   {
+    "icon": "🌹",
+    "title": "ANP Pillar in Mardan",
+    "description": "Anchored the Awami National Party in its Mardan heartland."
+   }
+  ]
+ },
+ {
+  "id": "bd04ceb6-9988-4f19-8ae5-685c66a64aaa",
+  "slug": "pervez-musharraf",
+  "name": "Pervez Musharraf",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "islamabad-capital-territory",
+  "city_slug": "islamabad",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Army Chief & President of Pakistan",
+  "occupation": "Soldier and politician",
+  "birth_date": "11 August 1943",
+  "death_date": "5 February 2023",
+  "city_name": "Islamabad",
+  "province_name": "Islamabad Capital Territory",
+  "country_name": "Pakistan",
+  "summary": "Pervez Musharraf, born in Delhi and raised in Karachi and Ankara, rose to Chief of Army Staff and in 1999 took power in Islamabad, ruling Pakistan as chief executive and then president until 2008. The capital was the seat of his government for nine years.",
+  "timeline": [
+   {
+    "year": "1943",
+    "title": "Born in Delhi",
+    "description": "Born in British India; family migrates to Karachi in 1947."
+   },
+   {
+    "year": "1998",
+    "title": "Army Chief",
+    "description": "Appointed Chief of Army Staff."
+   },
+   {
+    "year": "1999–2008",
+    "title": "Rules from Islamabad",
+    "description": "Takes power in October 1999; president 2001–2008."
+   },
+   {
+    "year": "2023",
+    "title": "Dies in Dubai",
+    "description": "Passes away in Dubai; buried in Karachi."
+   }
+  ],
+  "works": [
+   {
+    "type": "Book",
+    "year": "2006",
+    "title": "In the Line of Fire",
+    "description": "Memoir of his life and presidency."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/pervez-musharraf.webp",
+  "image_credit": "World Economic Forum, via Wikimedia Commons",
+  "image_licence": "CC BY-SA 2.0",
+  "primary_color": "#3F4A3A",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Pervez_Musharraf",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q40495",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🎖️",
+    "title": "Four-Star General",
+    "description": "Rose through the artillery and special forces to lead the army."
+   },
+   {
+    "icon": "🏛️",
+    "title": "President 2001–2008",
+    "description": "Head of state through the post-2001 realignments."
+   },
+   {
+    "icon": "📖",
+    "title": "\"In the Line of Fire\"",
+    "description": "His memoir became an international bestseller."
+   }
+  ]
+ },
+ {
+  "id": "c4f775a2-449b-43e6-974e-aa06e7e9257c",
+  "slug": "wasim-akram",
+  "name": "Wasim Akram",
+  "profession": "Cricketer",
+  "category": "Sports",
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": "1966",
+  "death_year": null,
+  "birth_city": "Lahore",
+  "nationality": "Pakistani",
+  "achievements_text_legacy": "Greatest fast bowler, 916 international wickets",
+  "photo_url": "/images/personalities/wasim-akram.webp",
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "title": "Sultan of Swing",
+  "occupation": "Cricketer",
+  "birth_date": "3 June 1966",
+  "death_date": null,
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Wasim Akram (born 1966) is Pakistan's Sultan of Swing, whose 916 international wickets include a man-of-the-match turn in the 1992 World Cup final.",
+  "timeline": [
+   {
+    "year": "1966",
+    "title": "Born in Lahore",
+    "description": "Born on 3 June 1966 in Lahore, where he grows up playing street and club cricket."
+   },
+   {
+    "year": "1984",
+    "title": "Spotted at Lahore trials",
+    "description": "An unknown club cricketer, he is spotted by Javed Miandad at trials at Lahore's Gaddafi Stadium and fast-tracked into the national side."
+   },
+   {
+    "year": "1984",
+    "title": "ODI debut",
+    "description": "Makes his one-day international debut for Pakistan against New Zealand."
+   },
+   {
+    "year": "1985",
+    "title": "Test debut",
+    "description": "Makes his Test debut against New Zealand; in his second Test he takes 10 wickets in the match."
+   },
+   {
+    "year": "1988",
+    "title": "Signs for Lancashire",
+    "description": "Signs for Lancashire County Cricket Club in England, beginning a ten-year county career."
+   },
+   {
+    "year": "1992",
+    "title": "World Cup winner",
+    "description": "Stars in Pakistan's World Cup final win over England at Melbourne: a quick 33 with the bat and 3 for 49 with the ball, earning man of the match."
+   },
+   {
+    "year": "1996",
+    "title": "257 not out",
+    "description": "Scores 257 not out against Zimbabwe at Sheikhupura, including 12 sixes."
+   },
+   {
+    "year": "1999",
+    "title": "World Cup final as captain",
+    "description": "Captains Pakistan to the World Cup final, where Australia win at Lord's."
+   },
+   {
+    "year": "2003",
+    "title": "Retires",
+    "description": "Retires from international cricket after the 2003 World Cup, with 414 Test wickets and 502 ODI wickets — the first bowler to 500 ODI wickets."
+   },
+   {
+    "year": "2009",
+    "title": "ICC Hall of Fame",
+    "description": "Inducted into the ICC Cricket Hall of Fame."
+   },
+   {
+    "year": "2022",
+    "title": "Sultan: A Memoir",
+    "description": "Publishes his memoir Sultan, written with Gideon Haigh."
+   }
+  ],
+  "works": [
+   {
+    "type": "Book",
+    "year": "1998",
+    "title": "Wasim",
+    "description": "His first autobiography, written with Patrick Murphy."
+   },
+   {
+    "type": "Book",
+    "year": "2022",
+    "title": "Sultan: A Memoir",
+    "description": "His memoir, written with Gideon Haigh, covering his career and his life after cricket."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "When Pakistan make the old ball swing it's called ball-tampering, but when everyone else does it, it's called reverse swing.",
+    "context": "Daily Mirror interview, 2006"
+   },
+   {
+    "text": "We were artists and we learnt the art from Imran.",
+    "context": "Wisden interview, 2020"
+   }
+  ],
+  "description_sections": [
+   {
+    "title": "The Sultan of Swing",
+    "content": "Wasim was a left-arm fast bowler who could swing the new ball both ways and, as it aged, make it reverse — a skill he and Waqar Younis turned into Pakistan's signature weapon in the 1990s. His yorker at the death and his control at pace made him dangerous in every phase of a one-day innings, and his batting — crowned by 257 not out against Zimbabwe — made him a genuine all-rounder."
+   },
+   {
+    "title": "After Playing",
+    "content": "After retiring in 2003 Wasim stayed in the game as a coach and commentator, including a long association with Kolkata Knight Riders in the Indian Premier League, and in 2022 he published Sultan: A Memoir with Gideon Haigh. He remains one of the most recognisable voices in world cricket commentary."
+   }
+  ],
+  "image_url": "/images/personalities/wasim-akram.webp",
+  "image_credit": "Arijit Basak, via Wikimedia Commons",
+  "image_licence": "CC BY 2.0",
+  "primary_color": "#14532D",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Wasim_Akram",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.icc-cricket.com/news/cwc-1992-gave-pakistan-the-belief-says-akram",
+    "name": "ICC"
+   },
+   {
+    "url": "https://www.thefreelibrary.com/Cricket%3a+When+England+make+the+ball+move+it%27s+reverse+swing..+when+we...-a0149951470",
+    "name": "Daily Mirror (via The Free Library)"
+   },
+   {
+    "url": "https://www.wisden.com/cricket-news/cricket-news/wasim-akram-we-were-artists-and-we-learnt-the-art-from-imran",
+    "name": "Wisden"
+   }
+  ],
+  "verified": false,
+  "achievements": [
+   {
+    "icon": "🏏",
+    "title": "916 International Wickets",
+    "description": "414 wickets in 104 Tests and 502 in 356 one-day internationals — the first bowler to reach 500 ODI wickets."
+   },
+   {
+    "icon": "🏆",
+    "title": "World Cup Winner (1992)",
+    "description": "Man of the match in the 1992 World Cup final, with 33 runs and 3 for 49 against England at Melbourne."
+   },
+   {
+    "icon": "🎯",
+    "title": "Sultan of Swing",
+    "description": "Master of swing in both directions and of reverse swing with the old ball, plus a lethal yorker."
+   },
+   {
+    "icon": "🏅",
+    "title": "ICC Hall of Fame (2009)",
+    "description": "Inducted into the ICC Cricket Hall of Fame in 2009; named a Wisden Cricketer of the Year in 1993."
+   }
+  ]
+ },
+ {
+  "id": "c8a5e52f-561b-4350-8c2e-2f381e44a4ac",
+  "slug": "habib-jalib",
+  "name": "Habib Jalib",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "lahore",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "The People’s Poet",
+  "occupation": "Poet",
+  "birth_date": "24 March 1928",
+  "death_date": "13 March 1993",
+  "city_name": "Lahore",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Habib Jalib, born in Hoshiarpur and settled in Lahore, was Pakistan’s street-corner revolutionary poet — jailed by successive regimes, he recited defiance to crowds in plain, unforgettable language. Lahore was his stage and his home until his death in 1993.",
+  "timeline": [
+   {
+    "year": "1928",
+    "title": "Born in Hoshiarpur",
+    "description": "Born in British Punjab; migrates to Pakistan after Partition."
+   },
+   {
+    "year": "1950s",
+    "title": "Voice of the Streets",
+    "description": "Rises as a public poet of protest in Lahore’s gatherings."
+   },
+   {
+    "year": "1970s",
+    "title": "Defies Martial Law",
+    "description": "Imprisoned under Zia-ul-Haq for refusing silence."
+   },
+   {
+    "year": "1993",
+    "title": "Dies in Lahore",
+    "description": "Passes away in Lahore, mourned as the people’s poet."
+   }
+  ],
+  "works": [
+   {
+    "type": "Poem",
+    "title": "Dastoor",
+    "description": "His signature poem of defiance against unjust rule — \"Main nahin manta\" (I refuse to accept)."
+   },
+   {
+    "type": "Poetry",
+    "title": "Kuliyat-e-Habib Jalib",
+    "description": "Collected works of his poetry."
+   }
+  ],
+  "quotes": [
+   {
+    "text": "Main nahin manta, main nahin janta.",
+    "context": "From his poem \"Dastoor\" — I do not accept, I do not acknowledge (this unjust order)."
+   }
+  ],
+  "description_sections": [],
+  "image_url": "/images/personalities/habib-jalib.webp",
+  "image_credit": "Amarjit Chandan, via Wikimedia Commons",
+  "image_licence": "CC BY 4.0",
+  "primary_color": "#5B3A1E",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Habib_Jalib",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q5636783",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "✊",
+    "title": "Poet of Protest",
+    "description": "His verses became slogans of democratic movements."
+   },
+   {
+    "icon": "⛓️",
+    "title": "Jailed, Not Silenced",
+    "description": "Imprisoned repeatedly rather than stop reciting."
+   },
+   {
+    "icon": "🎤",
+    "title": "Public Mushaira Legend",
+    "description": "Drew vast crowds with direct, musical Urdu."
+   }
+  ]
+ },
+ {
+  "id": "cfc629ad-4c08-4c6a-acd0-1afa73ba5a17",
+  "slug": "feroz-khan-noon",
+  "name": "Feroz Khan Noon",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "punjab",
+  "city_slug": "sargodha",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Prime Minister of Pakistan (1957–58)",
+  "occupation": "Statesman",
+  "birth_date": "18 June 1893",
+  "death_date": "9 December 1970",
+  "city_name": "Sargodha",
+  "province_name": "Punjab",
+  "country_name": "Pakistan",
+  "summary": "Malik Feroz Khan Noon, from Shahpur in the Sargodha region, was Pakistan's seventh prime minister (1957–58) and before that a minister in British India's wartime government and Pakistan's ambassador to the United Nations. His government negotiated the purchase of Gwadar from Oman in 1958. (Birth date per Wikidata; some references give 7 May 1893.)",
+  "timeline": [
+   {
+    "year": "1893",
+    "title": "Born in Shahpur",
+    "description": "Born in Hamoka village, Shahpur district — today’s Sargodha division."
+   },
+   {
+    "year": "1940s",
+    "title": "Minister in British India",
+    "description": "Serves in the Viceroy’s Executive Council during the Second World War."
+   },
+   {
+    "year": "1957",
+    "title": "Prime Minister",
+    "description": "Takes office as Pakistan’s seventh prime minister."
+   },
+   {
+    "year": "1970",
+    "title": "Dies",
+    "description": "Passes away on 9 December 1970."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/feroz-khan-noon.webp",
+  "image_credit": "Unknown author, via Wikimedia Commons",
+  "image_licence": "Public domain",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Feroz_Khan_Noon",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q1561693",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏛️",
+    "title": "Prime Minister (1957–58)",
+    "description": "Led the Republican Party coalition government until martial law in October 1958."
+   },
+   {
+    "icon": "🌍",
+    "title": "UN Ambassador",
+    "description": "Served as Pakistan’s permanent representative to the United Nations."
+   },
+   {
+    "icon": "🗺️",
+    "title": "Gwadar Acquisition",
+    "description": "His tenure saw the 1958 agreement bringing Gwadar into Pakistan."
+   }
+  ]
+ },
+ {
+  "id": "d61200d0-0f97-4bcb-8470-4884e04b08b1",
+  "slug": "nasir-hussain-shah",
+  "name": "Syed Nasir Hussain Shah",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "sindh",
+  "city_slug": "sukkur",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Sindh Minister from Sukkur",
+  "occupation": "Politician",
+  "birth_date": "1964",
+  "death_date": null,
+  "city_name": "Sukkur",
+  "province_name": "Sindh",
+  "country_name": "Pakistan",
+  "summary": "Syed Nasir Hussain Shah, born in 1964 and long associated with Sukkur's politics, is a senior Pakistan Peoples Party figure who has held major Sindh portfolios including Local Government and Energy. (Birth year per Wikidata Q47394189, which records 1 January 1964 at year precision.)",
+  "timeline": [
+   {
+    "year": "1964",
+    "title": "Born",
+    "description": "Born in 1964 (Wikidata year precision)."
+   },
+   {
+    "year": "2008",
+    "title": "Provincial office",
+    "description": "Rises to senior ministerial roles in Sindh governments."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": null,
+  "image_credit": null,
+  "image_licence": null,
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Syed_Nasir_Hussain_Shah",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q47394189",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏛️",
+    "title": "Provincial Minister",
+    "description": "Has held senior Sindh cabinet portfolios across PPP governments."
+   },
+   {
+    "icon": "🗳️",
+    "title": "Sukkur Politics",
+    "description": "A fixture of the Sukkur division’s political landscape for decades."
+   }
+  ]
+ },
+ {
+  "id": "ec853714-a231-47c5-901f-b0c6a6f90cf1",
+  "slug": "james-abbott",
+  "name": "James Abbott",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "khyber-pakhtunkhwa",
+  "city_slug": "abbottabad",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Founder of Abbottabad",
+  "occupation": "Army officer and administrator",
+  "birth_date": "12 March 1807",
+  "death_date": "6 October 1896",
+  "city_name": "Abbottabad",
+  "province_name": "Khyber Pakhtunkhwa",
+  "country_name": "Pakistan",
+  "summary": "General Sir James Abbott, the East India Company officer who served as the first Deputy Commissioner of Hazara, founded the town of Abbottabad in January 1853 — and the city still bears his name (Abbott + abad, 'Abbott's town'). His farewell poem 'Abbottabad' is displayed in the city's Lady Garden. (No Wikidata item was located in this pass; dates per his Wikipedia biography.)",
+  "timeline": [
+   {
+    "year": "1807",
+    "title": "Born",
+    "description": "Born on 12 March 1807 in Kent, England."
+   },
+   {
+    "year": "1847",
+    "title": "Deputy Commissioner of Hazara",
+    "description": "Takes charge of the Hazara district for the East India Company."
+   },
+   {
+    "year": "1853",
+    "title": "Founds Abbottabad",
+    "description": "Founds the town in January 1853 during his tenure."
+   },
+   {
+    "year": "1896",
+    "title": "Dies",
+    "description": "Dies on 6 October 1896 in the Isle of Wight."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/james-abbott.webp",
+  "image_credit": "B. Baldwin, National Portrait Gallery, via Wikimedia Commons",
+  "image_licence": "Public domain",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/James_Abbott",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/James_Abbott_(Indian_Army_officer)",
+    "name": "Wikipedia biography"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏙️",
+    "title": "Founded Abbottabad (1853)",
+    "description": "Laid out the town that became Hazara’s headquarters and cantonment."
+   },
+   {
+    "icon": "✒️",
+    "title": "The Poem",
+    "description": "His poem \"Abbottabad\" is inscribed in Lady Garden Park in the city."
+   }
+  ]
+ },
+ {
+  "id": "f419cc6a-2f18-48cb-9f71-d0671ee250ff",
+  "slug": "younis-khan",
+  "name": "Younis Khan",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "khyber-pakhtunkhwa",
+  "city_slug": "mardan",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:29.905667+00",
+  "title": "Pakistan’s Top Test Run-Scorer",
+  "occupation": "Cricketer",
+  "birth_date": "29 November 1977",
+  "death_date": null,
+  "city_name": "Mardan",
+  "province_name": "Khyber Pakhtunkhwa",
+  "country_name": "Pakistan",
+  "summary": "Younis Khan, born in Mardan in 1977, is Pakistan's most prolific Test batter — the only Pakistani past 10,000 Test runs — and the captain who lifted the 2009 ICC World Twenty20 trophy at Lord's. Mardan's most famous sporting son.",
+  "timeline": [
+   {
+    "year": "1977",
+    "title": "Born in Mardan",
+    "description": "Born on 29 November 1977 in Mardan, KP."
+   },
+   {
+    "year": "2000",
+    "title": "Test debut",
+    "description": "Debuts for Pakistan against Sri Lanka, scoring a century in his second innings."
+   },
+   {
+    "year": "2009",
+    "title": "World T20 title",
+    "description": "Leads Pakistan to the World Twenty20 crown."
+   },
+   {
+    "year": "2017",
+    "title": "Retires past 10,000",
+    "description": "Ends his career as Pakistan’s first 10,000-run Test batter."
+   }
+  ],
+  "works": [],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/younis-khan.webp",
+  "image_credit": "Harrias, via Wikimedia Commons",
+  "image_licence": "CC BY-SA 3.0",
+  "primary_color": "#01411C",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Younis_Khan",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q3352654",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🏏",
+    "title": "10,099 Test Runs",
+    "description": "Pakistan’s all-time leading Test scorer, with 34 centuries."
+   },
+   {
+    "icon": "🏆",
+    "title": "World T20 Captain (2009)",
+    "description": "Captained Pakistan to the World Twenty20 title at Lord’s."
+   },
+   {
+    "icon": "🎖️",
+    "title": "Pride of Performance & Sitara-e-Imtiaz",
+    "description": "Honoured with Pakistan’s civil awards for services to cricket."
+   }
+  ]
+ },
+ {
+  "id": "f5f96826-b25b-40fb-b5b7-25c0447ab71b",
+  "slug": "abdul-qadeer-khan",
+  "name": "Abdul Qadeer Khan",
+  "profession": null,
+  "category": null,
+  "country_slug": "pakistan",
+  "province_slug": "islamabad-capital-territory",
+  "city_slug": "islamabad",
+  "birth_year": null,
+  "death_year": null,
+  "birth_city": null,
+  "nationality": "Pakistani",
+  "achievements_text_legacy": null,
+  "photo_url": null,
+  "wikipedia_url": null,
+  "featured_month": null,
+  "created_at": "2026-10-23 05:16:04.894434+00",
+  "title": "Nuclear Scientist",
+  "occupation": "Nuclear scientist",
+  "birth_date": "1 April 1936",
+  "death_date": "10 October 2021",
+  "city_name": "Islamabad",
+  "province_name": "Islamabad Capital Territory",
+  "country_name": "Pakistan",
+  "summary": "Abdul Qadeer Khan, born in Bhopal and settled in Pakistan, was the metallurgist who built and led the Khan Research Laboratories at Kahuta, near Islamabad — the centre of Pakistan’s uranium enrichment programme. The capital was his home and workplace for the decisive decades of his career.",
+  "timeline": [
+   {
+    "year": "1936",
+    "title": "Born in Bhopal",
+    "description": "Born in British India; migrates to Pakistan in 1952."
+   },
+   {
+    "year": "1976",
+    "title": "Founds KRL",
+    "description": "Returns to lead the enrichment project that becomes Khan Research Laboratories."
+   },
+   {
+    "year": "1998",
+    "title": "Nuclear Tests",
+    "description": "Pakistan conducts its nuclear tests; Khan is the programme’s public face."
+   },
+   {
+    "year": "2021",
+    "title": "Dies in Islamabad",
+    "description": "Passes away in Islamabad; buried in the capital with state honours."
+   }
+  ],
+  "works": [
+   {
+    "type": "Institution",
+    "year": "1976",
+    "title": "Khan Research Laboratories",
+    "description": "The research institution he founded at Kahuta."
+   }
+  ],
+  "quotes": [],
+  "description_sections": [],
+  "image_url": "/images/personalities/abdul-qadeer-khan.webp",
+  "image_credit": "Waiza Rafique, via Wikimedia Commons",
+  "image_licence": "CC BY-SA 4.0",
+  "primary_color": "#31456B",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Abdul_Qadeer_Khan",
+    "name": "Wikipedia"
+   },
+   {
+    "url": "https://www.wikidata.org/wiki/Q310773",
+    "name": "Wikidata"
+   }
+  ],
+  "verified": true,
+  "achievements": [
+   {
+    "icon": "🔬",
+    "title": "Built KRL",
+    "description": "Founded and led the laboratories at the heart of the enrichment programme."
+   },
+   {
+    "icon": "🏅",
+    "title": "Nishan-e-Imtiaz (twice)",
+    "description": "Received Pakistan’s highest civil award twice — a rare distinction."
+   },
+   {
+    "icon": "🎓",
+    "title": "Metallurgist",
+    "description": "Trained in Berlin, Delft and Leuven in physical metallurgy."
+   }
+  ]
+ }
+]

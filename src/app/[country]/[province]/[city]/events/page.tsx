@@ -8,6 +8,11 @@ import { getApprovedEvents, mapDbEventToCityEvent } from '@/lib/events';
 import EventsServerSummary, { eventsFaq } from './EventsServerSummary';
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbJsonLd, cityJsonLd, citySubpageCrumbs, titleCaseSlug } from '@/lib/seo/breadcrumbs';
+import { cityParams } from '@/lib/static-params';
+
+export function generateStaticParams() {
+  return cityParams();
+}
 
 interface PageProps {
   params: Promise<{ country: string; province: string; city: string }>;
@@ -95,3 +100,4 @@ export default async function EventsPage({ params }: PageProps) {
     </>
   );
 }
+

@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from '../fetch-timeout';
 // World Bank Indicators API — free, unauthenticated, unlimited.
 // Docs: https://datahelpdesk.worldbank.org/knowledgebase/articles/898581
 // Response shape: [ { page, pages, per_page, total }, [ { date, value, country: { value } }, ... ] ]
@@ -27,7 +28,7 @@ async function fetchIndicator(countryCode: string, indicatorCode: string): Promi
   const endYear = new Date().getFullYear();
   const url = `https://api.worldbank.org/v2/country/${countryCode}/indicator/${indicatorCode}?format=json&per_page=20&date=${endYear - 10}:${endYear}`;
   try {
-    const res = await fetch(url);
+    const res = await fetchWithTimeout(url);
     if (!res.ok) {
       console.error('fetchIndicator: HTTP', res.status, indicatorCode);
       return [];
@@ -137,7 +138,7 @@ export async function fetchWorldBankLatest(codes: string[]): Promise<Record<stri
   const joined = list.join(';');
   await Promise.all((Object.entries(LATEST_INDICATORS) as [WBKey, string][]).map(async ([key, ind]) => {
     try {
-      const res = await fetch(
+      const res = await fetchWithTimeout(
         `https://api.worldbank.org/v2/country/${joined}/indicator/${ind}?format=json&per_page=1000&date=2010:2026`,
         { next: { revalidate: 86400 } },
       );

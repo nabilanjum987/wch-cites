@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { WCH_EVENT_CATEGORIES } from '@/lib/events';
+import { cleanFormValue, insertFormRow, isBotTrap } from '@/lib/forms';
 
-// "List Your Event" form — posts to /api/events/submit, which writes to
+// "List Your Event" form — inserts directly into
 // the insert-only `event_submissions` table. Every submission is
 // reviewed by a human before anything is published.
 export default function EventSubmissionForm() {
@@ -22,20 +23,49 @@ export default function EventSubmissionForm() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setState('sending');
-    try {
-      const res = await fetch('/api/events/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, startedAt }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.ok) setState('done');
-      else if (json.code === 'not_active') setState('not_active');
-      else setState('error');
-    } catch {
-      setState('error');
+    // Direct browser-to-Supabase insert (static conversion), same
+    // traps/validation as the old /api/events/submit route. Note:
+    // datetime-local now parses in the visitor's timezone (was server).
+    if (isBotTrap(form.fax_number, startedAt)) {
+      setState('done');
+      return;
     }
+    const title = cleanFormValue(form.title, 160);
+    const cityName = cleanFormValue(form.city, 80);
+    const category = cleanFormValue(form.category, 30);
+    const organizerName = cleanFormValue(form.organizerName, 80);
+    const organizerEmail = cleanFormValue(form.organizerEmail, 120);
+    const sourceUrl = cleanFormValue(form.sourceUrl, 300);
+    const startsAt = form.startsAt ? new Date(form.startsAt) : null;
+    const endsAt = form.endsAt ? new Date(form.endsAt) : null;
+    if (
+      title.length < 3 || cityName.length < 2 || !startsAt || isNaN(startsAt.getTime()) ||
+      (endsAt && (isNaN(endsAt.getTime()) || endsAt < startsAt)) ||
+      !WCH_EVENT_CATEGORIES.some((c) => c.key === category) ||
+      !organizerName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(organizerEmail) ||
+      (sourceUrl && !/^https?:\/\//i.test(sourceUrl))
+    ) {
+      setState('error');
+      return;
+    }
+    setState('sending');
+    const result = await insertFormRow('event_submissions', {
+      title,
+      city_name: cityName,
+      city_slug: cityName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80),
+      venue: cleanFormValue(form.venue, 160),
+      starts_at: startsAt.toISOString(),
+      ends_at: endsAt ? endsAt.toISOString() : null,
+      category,
+      description: cleanFormValue(form.description, 2000),
+      organizer_name: organizerName,
+      organizer_email: organizerEmail,
+      source_url: sourceUrl,
+      status: 'pending',
+    });
+    if (result.ok) setState('done');
+    else if (result.code === 'not_active') setState('not_active');
+    else setState('error');
   }
 
   if (state === 'done') {

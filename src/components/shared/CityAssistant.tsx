@@ -21,6 +21,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { Globe, MessageCircle } from 'lucide-react';
 
 // Billi the mascot (8 Nov 2026): the assistant's face and launcher
 // companion. Loaded lazily as its own client chunk after first paint.
@@ -54,7 +55,7 @@ export interface AssistantFact {
 export interface AssistantSnapshot {
   /** Display name of the scope, e.g. "Lahore". */
   scopeName: string;
-  /** ISO country code, e.g. "PK" — drives the flag emoji on the icon. */
+  /** ISO country code, e.g. "PK" (kept for snapshot identity). */
   countryCode: string;
   /** Canonical base path of the host page, e.g. "/pakistan/punjab/lahore". */
   basePath: string;
@@ -116,14 +117,6 @@ interface BotMessage {
   role: 'bot' | 'user';
   text: string;
   link?: { label: string; href: string };
-}
-
-function flagEmoji(countryCode: string): string {
-  const code = (countryCode || '').toUpperCase().replace(/[^A-Z]/g, '');
-  if (code.length !== 2) return '🌍';
-  return String.fromCodePoint(
-    ...code.split('').map((c) => 0x1f1e6 + c.charCodeAt(0) - 65),
-  );
 }
 
 const fmt = (n: number) => n.toLocaleString('en-PK');
@@ -330,37 +323,46 @@ export default function CityAssistant({ snapshot }: { snapshot: AssistantSnapsho
     setMessages((prev) => [...prev, { role: 'user', text: trimmed }, matchAnswer(trimmed, snapshot)]);
   };
 
-  const flag = flagEmoji(snapshot.countryCode);
   // A city page's basePath is /country/province/city (3 segments);
   // country, province and homepage snapshots carry fewer.
   const isCityPage = snapshot.basePath.split('/').filter(Boolean).length >= 3;
 
   return (
     <>
-      {/* Floating icon: small circle, bottom-right, city flag emoji. */}
+      {/* Floating launcher: small circle, bottom-right, clear of the
+          safe area. Shrunk in the 20 Dec 2026 self-check fix so it
+          covers as little page content as possible; the footer
+          carries matching bottom padding. */}
       <button
         type="button"
         aria-label={`${snapshot.scopeName} Assistant: open chat`}
         title={`${snapshot.scopeName} Assistant`}
         onClick={() => setOpen((v) => !v)}
-        className="fixed z-50 bottom-5 right-5 w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition hover:scale-105"
-        style={{ backgroundColor: '#0C7A3D', border: '2px solid rgba(200,169,81,0.7)' }}
+        className="fixed z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-lg transition hover:scale-105"
+        style={{
+          backgroundColor: '#0C7A3D',
+          border: '2px solid rgba(200,169,81,0.7)',
+          bottom: 'calc(1rem + env(safe-area-inset-bottom))',
+          right: 'calc(1rem + env(safe-area-inset-right))',
+        }}
       >
-        <span className="text-2xl leading-none" aria-hidden="true">{flag}</span>
-        <span className="absolute bottom-0 right-0 text-xs leading-none" aria-hidden="true">💬</span>
+        <Globe className="w-6 h-6 text-white" aria-hidden="true" />
+        <span className="absolute -bottom-0.5 -right-0.5 flex items-center justify-center w-4 h-4 rounded-full" style={{ backgroundColor: '#C8A951' }} aria-hidden="true">
+          <MessageCircle className="w-2.5 h-2.5 text-black" />
+        </span>
       </button>
 
       {open && (
         <div
           role="dialog"
           aria-label={`${snapshot.scopeName} Assistant chat`}
-          className="fixed z-50 inset-x-0 bottom-0 sm:inset-x-auto sm:right-5 sm:bottom-24 sm:w-[380px] rounded-t-2xl sm:rounded-2xl border flex flex-col overflow-hidden"
+          className="fixed z-50 inset-x-0 bottom-0 sm:inset-x-auto sm:right-4 sm:bottom-20 sm:w-[380px] rounded-t-2xl sm:rounded-2xl border flex flex-col overflow-hidden"
           style={{ backgroundColor: '#101828', borderColor: 'rgba(200,169,81,0.5)', maxHeight: '75vh', height: '520px', maxWidth: '100vw' }}
         >
           <div className="flex items-center justify-between px-4 py-3 border-b" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
             <div>
-              <div className="font-semibold text-white text-sm">
-                {flag} {snapshot.scopeName} Assistant
+              <div className="font-semibold text-white text-sm flex items-center gap-1.5">
+                <Globe className="w-4 h-4" aria-hidden="true" /> {snapshot.scopeName} Assistant
               </div>
               <div className="text-xs text-gray-400">Answers from this page&apos;s live data only</div>
             </div>

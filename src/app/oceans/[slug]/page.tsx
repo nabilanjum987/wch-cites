@@ -4,10 +4,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   PUBLISHED_OCEANS,
+  BUILT_OCEANS,
   getOcean,
   getOceanLive,
   getSiblingOceans,
   oceanHero,
+  oceanHeroSrc,
+  wikimediaThumb,
   weatherLabel,
   compass,
   seaStateLabel,
@@ -17,6 +20,7 @@ import {
 import { formatLocalTime, formatLocalDate } from '@/lib/wonders';
 import OceanClock from './OceanClock';
 import OceanMap from './OceanMap';
+import { oceanKeywordFaqs } from '@/lib/data/ocean-keywords';
 
 // Golden Ocean template (WP5 / marathon Q10), SERVER component on
 // the golden wonder pattern. Facts: Wikidata Q58705 + Wikipedia,
@@ -30,7 +34,7 @@ export const revalidate = 1800;
 const BASE = 'https://worldcityhub.com';
 
 export function generateStaticParams() {
-  return PUBLISHED_OCEANS.map((o) => ({ slug: o.slug }));
+  return [...PUBLISHED_OCEANS, ...BUILT_OCEANS].map((o) => ({ slug: o.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -132,6 +136,8 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
   const live = await getOceanLive(ocean);
   // Final30 A9: facts-intent H3 questions, composed for every ocean.
   const factsQa = oceanFactsQa(ocean);
+  // Research-add 20 Dec 2026: keyword FAQs for Black/Arabian Sea.
+  const keywordFaqs = oceanKeywordFaqs(ocean.slug);
   const hero = oceanHero(ocean);
   const gallery = ocean.media.filter((m) => m.role !== 'hero');
   const season = monsoonSeason(ocean.marineTimezone, ocean.slug);
@@ -182,7 +188,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
         '@type': 'FAQPage',
         // Final30 A9: facts H3 questions join the schema with the exact
         // visible answer text (same shape as the FAQ bank entries).
-        mainEntity: [...ocean.faqs, ...factsQa].map((f) => ({
+        mainEntity: [...ocean.faqs, ...factsQa, ...keywordFaqs].map((f) => ({
           '@type': 'Question',
           name: f.q,
           acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -227,13 +233,13 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
         <figure className="mt-6">
           <div className="relative overflow-hidden rounded-2xl border border-white/10">
             <Image
-              src={hero.fileUrl}
+              src={oceanHeroSrc(ocean.slug, hero, 1280)}
               alt={hero.alt}
-              width={hero.width}
-              height={hero.height}
+              width={Math.min(hero.width, 1280)}
+              height={Math.round((Math.min(hero.width, 1280) * hero.height) / hero.width)}
               priority
               sizes="(max-width: 1152px) 100vw, 1152px"
-              className="h-auto w-full object-cover"
+              className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]"
             />
           </div>
           <figcaption className="mt-2 text-xs text-gray-400">
@@ -272,7 +278,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
                     ? `${Math.round(live.coast.tempNow)}°C · ${weatherLabel(live.coast.weatherCode)}`
                     : coast
                       ? 'Feed unavailable'
-                      : 'No published coastal city yet'}
+                      : 'Open-sea panel only'}
                 </p>
                 <p className="mt-1 text-xs text-gray-400">
                   {live.coast ? `Wind ${Math.round(live.coast.windKmh)} km/h · today ${Math.round(live.coast.tempMin)}–${Math.round(live.coast.tempMax)}°C` : ''}
@@ -281,9 +287,9 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
               <div>
                 <p className="text-xs uppercase tracking-wide text-gray-400">Coastal sun today</p>
                 <p className="mt-1 text-sm font-semibold text-white">
-                  {live.coast ? `${live.coast.sunrise} – ${live.coast.sunset}` : coast ? 'Feed unavailable' : 'No published coastal city yet'}
+                  {live.coast ? `${live.coast.sunrise} – ${live.coast.sunset}` : coast ? 'Feed unavailable' : 'Open-sea panel only'}
                 </p>
-                <p className="mt-1 text-xs text-gray-400">Sunrise – sunset {coast ? `at ${coast.name} (local)` : 'no published coastal city yet'}</p>
+                <p className="mt-1 text-xs text-gray-400">{coast ? `Sunrise – sunset at ${coast.name} (local)` : 'No WorldCityHub city guide stands on this shore yet; coastal cities are named in the geography section below'}</p>
               </div>
               <div>
                 <p className="text-xs uppercase tracking-wide text-gray-400">Season frame</p>
@@ -314,7 +320,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
         {/* 4b: Final30 A9 facts-intent section (every ocean, own facts) */}
         {factsQa.length > 0 && (
           <Section title={`${ocean.name} facts`}>
-            <div className="max-w-3xl space-y-6">
+            <div className="max-w-4xl space-y-6">
               {factsQa.map((item) => (
                 <div key={item.q}>
                   <h3 className="font-semibold text-white">{item.q}</h3>
@@ -412,7 +418,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
                 </div>
               )}
               <div className="rounded-xl border border-sky-400/25 bg-sky-400/5 p-5">
-                <p className="text-sm font-semibold text-sky-200">🌊 {season.name}</p>
+                <p className="text-sm font-semibold text-sky-200">{season.name}</p>
                 <p className="mt-2 text-sm leading-relaxed text-gray-200">{season.text}</p>
                 <p className="mt-3 text-xs text-gray-500">
                   The season frame is climatology from the Wikipedia article; the figures beside it are today&apos;s live measurements. The two are never mixed.
@@ -424,7 +430,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
 
         {/* 6: The story */}
         <Section title={`The story of this ${ocean.name.includes('Ocean') ? 'ocean' : 'sea'}`}>
-          <div className="max-w-3xl space-y-4 leading-relaxed text-gray-300">
+          <div className="max-w-4xl space-y-4 leading-relaxed text-gray-300">
             {ocean.intro.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -443,7 +449,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
 
         {/* 7: Geography */}
         <Section title="Geography: shores & connections">
-          <div className="max-w-3xl space-y-4 leading-relaxed text-gray-300">
+          <div className="max-w-4xl space-y-4 leading-relaxed text-gray-300">
             {ocean.geography.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -452,15 +458,25 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
 
         {/* 8: The monsoon sea */}
         <Section title={ocean.seasonTitle}>
-          <div className="max-w-3xl space-y-4 leading-relaxed text-gray-300">
+          <div className="max-w-4xl space-y-4 leading-relaxed text-gray-300">
             {ocean.monsoon.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
           </div>
         </Section>
 
-        {/* 9: SEE IT LIVE */}
-        <Section title="See it live">
+        {/* 9: MAP AND LOCATION (research-add 20 Dec 2026: map and
+            location intent is 8 of 9 Arabian Sea keywords and the
+            head of the Black Sea cluster, so the existing live map
+            carries the keyword heading and a location answer). */}
+        <Section title={`${ocean.name} map and location`}>
+          <p className="mb-4 max-w-4xl leading-relaxed text-gray-300">
+            Where is the {ocean.name}? On a world map, the {ocean.name} sits at {pointLabel},{' '}
+            {ocean.partOfLabel.charAt(0).toLowerCase() + ocean.partOfLabel.slice(1)}. The map of
+            the {ocean.name} below is centred on that representative point; zoom out to see the{' '}
+            {ocean.name} on the world map with the coasts and neighbouring seas around it, or open
+            the satellite view where the map offers it.
+          </p>
           <OceanMap lat={ocean.lat} lng={ocean.lng} name={ocean.name} googleKey={googleKey} />
           <p className="mt-2 text-sm text-gray-400">
             The marker is the {ocean.name.includes('Ocean') ? 'ocean' : 'sea'}&apos;s representative point from Wikidata ({pointLabel}).
@@ -479,7 +495,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
             {gallery.map((m) => (
               <figure key={m.fileTitle} className="overflow-hidden rounded-xl border border-white/10 bg-white/5">
                 <div className="relative aspect-[16/10]">
-                  <Image src={m.fileUrl} alt={m.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" loading="lazy" />
+                  <Image src={wikimediaThumb(m.fileUrl, 800)} alt={m.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" loading="lazy" />
                 </div>
                 <figcaption className="p-3 text-[11px] leading-snug text-gray-400">
                   {m.alt}. Photo: {m.author} ·{' '}
@@ -502,7 +518,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
           {coast ? (
             <div className="rounded-xl border border-white/10 bg-white/5 p-5">
               <h3 className="text-lg font-semibold text-white">{coast.name}, {coast.countryName}</h3>
-              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-gray-300">
+              <p className="mt-1 max-w-4xl text-sm leading-relaxed text-gray-300">
                 A full WorldCityHub city guide on this {oceanWord}&apos;s shore: live weather, prayer times, gold and
                 currency rates, news, sports and events, all from real sources.
               </p>
@@ -519,7 +535,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
               </p>
             </div>
           ) : (
-            <p className="max-w-3xl text-sm leading-relaxed text-gray-300">
+            <p className="max-w-4xl text-sm leading-relaxed text-gray-300">
               WorldCityHub has no published coastal city on this {oceanWord} yet, city guides join this block as they
               publish, and nothing is linked before it is real.
             </p>
@@ -529,7 +545,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
         {/* 12: FAQs + sources & credits + related */}
         <Section title="Frequently asked questions">
           <div className="space-y-3">
-            {ocean.faqs.map((f) => (
+            {[...ocean.faqs, ...keywordFaqs].map((f) => (
               <details key={f.q} className="rounded-xl border border-white/10 bg-white/5 p-4">
                 <summary className="cursor-pointer font-semibold text-white">{f.q}</summary>
                 <p className="mt-2 text-sm leading-relaxed text-gray-300">{f.a}</p>
@@ -568,7 +584,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
         </Section>
 
         <Section title="More oceans">
-          <p className="max-w-3xl text-sm leading-relaxed text-gray-300">
+          <p className="max-w-4xl text-sm leading-relaxed text-gray-300">
             The {ocean.name} is one of eighteen WorldCityHub ocean guides, and every guide in the family is built
             to the same golden standard: sourced facts, licensed photography, and a live marine layer. All eighteen
             guides are complete, and the rest of the family is linked below and on the oceans hub.

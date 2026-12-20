@@ -9,11 +9,8 @@
 //   * karachi , PR2 (A2), following the Lahore model.
 //   * multan / peshawar, 3 Nov 2026, following the Lahore model
 //     (no faith-share claim, no places-of-worship H2s: see below).
-//   * islamabad, PR2 flank ONLY (generic title/H1 + one Fajr H3).
-//     The two Very Hard reserve phrases for the capital city are NEVER
-//     written into a title, H1 or H2 anywhere in this cluster -
-//     Islamabad's title and H1 stay generic, and its AEO card carries
-//     only the single Fajr flank H3.
+//   * islamabad, full keyword model since 20 Dec 2026 (research-add;
+//     Sayyed's locked scope superseded the earlier flank-only rule).
 //
 // Every other city keeps the template's pre-existing generic title and
 // headings, so this file cannot regress an untouched page.
@@ -32,7 +29,7 @@ export interface PrayerSeo {
   /** Meta description, always ≤155 chars. */
   description: string;
   /** Page H1. Blueprint form ("Prayer Times in {City} Today") for the
-   *  keyword cities since 3 Nov 2026; generic for islamabad (flank). */
+   *  keyword cities since 3 Nov 2026; Islamabad joined 20 Dec 2026. */
   h1: string;
 }
 
@@ -75,14 +72,14 @@ const SEO: Record<string, PrayerSeo> = {
       'Prayer times in Peshawar today: live Fajr, Dhuhr, Asr, Maghrib and Isha times, Sehri and Jummah timings, Qibla direction and the calendar.',
     h1: 'Prayer Times in Peshawar Today',
   },
-  // PR2 (A2) flank ONLY: generic title and H1 (the same header text the
-  // template already rendered for this city). The single keyword heading
-  // for this city is the Fajr H3 in the client, added by PR2.
+  // 20 Dec 2026 research-add: Islamabad joins the full keyword model
+  // (30 WIN keywords on the 30 Nov 2026 priority sheet; Sayyed's
+  // locked scope that day superseded the earlier flank-only rule).
   islamabad: {
-    title: 'Islamabad Faith & Prayer Guide | WorldCityHub',
+    title: 'Prayer Times in Islamabad Today | WorldCityHub',
     description:
-      "Islamabad faith guide: live prayer timetable, Fajr times, mosques, churches and places of worship across Pakistan's capital city.",
-    h1: 'Islamabad, Pakistan',
+      'Prayer times in Islamabad today: live Fajr, Zuhr, Asr, Maghrib and Isha namaz timings, Sehri and Jummah timings, Qibla direction and calendar.',
+    h1: 'Prayer Times in Islamabad Today',
   },
 };
 

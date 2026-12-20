@@ -11,6 +11,7 @@ import EventsPanel from '@/components/home/EventsPanel';
 import EconomyPanel from '@/components/home/EconomyPanel';
 import SportsPanel from '@/components/home/SportsPanel';
 import ConflictsPanel from '@/components/home/ConflictsPanel';
+import PakistanHubLinks from '@/components/research/PakistanHubLinks';
 
 // Server wrapper for the homepage: the interactive page lives in
 // HomeClient.tsx, metadata lives here, and the (server-rendered, real
@@ -88,6 +89,7 @@ export default function Page() {
       economySlot={<Suspense fallback={null}><EconomyPanel /></Suspense>}
       sportsSlot={<Suspense fallback={null}><SportsPanel /></Suspense>}
       conflictsSlot={<Suspense fallback={null}><ConflictsPanel /></Suspense>}
+      pakistanHubSlot={<PakistanHubLinks />}
     />
     </>
   );

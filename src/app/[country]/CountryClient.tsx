@@ -1,12 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import FlagSymbolBackground from '@/components/shared/FlagSymbolBackground';
 import GrowthDashboard from '@/components/shared/GrowthDashboard';
 import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { getSupabase } from '@/lib/supabase';
+import { SNAPSHOT_CITIES } from '@/lib/snapshot-cities';
 import PopulationPie from '@/components/PopulationPie';
 import CityAssistant from '@/components/shared/CityAssistant';
 import { PAKISTAN_PROVINCE_POPULATION, PAKISTAN_PROVINCE_TOTAL, NATIONAL_FAITH_SLICES } from '@/lib/census2023-splits';
@@ -14,10 +13,13 @@ import { censusPopulationOr } from '@/lib/census2023';
 import type { WBValues } from '@/lib/apis/worldbank';
 import type { NewsArticle } from '@/lib/apis/news';
 import {
-  ChevronRight, TrendingUp, TrendingDown, ArrowRight,
+  ChevronRight, TrendingUp, ArrowRight,
   Globe, Users, Coins, Calendar, ShieldAlert, Utensils,
   Leaf, Trophy, Mountain, Thermometer, Star, Newspaper, Gem, MapPin, Building2,
+  Map as MapIcon, Landmark, Banknote, Languages, BookOpen, Clock, CalendarDays,
+  Sun, CloudSun, Cloud, CloudFog, CloudRain, CloudSnow, CloudLightning,
 } from 'lucide-react';
+import { PETROL_BAKED, USD_PKR_BAKED } from '@/lib/data/pakistan-hubs';
 import {
   generateCitiesWeatherParagraph, generateCitiesWeatherAfter,
   generateFactsParagraph, generateFactsAfter,
@@ -35,7 +37,7 @@ import {
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 interface Country {
-  name: string; code: string; slug: string; flag: string;
+  name: string; code: string; slug: string;
   region: string; continent: string; population: number;
   area: number; capital: string; currency: string;
   languages: string[]; government: string;
@@ -44,7 +46,7 @@ interface Country {
   timezone: string; independence: string; climate: string;
   majorFaith: string; majorFaithPct: number;
 }
-interface CityWeather { name: string; slug: string; temp: number; condition: string; icon: string; provinceSlug: string; }
+interface CityWeather { name: string; slug: string; provinceSlug: string; lat: number; lng: number; temp: number | null; condition: string; code: number | null; }
 interface Province { name: string; slug: string; capital: string; population: number; area: number; tagline: string; cities: string[]; }
 interface SupabaseCity { name: string; city_slug: string; province_slug: string; population: number; primary_color: string | null; famous_for: string | null; }
 interface Personality { id: string; name: string; profession: string; category: string; photo: string; birthYear: number; achievements: string; }
@@ -52,17 +54,17 @@ interface Landmark { id: string; name: string; type: string; city: string; image
 interface Economy { gdp: string; growth: string; inflation: string; unemployment: string; currencyRate: string; exports: string[]; }
 interface NationalTeam { sport: string; name: string; ranking: string; achievements: string[]; }
 interface Holiday { name: string; date: string; type: string; }
-interface Neighbor { name: string; slug: string; flag: string; border: string; }
-interface RateItem { label: string; value: string; change: string; up: boolean; }
-interface Resource { name: string; icon: string; description: string; rank: string; }
-interface FoodItem { name: string; emoji: string; description: string; origin: string; }
+interface Neighbor { name: string; slug: string; border: string; }
+interface RateItem { label: string; value: string; note: string; }
+interface Resource { name: string; description: string; rank: string; }
+interface FoodItem { name: string; description: string; origin: string; }
 interface EmergencyItem { label: string; number: string; color: string; }
 
 // ─── Static Data ─────────────────────────────────────────────────────────────
 
 const COUNTRIES: Record<string, Country> = {
   pakistan: {
-    name: 'Pakistan', code: 'PK', slug: 'pakistan', flag: '🇵🇰',
+    name: 'Pakistan', code: 'PK', slug: 'pakistan',
     region: 'South Asia', continent: 'Asia',
     population: 255219554, area: 881913, // World Bank SP.POP.TOTL, Pakistan 2025 — verified 2026-10-22. Fallback only: the server page normally supplies the live WB value (wbPopulation prop).
     capital: 'Islamabad', currency: 'Pakistani Rupee (PKR)',
@@ -76,7 +78,7 @@ const COUNTRIES: Record<string, Country> = {
     climate: 'Varies, Desert to Alpine', majorFaith: 'Islam', majorFaithPct: 96,
   },
   india: {
-    name: 'India', code: 'IN', slug: 'india', flag: '🇮🇳',
+    name: 'India', code: 'IN', slug: 'india',
     region: 'South Asia', continent: 'Asia',
     population: 1428627663, area: 3287263,
     capital: 'New Delhi', currency: 'Indian Rupee (INR)',
@@ -90,7 +92,7 @@ const COUNTRIES: Record<string, Country> = {
     climate: 'Varies, Tropical to Alpine', majorFaith: 'Hinduism', majorFaithPct: 80,
   },
   'united-states': {
-    name: 'United States', code: 'US', slug: 'united-states', flag: '🇺🇸',
+    name: 'United States', code: 'US', slug: 'united-states',
     region: 'North America', continent: 'Americas',
     population: 331893745, area: 9833520,
     capital: 'Washington D.C.', currency: 'US Dollar (USD)',
@@ -105,30 +107,36 @@ const COUNTRIES: Record<string, Country> = {
   },
 };
 
+// Major-city weather is LIVE (Open-Meteo, keyless, fetched in the
+// browser on load). This table carries coordinates only: the old
+// baked temperatures (Karachi 32, Lahore 35, Multan 38) were summer
+// figures presented as "Weather Today" in December (20 Dec 2026
+// visual check). temp/condition start empty and fill from the
+// feed; if the feed fails the cards say so, never stale numbers.
 const MAJOR_CITIES: Record<string, CityWeather[]> = {
   PK: [
-    { name: 'Karachi', slug: 'karachi', temp: 32, condition: 'Partly Cloudy', icon: '⛅', provinceSlug: 'sindh' },
-    { name: 'Lahore', slug: 'lahore', temp: 35, condition: 'Hot', icon: '☀️', provinceSlug: 'punjab' },
-    { name: 'Islamabad', slug: 'islamabad', temp: 30, condition: 'Clear', icon: '🌤️', provinceSlug: 'islamabad' },
-    { name: 'Faisalabad', slug: 'faisalabad', temp: 36, condition: 'Hot', icon: '☀️', provinceSlug: 'punjab' },
-    { name: 'Rawalpindi', slug: 'rawalpindi', temp: 31, condition: 'Clear', icon: '🌤️', provinceSlug: 'punjab' },
-    { name: 'Multan', slug: 'multan', temp: 38, condition: 'Very Hot', icon: '🔥', provinceSlug: 'punjab' },
+    { name: 'Karachi', slug: 'karachi', provinceSlug: 'sindh', lat: 24.8608, lng: 67.0104, temp: null, condition: '', code: null },
+    { name: 'Lahore', slug: 'lahore', provinceSlug: 'punjab', lat: 31.5204, lng: 74.3587, temp: null, condition: '', code: null },
+    { name: 'Islamabad', slug: 'islamabad', provinceSlug: 'islamabad-capital-territory', lat: 33.72148, lng: 73.04329, temp: null, condition: '', code: null },
+    { name: 'Faisalabad', slug: 'faisalabad', provinceSlug: 'punjab', lat: 31.41554, lng: 73.08969, temp: null, condition: '', code: null },
+    { name: 'Rawalpindi', slug: 'rawalpindi', provinceSlug: 'punjab', lat: 33.59733, lng: 73.0479, temp: null, condition: '', code: null },
+    { name: 'Multan', slug: 'multan', provinceSlug: 'punjab', lat: 30.1978, lng: 71.4711, temp: null, condition: '', code: null },
   ],
   IN: [
-    { name: 'Mumbai', slug: 'mumbai', temp: 32, condition: 'Humid', icon: '🌤️', provinceSlug: 'maharashtra' },
-    { name: 'Delhi', slug: 'delhi', temp: 38, condition: 'Hot', icon: '☀️', provinceSlug: 'delhi' },
-    { name: 'Bangalore', slug: 'bangalore', temp: 28, condition: 'Pleasant', icon: '⛅', provinceSlug: 'karnataka' },
-    { name: 'Chennai', slug: 'chennai', temp: 34, condition: 'Humid', icon: '🌤️', provinceSlug: 'tamil-nadu' },
-    { name: 'Kolkata', slug: 'kolkata', temp: 35, condition: 'Warm', icon: '⛅', provinceSlug: 'west-bengal' },
-    { name: 'Hyderabad', slug: 'hyderabad', temp: 36, condition: 'Hot', icon: '☀️', provinceSlug: 'telangana' },
+    { name: 'Mumbai', slug: 'mumbai', provinceSlug: 'maharashtra', lat: 19.076, lng: 72.8777, temp: null, condition: '', code: null },
+    { name: 'Delhi', slug: 'delhi', provinceSlug: 'delhi', lat: 28.6139, lng: 77.209, temp: null, condition: '', code: null },
+    { name: 'Bangalore', slug: 'bangalore', provinceSlug: 'karnataka', lat: 12.9716, lng: 77.5946, temp: null, condition: '', code: null },
+    { name: 'Chennai', slug: 'chennai', provinceSlug: 'tamil-nadu', lat: 13.0827, lng: 80.2707, temp: null, condition: '', code: null },
+    { name: 'Kolkata', slug: 'kolkata', provinceSlug: 'west-bengal', lat: 22.5726, lng: 88.3639, temp: null, condition: '', code: null },
+    { name: 'Hyderabad', slug: 'hyderabad', provinceSlug: 'telangana', lat: 17.385, lng: 78.4867, temp: null, condition: '', code: null },
   ],
   US: [
-    { name: 'New York', slug: 'new-york', temp: 22, condition: 'Clear', icon: '☀️', provinceSlug: 'new-york' },
-    { name: 'Los Angeles', slug: 'los-angeles', temp: 26, condition: 'Sunny', icon: '☀️', provinceSlug: 'california' },
-    { name: 'Chicago', slug: 'chicago', temp: 18, condition: 'Cloudy', icon: '☁️', provinceSlug: 'illinois' },
-    { name: 'Houston', slug: 'houston', temp: 30, condition: 'Warm', icon: '🌤️', provinceSlug: 'texas' },
-    { name: 'Phoenix', slug: 'phoenix', temp: 38, condition: 'Hot', icon: '🔥', provinceSlug: 'arizona' },
-    { name: 'Philadelphia', slug: 'philadelphia', temp: 20, condition: 'Pleasant', icon: '⛅', provinceSlug: 'pennsylvania' },
+    { name: 'New York', slug: 'new-york', provinceSlug: 'new-york', lat: 40.7128, lng: -74.006, temp: null, condition: '', code: null },
+    { name: 'Los Angeles', slug: 'los-angeles', provinceSlug: 'california', lat: 34.0522, lng: -118.2437, temp: null, condition: '', code: null },
+    { name: 'Chicago', slug: 'chicago', provinceSlug: 'illinois', lat: 41.8781, lng: -87.6298, temp: null, condition: '', code: null },
+    { name: 'Houston', slug: 'houston', provinceSlug: 'texas', lat: 29.7604, lng: -95.3698, temp: null, condition: '', code: null },
+    { name: 'Phoenix', slug: 'phoenix', provinceSlug: 'arizona', lat: 33.4484, lng: -112.074, temp: null, condition: '', code: null },
+    { name: 'Philadelphia', slug: 'philadelphia', provinceSlug: 'pennsylvania', lat: 39.9526, lng: -75.1652, temp: null, condition: '', code: null },
   ],
 };
 
@@ -213,8 +221,8 @@ const LANDMARKS: Record<string, Landmark[]> = {
 };
 
 const ECONOMIES: Record<string, Economy> = {
-  PK: { gdp: '$376B', growth: '5.7%', inflation: '28.2%', unemployment: '6.2%', currencyRate: '1 USD = 278 PKR', exports: ['Textiles → USA, Europe, UAE', 'Rice → Middle East, Africa', 'Sports goods → Global', 'Surgical instruments → Germany, USA', 'Leather → Italy, UK'] },
-  IN: { gdp: '$3.73T', growth: '7.2%', inflation: '5.4%', unemployment: '4.8%', currencyRate: '1 USD = 83 INR', exports: ['IT Services → Global', 'Pharmaceuticals → USA, Africa', 'Gems & Jewellery → USA, UAE', 'Engineering goods → USA, Europe'] },
+  PK: { gdp: '$376B', growth: '5.7%', inflation: '28.2%', unemployment: '6.2%', currencyRate: `1 USD = ${USD_PKR_BAKED.rate} PKR (snapshot ${USD_PKR_BAKED.asOf})`, exports: ['Textiles → USA, Europe, UAE', 'Rice → Middle East, Africa', 'Sports goods → Global', 'Surgical instruments → Germany, USA', 'Leather → Italy, UK'] },
+  IN: { gdp: '$3.73T', growth: '7.2%', inflation: '5.4%', unemployment: '4.8%', currencyRate: 'Live rate loads in your browser', exports: ['IT Services → Global', 'Pharmaceuticals → USA, Africa', 'Gems & Jewellery → USA, UAE', 'Engineering goods → USA, Europe'] },
   US: { gdp: '$25.5T', growth: '2.1%', inflation: '3.2%', unemployment: '3.8%', currencyRate: 'Base Currency (USD)', exports: ['Technology → Global', 'Aircraft → Global', 'Pharmaceuticals → Global', 'Financial services → Global'] },
 };
 
@@ -264,93 +272,93 @@ const HOLIDAYS: Record<string, Holiday[]> = {
 
 const NEIGHBORS: Record<string, Neighbor[]> = {
   PK: [
-    { name: 'India', slug: 'india', flag: '🇮🇳', border: '3,323 km' },
-    { name: 'Afghanistan', slug: 'afghanistan', flag: '🇦🇫', border: '2,670 km' },
-    { name: 'Iran', slug: 'iran', flag: '🇮🇷', border: '909 km' },
-    { name: 'China', slug: 'china', flag: '🇨🇳', border: '599 km' },
+    { name: 'India', slug: 'india', border: '3,323 km' },
+    { name: 'Afghanistan', slug: 'afghanistan', border: '2,670 km' },
+    { name: 'Iran', slug: 'iran', border: '909 km' },
+    { name: 'China', slug: 'china', border: '599 km' },
   ],
   IN: [
-    { name: 'China', slug: 'china', flag: '🇨🇳', border: '3,488 km' },
-    { name: 'Bangladesh', slug: 'bangladesh', flag: '🇧🇩', border: '4,096 km' },
-    { name: 'Pakistan', slug: 'pakistan', flag: '🇵🇰', border: '3,323 km' },
-    { name: 'Nepal', slug: 'nepal', flag: '🇳🇵', border: '1,751 km' },
+    { name: 'China', slug: 'china', border: '3,488 km' },
+    { name: 'Bangladesh', slug: 'bangladesh', border: '4,096 km' },
+    { name: 'Pakistan', slug: 'pakistan', border: '3,323 km' },
+    { name: 'Nepal', slug: 'nepal', border: '1,751 km' },
   ],
   US: [
-    { name: 'Canada', slug: 'canada', flag: '🇨🇦', border: '8,891 km' },
-    { name: 'Mexico', slug: 'mexico', flag: '🇲🇽', border: '3,155 km' },
+    { name: 'Canada', slug: 'canada', border: '8,891 km' },
+    { name: 'Mexico', slug: 'mexico', border: '3,155 km' },
   ],
 };
 
+// Market rates start from a DATED snapshot and refresh live in the
+// browser (gold-api XAU/XAG spot + ExchangeRate-API open endpoint,
+// the same feeds as the Pakistan gold/silver/USD hub pages; petrol
+// and diesel are the OGRA-notified prices from pakistan-hubs.ts).
+// The old table was undated invention (gold PKR 21,500/g, petrol
+// PKR 248, USD/PKR 278.50 while the converter showed 276.68).
+// Snapshot figures below are the 20 Dec 2026 hub-page values:
+// gold PKR 379,505/tola, silver PKR 4,452/tola, USD/PKR 276.68.
 const RATES: Record<string, RateItem[]> = {
   PK: [
-    { label: 'Gold 24K (per gram)', value: 'PKR 21,500', change: '+0.4%', up: true },
-    { label: 'Gold 22K (per gram)', value: 'PKR 19,700', change: '+0.3%', up: true },
-    { label: 'Silver (per gram)', value: 'PKR 240', change: '-0.1%', up: false },
-    { label: 'USD/PKR', value: '278.50', change: '+0.2%', up: true },
-    { label: 'EUR/PKR', value: '301.20', change: '+0.1%', up: true },
-    { label: 'GBP/PKR', value: '351.80', change: '-0.3%', up: false },
-    { label: 'SAR/PKR', value: '74.20', change: '0.0%', up: true },
-    { label: 'AED/PKR', value: '75.80', change: '+0.1%', up: true },
-    { label: 'Petrol (per litre)', value: 'PKR 248', change: '0.0%', up: true },
-    { label: 'Diesel (per litre)', value: 'PKR 255', change: '0.0%', up: true },
+    { label: 'Gold 24K (per gram)', value: 'PKR 32,538', note: `Snapshot ${USD_PKR_BAKED.asOf}` },
+    { label: 'Gold 22K (per gram)', value: 'PKR 29,827', note: `Snapshot ${USD_PKR_BAKED.asOf}` },
+    { label: 'Silver (per gram)', value: 'PKR 382', note: `Snapshot ${USD_PKR_BAKED.asOf}` },
+    { label: 'USD/PKR', value: String(USD_PKR_BAKED.rate), note: `Snapshot ${USD_PKR_BAKED.asOf}` },
+    { label: 'Petrol (per litre)', value: `PKR ${PETROL_BAKED.prices[0].perLitre}`, note: `OGRA notified, ${PETROL_BAKED.effectiveFrom}` },
+    { label: 'Diesel (per litre)', value: `PKR ${PETROL_BAKED.prices[1].perLitre}`, note: `OGRA notified, ${PETROL_BAKED.effectiveFrom}` },
   ],
   IN: [
-    { label: 'Gold 24K (per gram)', value: '₹6,200', change: '+0.3%', up: true },
-    { label: 'USD/INR', value: '83.20', change: '-0.1%', up: false },
-    { label: 'EUR/INR', value: '90.10', change: '+0.2%', up: true },
-    { label: 'Petrol (per litre)', value: '₹96', change: '0.0%', up: true },
+    { label: 'Gold 24K (per gram)', value: 'Loading live rate', note: 'gold-api spot, in your browser' },
+    { label: 'USD/INR', value: 'Loading live rate', note: 'ExchangeRate-API, in your browser' },
   ],
   US: [
-    { label: 'Gold 24K (per troy oz)', value: '$2,350', change: '+0.5%', up: true },
-    { label: 'Silver (per troy oz)', value: '$29.40', change: '+0.3%', up: true },
-    { label: 'Oil WTI (per barrel)', value: '$82.30', change: '-0.8%', up: false },
-    { label: 'Gas (per gallon)', value: '$3.45', change: '+0.2%', up: true },
+    { label: 'Gold 24K (per troy oz)', value: 'Loading live rate', note: 'gold-api spot, in your browser' },
+    { label: 'Silver (per troy oz)', value: 'Loading live rate', note: 'gold-api spot, in your browser' },
   ],
 };
 
 const RESOURCES: Record<string, Resource[]> = {
   PK: [
-    { name: 'Natural Gas', icon: '🔥', description: 'Top 20 global reserves. Provides significant domestic energy supply.', rank: 'World top 20' },
-    { name: 'Coal', icon: '⚫', description: 'Thar Coal Field, one of the largest lignite reserves in the world.', rank: '2nd largest in Asia' },
-    { name: 'Copper & Gold', icon: '🟡', description: 'Reko Diq in Balochistan, one of the largest undeveloped copper-gold deposits on earth.', rank: 'World top 5 deposit' },
-    { name: 'Gemstones', icon: '💎', description: 'Emeralds, rubies, topaz, and tourmaline from the mountains of KPK and Gilgit-Baltistan.', rank: 'Globally renowned' },
-    { name: 'Salt', icon: '🪨', description: 'Khewra Salt Mine, world\'s second largest and oldest salt mine, mined since the 1200s.', rank: 'World 2nd largest mine' },
-    { name: 'Water', icon: '🌊', description: 'Indus River system, one of the great river systems of the world, feeding Pakistan\'s agriculture.', rank: 'Top 10 river systems' },
+    { name: 'Natural Gas', description: 'Top 20 global reserves. Provides significant domestic energy supply.', rank: 'World top 20' },
+    { name: 'Coal', description: 'Thar Coal Field, one of the largest lignite reserves in the world.', rank: '2nd largest in Asia' },
+    { name: 'Copper & Gold', description: 'Reko Diq in Balochistan, one of the largest undeveloped copper-gold deposits on earth.', rank: 'World top 5 deposit' },
+    { name: 'Gemstones', description: 'Emeralds, rubies, topaz, and tourmaline from the mountains of KPK and Gilgit-Baltistan.', rank: 'Globally renowned' },
+    { name: 'Salt', description: 'Khewra Salt Mine, world\'s second largest and oldest salt mine, mined since the 1200s.', rank: 'World 2nd largest mine' },
+    { name: 'Water', description: 'Indus River system, one of the great river systems of the world, feeding Pakistan\'s agriculture.', rank: 'Top 10 river systems' },
   ],
   IN: [
-    { name: 'Coal', icon: '⚫', description: 'Fourth largest coal reserves in the world.', rank: 'World 4th' },
-    { name: 'Iron Ore', icon: '🪨', description: 'Major iron ore deposits in Jharkhand and Odisha.', rank: 'World top 5' },
-    { name: 'IT & Software', icon: '💻', description: 'Bangalore is the world\'s second largest tech hub after Silicon Valley.', rank: 'World 2nd tech hub' },
-    { name: 'Diamonds', icon: '💎', description: 'Historic diamond mining, Golconda diamonds were world-famous.', rank: 'Historically significant' },
+    { name: 'Coal', description: 'Fourth largest coal reserves in the world.', rank: 'World 4th' },
+    { name: 'Iron Ore', description: 'Major iron ore deposits in Jharkhand and Odisha.', rank: 'World top 5' },
+    { name: 'IT & Software', description: 'Bangalore is the world\'s second largest tech hub after Silicon Valley.', rank: 'World 2nd tech hub' },
+    { name: 'Diamonds', description: 'Historic diamond mining, Golconda diamonds were world-famous.', rank: 'Historically significant' },
   ],
   US: [
-    { name: 'Oil & Gas', icon: '🛢️', description: "World's largest oil producer since 2018 through the shale revolution.", rank: 'World #1 producer' },
-    { name: 'Coal', icon: '⚫', description: 'Second largest coal reserves globally.', rank: 'World 2nd largest' },
-    { name: 'Agriculture', icon: '🌾', description: "World's largest agricultural exporter, wheat, corn, soybeans, cotton.", rank: 'World #1 exporter' },
-    { name: 'Technology', icon: '💻', description: 'Silicon Valley drives global technology innovation and venture capital.', rank: 'World leader' },
+    { name: 'Oil & Gas', description: "World's largest oil producer since 2018 through the shale revolution.", rank: 'World #1 producer' },
+    { name: 'Coal', description: 'Second largest coal reserves globally.', rank: 'World 2nd largest' },
+    { name: 'Agriculture', description: "World's largest agricultural exporter, wheat, corn, soybeans, cotton.", rank: 'World #1 exporter' },
+    { name: 'Technology', description: 'Silicon Valley drives global technology innovation and venture capital.', rank: 'World leader' },
   ],
 };
 
 const FOODS: Record<string, FoodItem[]> = {
   PK: [
-    { name: 'Biryani', emoji: '🍛', description: 'The national obsession, fragrant basmati, tender meat, and spices layered to perfection.', origin: 'Mughal era' },
-    { name: 'Nihari', emoji: '🥘', description: 'Slow-cooked beef shank simmered overnight. A Lahori Sunday morning ritual.', origin: 'Old Delhi, adopted by Lahore' },
-    { name: 'Chapli Kebab', emoji: '🥩', description: "Peshawar's gift to the world, flat spiced minced meat patty grilled over open flame.", origin: 'Peshawar, KPK' },
-    { name: 'Halwa Puri', emoji: '🫓', description: 'Fried bread with sweet semolina halwa and spiced chana, the classic Pakistani breakfast.', origin: 'Punjab' },
-    { name: 'Karahi', emoji: '🍲', description: "Pakistan's most loved dish, chicken or mutton cooked fast in a wok with tomatoes and ginger.", origin: 'Nationwide' },
-    { name: 'Lassi', emoji: '🥛', description: 'Punjab in a glass. Thick churned yoghurt, sweet or salted, served chilled.', origin: 'Punjab' },
+    { name: 'Biryani', description: 'The national obsession, fragrant basmati, tender meat, and spices layered to perfection.', origin: 'Mughal era' },
+    { name: 'Nihari', description: 'Slow-cooked beef shank simmered overnight. A Lahori Sunday morning ritual.', origin: 'Old Delhi, adopted by Lahore' },
+    { name: 'Chapli Kebab', description: "Peshawar's gift to the world, flat spiced minced meat patty grilled over open flame.", origin: 'Peshawar, KPK' },
+    { name: 'Halwa Puri', description: 'Fried bread with sweet semolina halwa and spiced chana, the classic Pakistani breakfast.', origin: 'Punjab' },
+    { name: 'Karahi', description: "Pakistan's most loved dish, chicken or mutton cooked fast in a wok with tomatoes and ginger.", origin: 'Nationwide' },
+    { name: 'Lassi', description: 'Punjab in a glass. Thick churned yoghurt, sweet or salted, served chilled.', origin: 'Punjab' },
   ],
   IN: [
-    { name: 'Butter Chicken', emoji: '🍛', description: 'Tender chicken in a rich tomato-cream sauce. Born in Delhi, loved everywhere.', origin: 'Delhi' },
-    { name: 'Masala Dosa', emoji: '🫓', description: "Crispy fermented rice crepe filled with spiced potato. South India's favourite.", origin: 'Karnataka' },
-    { name: 'Biryani', emoji: '🍚', description: 'Every region has its own version, Hyderabadi, Lucknowi, Kolkata. All magnificent.', origin: 'Mughal era' },
-    { name: 'Samosa', emoji: '🥟', description: 'Deep fried pastry filled with spiced potatoes and peas. Street food perfection.', origin: 'North India' },
+    { name: 'Butter Chicken', description: 'Tender chicken in a rich tomato-cream sauce. Born in Delhi, loved everywhere.', origin: 'Delhi' },
+    { name: 'Masala Dosa', description: "Crispy fermented rice crepe filled with spiced potato. South India's favourite.", origin: 'Karnataka' },
+    { name: 'Biryani', description: 'Every region has its own version, Hyderabadi, Lucknowi, Kolkata. All magnificent.', origin: 'Mughal era' },
+    { name: 'Samosa', description: 'Deep fried pastry filled with spiced potatoes and peas. Street food perfection.', origin: 'North India' },
   ],
   US: [
-    { name: 'Hamburger', emoji: '🍔', description: "America's most iconic food export, beef patty in a bun, now eaten on every continent.", origin: 'German-American' },
-    { name: 'BBQ Ribs', emoji: '🍖', description: 'Slow-smoked pork or beef ribs with regional sauces from Texas to Tennessee.', origin: 'Southern USA' },
-    { name: 'Apple Pie', emoji: '🥧', description: 'As American as it gets, a cultural symbol as much as a dessert.', origin: 'Colonial America' },
-    { name: 'Clam Chowder', emoji: '🍲', description: 'Creamy soup of clams, potatoes, and onions. A New England institution.', origin: 'New England' },
+    { name: 'Hamburger', description: "America's most iconic food export, beef patty in a bun, now eaten on every continent.", origin: 'German-American' },
+    { name: 'BBQ Ribs', description: 'Slow-smoked pork or beef ribs with regional sauces from Texas to Tennessee.', origin: 'Southern USA' },
+    { name: 'Apple Pie', description: 'As American as it gets, a cultural symbol as much as a dessert.', origin: 'Colonial America' },
+    { name: 'Clam Chowder', description: 'Creamy soup of clams, potatoes, and onions. A New England institution.', origin: 'New England' },
   ],
 };
 
@@ -630,6 +638,52 @@ function formatNumber(n: number): string {
 
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } };
 
+// ─── Live weather / rates helpers ────────────────────────────────────────────
+// WMO weather codes (Open-Meteo) to a plain condition label and a
+// lucide icon. No emoji labels anywhere on this page.
+function weatherCondition(code: number | null): string {
+  if (code === null) return '';
+  if (code === 0) return 'Clear';
+  if (code === 1) return 'Mainly clear';
+  if (code === 2) return 'Partly cloudy';
+  if (code === 3) return 'Overcast';
+  if (code === 45 || code === 48) return 'Fog';
+  if (code >= 51 && code <= 55) return 'Drizzle';
+  if (code === 56 || code === 57) return 'Freezing drizzle';
+  if (code >= 61 && code <= 65) return 'Rain';
+  if (code === 66 || code === 67) return 'Freezing rain';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'Snow';
+  if (code >= 80 && code <= 82) return 'Rain showers';
+  if (code >= 95) return 'Thunderstorm';
+  return 'Changeable';
+}
+
+function WeatherIcon({ code, color }: { code: number | null; color: string }) {
+  const cls = 'w-8 h-8 mx-auto mb-2';
+  const style = { color };
+  if (code === 0 || code === 1) return <Sun className={cls} style={style} aria-hidden="true" />;
+  if (code === 2) return <CloudSun className={cls} style={style} aria-hidden="true" />;
+  if (code === 45 || code === 48) return <CloudFog className={cls} style={style} aria-hidden="true" />;
+  if (code !== null && code >= 95) return <CloudLightning className={cls} style={style} aria-hidden="true" />;
+  if (code !== null && ((code >= 71 && code <= 77) || code === 85 || code === 86))
+    return <CloudSnow className={cls} style={style} aria-hidden="true" />;
+  if (code !== null && code >= 51) return <CloudRain className={cls} style={style} aria-hidden="true" />;
+  return <Cloud className={cls} style={style} aria-hidden="true" />;
+}
+
+async function jget(url: string): Promise<any | null> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+const fmtRate = (n: number, digits = 0) =>
+  n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
 // ─── Section Header ───────────────────────────────────────────────────────────
 
 function SectionHeader({ icon: Icon, title, accent }: { icon: any; title: string; accent: string }) {
@@ -711,44 +765,122 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
     let cancelled = false;
     setMajorCitiesLoading(true);
 
-    (async () => {
-      try {
-        const supabase = getSupabase();
-        const { data, error } = await supabase
-          .from('cities')
-          .select('name, city_slug:slug, province_slug, population, primary_color, famous_for:tagline')
-          .eq('country_slug', countrySlug)
-          .order('population', { ascending: false })
-          .limit(6);
-
-        if (!cancelled) {
-          if (error) {
-            console.warn(`Major cities query error for ${countrySlug}:`, error.message);
-            setMajorCities([]);
-          } else {
-            // F3 — canonical override: a stale live `cities` row must
-            // not outrank the census figure on the country page. Rows
-            // carry their own province_slug, so the legacy Islamabad
-            // spelling ('islamabad') resolves via the census alias to
-            // the same figure as the canonical URL spelling.
-            setMajorCities(((data || []) as SupabaseCity[]).map((row) => ({
-              ...row,
-              population: censusPopulationOr(`${countrySlug}/${row.province_slug}/${row.city_slug}`, row.population),
-            })));
-          }
-        }
-      } catch (err: any) {
-        if (!cancelled) {
-          console.error('Major cities fetch failed:', err?.message);
-          setMajorCities([]);
-        }
-      } finally {
-        if (!cancelled) setMajorCitiesLoading(false);
-      }
-    })();
+    // Snapshot cities (static conversion): same rows the live query
+    // returned, baked at build from the 20 Dec 2026 export.
+    const data = SNAPSHOT_CITIES
+      .filter((r) => r.country_slug === countrySlug)
+      .sort((a, b) => Number(b.population ?? 0) - Number(a.population ?? 0))
+      .slice(0, 6)
+      .map((r) => ({
+        name: r.name as string,
+        city_slug: r.slug as string,
+        province_slug: r.province_slug as string,
+        population: r.population as number,
+        primary_color: r.primary_color as string,
+        famous_for: r.tagline as string,
+      }));
+    if (!cancelled) {
+      setMajorCities(data.map((row) => ({
+        ...row,
+        population: censusPopulationOr(`${countrySlug}/${row.province_slug}/${row.city_slug}`, row.population),
+      })));
+      setMajorCitiesLoading(false);
+    }
 
     return () => { cancelled = true; };
   }, [params]);
+
+  // Live weather + market rates (20 Dec 2026 visual check fix).
+  // Weather: Open-Meteo current conditions for the six major
+  // cities, replacing the empty baked cards on load. Rates:
+  // gold-api XAU/XAG spot and the ExchangeRate-API open USD rates,
+  // the same keyless feeds as the Pakistan hub pages, replacing
+  // the dated snapshot. A failed feed leaves the dated snapshot
+  // (Pakistan) or the loading label (India/USA) in place and the
+  // section source line says which state is on screen.
+  const [weatherState, setWeatherState] = useState<'loading' | 'live' | 'failed'>('loading');
+  const [ratesLive, setRatesLive] = useState(false);
+  const [fxLive, setFxLive] = useState<number | null>(null);
+  const countryCode = country?.code;
+  useEffect(() => {
+    if (!countryCode) return;
+    const base = MAJOR_CITIES[countryCode] || [];
+    if (!base.length) return;
+    let cancelled = false;
+    setWeatherState('loading');
+    const lats = base.map((c) => c.lat).join(',');
+    const lngs = base.map((c) => c.lng).join(',');
+    jget(
+      `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=temperature_2m,weather_code&timezone=auto`,
+    ).then((d) => {
+      if (cancelled) return;
+      const rows = Array.isArray(d) ? d : d ? [d] : [];
+      const next = base.map((c, i) => {
+        const cur = rows[i]?.current;
+        const temp = typeof cur?.temperature_2m === 'number' ? Math.round(cur.temperature_2m) : null;
+        const code = typeof cur?.weather_code === 'number' ? cur.weather_code : null;
+        return { ...c, temp, code, condition: weatherCondition(code) };
+      });
+      if (next.some((c) => c.temp !== null)) {
+        setCities(next);
+        setWeatherState('live');
+      } else {
+        setWeatherState('failed');
+      }
+    });
+    return () => { cancelled = true; };
+  }, [countryCode]);
+
+  useEffect(() => {
+    if (!countryCode) return;
+    let cancelled = false;
+    (async () => {
+      const [fx, xau, xag] = await Promise.all([
+        jget('https://open.er-api.com/v6/latest/USD'),
+        jget('https://api.gold-api.com/price/XAU'),
+        jget('https://api.gold-api.com/price/XAG'),
+      ]);
+      if (cancelled) return;
+      const ratesUsd = fx?.rates as Record<string, number> | undefined;
+      const goldUsd = typeof xau?.price === 'number' ? xau.price : null;
+      const silverUsd = typeof xag?.price === 'number' ? xag.price : null;
+      const liveNote = 'Live, refreshed in your browser';
+      const items: RateItem[] = [];
+      if (countryCode === 'PK' && ratesUsd?.PKR) {
+        const pkr = ratesUsd.PKR;
+        setFxLive(pkr);
+        if (goldUsd) {
+          const perGram = (goldUsd / 31.1035) * pkr;
+          items.push({ label: 'Gold 24K (per gram)', value: `PKR ${fmtRate(perGram)}`, note: liveNote });
+          items.push({ label: 'Gold 22K (per gram)', value: `PKR ${fmtRate(perGram * (22 / 24))}`, note: liveNote });
+        }
+        if (silverUsd) {
+          items.push({ label: 'Silver (per gram)', value: `PKR ${fmtRate((silverUsd / 31.1035) * pkr)}`, note: liveNote });
+        }
+        items.push({ label: 'USD/PKR', value: fmtRate(pkr, 2), note: liveNote });
+        for (const [label, code] of [['EUR/PKR', 'EUR'], ['GBP/PKR', 'GBP'], ['SAR/PKR', 'SAR'], ['AED/PKR', 'AED']] as const) {
+          if (ratesUsd[code]) items.push({ label, value: fmtRate(pkr / ratesUsd[code], 2), note: liveNote });
+        }
+        items.push({ label: 'Petrol (per litre)', value: `PKR ${PETROL_BAKED.prices[0].perLitre}`, note: `OGRA notified, ${PETROL_BAKED.effectiveFrom}` });
+        items.push({ label: 'Diesel (per litre)', value: `PKR ${PETROL_BAKED.prices[1].perLitre}`, note: `OGRA notified, ${PETROL_BAKED.effectiveFrom}` });
+      } else if (countryCode === 'IN' && ratesUsd?.INR) {
+        const inr = ratesUsd.INR;
+        setFxLive(inr);
+        if (goldUsd) items.push({ label: 'Gold 24K (per gram)', value: `₹${fmtRate((goldUsd / 31.1035) * inr)}`, note: liveNote });
+        if (silverUsd) items.push({ label: 'Silver (per gram)', value: `₹${fmtRate((silverUsd / 31.1035) * inr)}`, note: liveNote });
+        items.push({ label: 'USD/INR', value: fmtRate(inr, 2), note: liveNote });
+        if (ratesUsd.EUR) items.push({ label: 'EUR/INR', value: fmtRate(inr / ratesUsd.EUR, 2), note: liveNote });
+      } else if (countryCode === 'US') {
+        if (goldUsd) items.push({ label: 'Gold 24K (per troy oz)', value: `$${fmtRate(goldUsd)}`, note: liveNote });
+        if (silverUsd) items.push({ label: 'Silver (per troy oz)', value: `$${fmtRate(silverUsd, 2)}`, note: liveNote });
+      }
+      if (items.length) {
+        setRates(items);
+        setRatesLive(true);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [countryCode]);
 
   // Live multi-faith calendar dates (owner review 3 Nov 2026). The old
   // cards hard-coded "24 Dhul Hijjah 1446" and "23 June 2026", which went
@@ -761,21 +893,21 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
   // card is omitted instead of showing a fixed or wrong date, and the
   // hard-coded festival/event claims that went with the old cards are
   // gone. Nothing here is a stored date.
-  const [faithDates, setFaithDates] = useState<{ faith: string; icon: string; date: string }[]>([]);
+  const [faithDates, setFaithDates] = useState<{ faith: string; date: string }[]>([]);
   useEffect(() => {
     const now = new Date();
-    const out: { faith: string; icon: string; date: string }[] = [];
-    const add = (faith: string, icon: string, locale: string, calendar: string) => {
+    const out: { faith: string; date: string }[] = [];
+    const add = (faith: string, locale: string, calendar: string) => {
       try {
         const fmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' });
         if (fmt.resolvedOptions().calendar !== calendar) return;
-        out.push({ faith, icon, date: fmt.format(now) });
+        out.push({ faith, date: fmt.format(now) });
       } catch { /* calendar unsupported in this runtime */ }
     };
-    add('Islamic (Hijri)', '☪️', 'en-u-ca-islamic', 'islamic');
-    add('Christian (Gregorian)', '✝️', 'en-GB', 'gregory');
-    add('Hindu (Panchang)', '🕉️', 'en-u-ca-hindu', 'hindu');
-    add('Jewish (Hebrew)', '✡️', 'en-u-ca-hebrew', 'hebrew');
+    add('Islamic (Hijri)', 'en-u-ca-islamic', 'islamic');
+    add('Christian (Gregorian)', 'en-GB', 'gregory');
+    add('Hindu (Panchang)', 'en-u-ca-hindu', 'hindu');
+    add('Jewish (Hebrew)', 'en-u-ca-hebrew', 'hebrew');
     setFaithDates(out);
   }, []);
 
@@ -825,7 +957,7 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#0a0f1e' }}>
         <div className="text-center px-6">
-          <div className="text-6xl mb-4">🌍</div>
+          <Globe className="w-14 h-14 mx-auto mb-4 text-cyan-400" aria-hidden="true" />
           <p className="text-cyan-400 text-sm font-semibold uppercase tracking-wide mb-2">Country Guide</p>
           <h1 className="text-white text-3xl md:text-4xl font-bold mb-3">{name}</h1>
           <p className="text-white/60 max-w-md mx-auto mb-6">
@@ -920,16 +1052,10 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
   return (
     <div className="min-h-screen" style={{ backgroundColor: bg }}>
 
-      {/* Aurora background orbs + Flag symbols */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <motion.div className="absolute top-20 right-1/4 w-96 h-96 rounded-full filter blur-3xl opacity-10"
-          style={{ backgroundColor: accent }}
-          animate={{ y: [0, -40, 0] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
-        <motion.div className="absolute bottom-40 left-1/4 w-72 h-72 rounded-full filter blur-3xl opacity-5"
-          style={{ backgroundColor: accent }}
-          animate={{ y: [0, 40, 0] }} transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 5 }} />
-        <FlagSymbolBackground countrySlug={params?.country as string ?? 'pakistan'} />
-      </div>
+      {/* Plain ground only: the aurora orbs and flag-symbol
+          watermark layer sat over/near the hero photo and behind
+          the fact cards (20 Dec 2026 visual check), so both are
+          removed from the country page. */}
 
       {/* Breadcrumb */}
       <div className="relative z-10 px-4 pt-4 pb-2 max-w-6xl mx-auto">
@@ -940,13 +1066,17 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
         </div>
       </div>
       {/* Hero */}
-      <div className="relative z-10 h-72 md:h-96 overflow-hidden">
-        <img src={country.heroImage} alt={country.name} fetchPriority="high" className="w-full h-full object-cover" />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${bg} 30%, transparent 70%)` }} />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${accent}22, transparent 60%)` }} />
+      <div className="relative z-10 h-80 md:h-[26rem] overflow-hidden">
+        {/* object-position measured on the Badshahi Mosque hero
+            (1280x847): domes and minaret tops sit in the top fifth,
+            the courtyard fills the bottom two fifths, so the frame
+            anchors high instead of centre-cropping the domes. */}
+        <img src={country.heroImage} alt={country.name} fetchPriority="high" className="w-full h-full object-cover" style={{ objectPosition: '50% 18%' }} />
+        <div className="absolute inset-x-0 bottom-0 h-2/5" style={{ background: `linear-gradient(to top, ${bg} 8%, transparent)` }} />
         <div className="absolute bottom-6 left-6 md:left-8">
           <div className="flex items-center gap-4">
-            <span className="text-7xl">{country.flag}</span>
+            <img src={`/images/flags/${country.code.toLowerCase()}.png`} alt={`Flag of ${country.name}`}
+              className="h-14 md:h-16 w-auto rounded-md border border-white/25 shadow-lg" />
             <div>
               <h1 className="text-4xl md:text-5xl font-black" style={{ color: accent }}>{country.name}</h1>
               <p className="text-gray-300 text-base mt-1">{country.tagline}</p>
@@ -972,19 +1102,19 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             {[
-              { label: popFigure ? `Population · World Bank ${popFigure.year}` : 'Population', value: formatNumber(popFigure?.value ?? country.population), icon: '👥' },
-              { label: 'Area', value: `${formatNumber(country.area)} km²`, icon: '🗺️' },
-              { label: 'Capital', value: country.capital, icon: '🏛️' },
-              { label: 'Currency', value: country.currency.split('(')[0].trim(), icon: '💵' },
-              { label: 'Languages', value: country.languages.slice(0, 2).join(', '), icon: '🗣️' },
-              { label: 'Major Faith', value: `${country.majorFaith} ${country.majorFaithPct}%`, icon: '🕌' },
-              { label: 'Timezone', value: country.timezone, icon: '🕐' },
-              { label: 'Independence', value: country.independence, icon: '📅' },
-              { label: 'Government', value: country.government, icon: '👑' },
-              { label: 'Climate', value: country.climate, icon: '🌡️' },
+              { label: popFigure ? `Population · World Bank ${popFigure.year}` : 'Population', value: formatNumber(popFigure?.value ?? country.population), Icon: Users },
+              { label: 'Area', value: `${formatNumber(country.area)} km²`, Icon: MapIcon },
+              { label: 'Capital', value: country.capital, Icon: Building2 },
+              { label: 'Currency', value: country.currency.split('(')[0].trim(), Icon: Banknote },
+              { label: 'Languages', value: country.languages.slice(0, 2).join(', '), Icon: Languages },
+              { label: 'Major Faith', value: `${country.majorFaith} ${country.majorFaithPct}%`, Icon: BookOpen },
+              { label: 'Timezone', value: country.timezone, Icon: Clock },
+              { label: 'Independence', value: country.independence, Icon: CalendarDays },
+              { label: 'Government', value: country.government, Icon: Landmark },
+              { label: 'Climate', value: country.climate, Icon: Thermometer },
             ].map(item => (
               <div key={item.label} className="rounded-xl p-4 border" style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
-                <div className="text-lg mb-1">{item.icon}</div>
+                <item.Icon className="w-5 h-5 mb-2" style={{ color: accent }} aria-hidden="true" />
                 <div className="text-gray-500 text-xs mb-1">{item.label}</div>
                 <div className="text-white text-sm font-semibold leading-tight">{item.value}</div>
               </div>
@@ -1019,7 +1149,7 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                         <img loading="lazy" decoding="async" src={photo} alt={city.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       </div>
                     ) : (
-                      <div className="text-2xl pt-4 mb-1">🏙️</div>
+                      <Building2 className="w-8 h-8 mx-auto pt-4 mb-1 box-content" style={{ color: accent }} aria-hidden="true" />
                     )}
                     <div className="p-3">
                       <div className="text-white font-semibold text-sm">{city.name}</div>
@@ -1050,7 +1180,11 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
               <div className="flex flex-wrap items-center justify-between gap-6">
                 <div className="text-center">
                   <div className="text-gray-500 text-xs mb-1">Currency</div>
-                  <div className="text-white font-bold text-sm">{economy.currencyRate}</div>
+                  <div className="text-white font-bold text-sm">
+                    {fxLive !== null && country.code !== 'US'
+                      ? `1 USD = ${fxLive.toFixed(2)} ${country.code === 'PK' ? 'PKR' : 'INR'} · live`
+                      : economy.currencyRate}
+                  </div>
                 </div>
                 {/* World Bank figures only — the old strip also carried a
                     hard-coded "Next Prayer (Capital): Maghrib 6:45 PM",
@@ -1084,13 +1218,24 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                 href={`/${country.slug}/${city.provinceSlug}/${city.slug}/weather`}
                 className="group rounded-2xl p-4 border text-center hover:border-opacity-60 transition-all"
                 style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
-                <div className="text-3xl mb-2">{city.icon}</div>
+                <WeatherIcon code={city.code} color={accent} />
                 <div className="text-white font-semibold text-sm">{city.name}</div>
-                <div className="font-bold text-xl mt-1" style={{ color: accent }}>{city.temp}°C</div>
-                <div className="text-gray-500 text-xs mt-1">{city.condition}</div>
+                <div className="font-bold text-xl mt-1" style={{ color: accent }}>
+                  {city.temp !== null ? `${city.temp}°C` : '—'}
+                </div>
+                <div className="text-gray-500 text-xs mt-1">
+                  {city.condition || (weatherState === 'failed' ? 'Live feed did not load' : 'Loading live weather')}
+                </div>
               </Link>
             ))}
           </div>
+          <p className="text-gray-600 text-xs mt-3">
+            {weatherState === 'live'
+              ? 'Live current conditions from Open-Meteo, refreshed in your browser. Tap a city for its full forecast.'
+              : weatherState === 'failed'
+                ? 'The live Open-Meteo feed did not load, so no temperature is shown rather than a stale one. Tap a city for its weather page.'
+                : 'Loading live conditions from Open-Meteo.'}
+          </p>
           <p className="text-gray-500 text-sm leading-relaxed mt-5">
             {generateCitiesWeatherAfter(country.name)}
           </p>
@@ -1127,9 +1272,8 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
             <div className="md:col-span-2 grid grid-cols-2 gap-3">
               {faithDates.length > 0 ? faithDates.map(f => (
                 <div key={f.faith} className="rounded-xl p-4 border" style={{ backgroundColor: cardBg, borderColor: `${accent}25` }}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xl">{f.icon}</span>
-                    <span className="text-gray-400 text-xs">{f.faith}</span>
+                  <div className="mb-2">
+                    <span className="text-gray-400 text-xs font-semibold uppercase tracking-wide">{f.faith}</span>
                   </div>
                   <div className="text-white text-sm font-medium">{f.date}</div>
                   <div className="text-gray-500 text-xs mt-1">Today, computed live</div>
@@ -1160,26 +1304,29 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
         <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} id="rates">
           <SectionHeader icon={Coins} title={`${country.name} Market Rates Today`} accent={accent} />
           <p className="text-gray-400 text-sm leading-relaxed mb-5">
-            Gold, silver, currency exchange rates, and fuel prices for {country.name} as of today.
+            Gold, silver, currency exchange rates, and fuel prices for {country.name}.
             These figures are the most searched daily reference points for traders, travellers,
-            businesses, and households across the country. For a full 30-day history and trend
-            charts, visit the dedicated Rates page.
+            businesses, and households across the country. They refresh live in your browser
+            from the gold-api spot and the ExchangeRate-API open endpoint
+            {country.code === 'PK' ? ', with petrol and diesel at the OGRA-notified prices' : ''};
+            until the live feed lands, each card carries its snapshot date. For a full 30-day
+            history and trend charts, visit the dedicated Rates page.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-4">
             {rates.map(r => (
-              <div key={r.label} className="rounded-xl p-4 border flex items-center justify-between"
+              <div key={r.label} className="rounded-xl p-4 border"
                 style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
-                <div>
-                  <div className="text-gray-400 text-xs">{r.label}</div>
-                  <div className="text-white font-bold text-sm mt-0.5">{r.value}</div>
-                </div>
-                <div className={`flex items-center gap-1 text-xs font-semibold ${r.up ? 'text-emerald-400' : 'text-red-400'}`}>
-                  {r.up ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                  {r.change}
-                </div>
+                <div className="text-gray-400 text-xs">{r.label}</div>
+                <div className="text-white font-bold text-sm mt-0.5">{r.value}</div>
+                <div className="text-gray-600 text-[11px] mt-1">{r.note}</div>
               </div>
             ))}
           </div>
+          <p className="text-gray-600 text-xs mb-3">
+            {ratesLive
+              ? 'Live figures: gold-api XAU/XAG spot and ExchangeRate-API open endpoint, refreshed in your browser.'
+              : `Snapshot figures dated ${USD_PKR_BAKED.asOf}; live refresh runs in your browser.`}
+          </p>
           <Link href={`/${country.slug}/rates`} className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: accent }}>
             Full rates & 30-day history <ArrowRight className="w-4 h-4" />
           </Link>
@@ -1190,8 +1337,9 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
           <SectionHeader icon={Newspaper} title={`${country.name} Today`} accent={accent} />
           <p className="text-gray-400 text-sm leading-relaxed mb-5">
             The latest headlines about {country.name}, pulled from the same live news feed
-            that powers the homepage and the city pages, refreshed through the day. If the
-            feed is unavailable, this section says so instead of showing old headlines.
+            that powers the homepage and the city pages, refreshed through the day. If no
+            headlines were captured for this snapshot, this section says so instead of
+            showing old headlines as new.
           </p>
           {/* Live feed (GNews via the server wrapper). The previous version
               of this section rendered hard-coded sample headlines ("PSL
@@ -1218,8 +1366,8 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
           ) : (
             <div className="rounded-2xl p-5 border mb-4" style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
               <p className="text-gray-400 text-sm leading-relaxed mb-3">
-                Live headlines are unavailable at the moment. The dedicated news page carries
-                the latest coverage for {country.name}.
+                No live headlines were captured in the 20 December 2026 snapshot of this page.
+                The dedicated news page carries the latest coverage for {country.name}.
               </p>
               <Link href={`/${country.slug}/news`} className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: accent }}>
                 Go to the {country.name} news page <ArrowRight className="w-4 h-4" />
@@ -1322,7 +1470,8 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
               </div>
             ) : (
               <p className="text-gray-500 text-sm leading-relaxed mb-5">
-                The latest World Bank economy figures are temporarily unavailable.
+                World Bank economy figures were not captured in the 20 December 2026 snapshot
+                of this page; the exports list below still stands.
               </p>
             )}
             {economy.exports && (
@@ -1386,8 +1535,10 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                           className="w-full h-full object-cover" style={{ objectPosition: PERSONALITY_POS[p.name] ?? '50% 0%' }} />
                       </div>
                     ) : (
-                      <div className="w-14 h-14 rounded-full mx-auto mt-5 mb-1 flex items-center justify-center text-2xl"
-                        style={{ backgroundColor: `${accent}20`, border: `2px solid ${accent}40` }}>👤</div>
+                      <div className="w-14 h-14 rounded-full mx-auto mt-5 mb-1 flex items-center justify-center text-lg font-bold text-gray-100"
+                        style={{ backgroundColor: `${accent}20`, border: `2px solid ${accent}40` }}>
+                        {p.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}
+                      </div>
                     )}
                     <div className="p-4">
                       <div className="text-white font-semibold text-sm leading-tight">{p.name}</div>
@@ -1459,29 +1610,29 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
           </p>
           <div className="flex gap-3 overflow-x-auto pb-4" style={{ scrollbarWidth: 'none' }}>
             {(country.code === 'PK' ? [
-              { name: 'Truck Art', emoji: '🎨', origin: 'Nationwide' },
-              { name: 'Ajrak Sindhi', emoji: '🧣', origin: 'Sindh' },
-              { name: 'Multani Pottery', emoji: '🏺', origin: 'Multan' },
-              { name: 'Kashmiri Shawl', emoji: '🧤', origin: 'AJK' },
-              { name: 'Peshawari Chappal', emoji: '👡', origin: 'Peshawar' },
-              { name: 'Balochi Embroidery', emoji: '🪡', origin: 'Balochistan' },
-              { name: 'Khussa Shoes', emoji: '👞', origin: 'Lahore' },
-              { name: 'Sports Goods', emoji: '⚽', origin: 'Sialkot' },
+              { name: 'Truck Art', origin: 'Nationwide' },
+              { name: 'Ajrak Sindhi', origin: 'Sindh' },
+              { name: 'Multani Pottery', origin: 'Multan' },
+              { name: 'Kashmiri Shawl', origin: 'AJK' },
+              { name: 'Peshawari Chappal', origin: 'Peshawar' },
+              { name: 'Balochi Embroidery', origin: 'Balochistan' },
+              { name: 'Khussa Shoes', origin: 'Lahore' },
+              { name: 'Sports Goods', origin: 'Sialkot' },
             ] : country.code === 'IN' ? [
-              { name: 'Pashmina', emoji: '🧣', origin: 'Kashmir' },
-              { name: 'Banarasi Silk', emoji: '🥻', origin: 'Varanasi' },
-              { name: 'Madhubani Art', emoji: '🎨', origin: 'Bihar' },
-              { name: 'Blue Pottery', emoji: '🏺', origin: 'Jaipur' },
-              { name: 'Kanjivaram Silk', emoji: '🥻', origin: 'Tamil Nadu' },
+              { name: 'Pashmina', origin: 'Kashmir' },
+              { name: 'Banarasi Silk', origin: 'Varanasi' },
+              { name: 'Madhubani Art', origin: 'Bihar' },
+              { name: 'Blue Pottery', origin: 'Jaipur' },
+              { name: 'Kanjivaram Silk', origin: 'Tamil Nadu' },
             ] : [
-              { name: 'Navajo Textiles', emoji: '🧶', origin: 'Southwest' },
-              { name: 'Pueblo Pottery', emoji: '🏺', origin: 'New Mexico' },
-              { name: 'Cherokee Baskets', emoji: '🧺', origin: 'Southeast' },
-              { name: 'Alaskan Ivory', emoji: '🦴', origin: 'Alaska' },
+              { name: 'Navajo Textiles', origin: 'Southwest' },
+              { name: 'Pueblo Pottery', origin: 'New Mexico' },
+              { name: 'Cherokee Baskets', origin: 'Southeast' },
+              { name: 'Alaskan Ivory', origin: 'Alaska' },
             ]).map(prod => (
               <div key={prod.name} className="flex-shrink-0 min-w-[130px] rounded-2xl p-4 border text-center"
                 style={{ backgroundColor: cardBg, borderColor: `${accent}25` }}>
-                <div className="text-4xl mb-2">{prod.emoji}</div>
+                <Gem className="w-7 h-7 mx-auto mb-2" style={{ color: accent }} aria-hidden="true" />
                 <div className="text-white text-sm font-medium">{prod.name}</div>
                 <div className="text-gray-500 text-xs mt-1">{prod.origin}</div>
               </div>
@@ -1516,7 +1667,7 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                       </div>
                     )}
                     <div className="p-5">
-                      {!photo && <div className="text-3xl mb-3">{res.icon}</div>}
+                      {!photo && <Leaf className="w-7 h-7 mb-3" style={{ color: accent }} aria-hidden="true" />}
                       <div className="text-white font-semibold text-sm mb-1">{res.name}</div>
                       <div className="text-xs mb-2 font-medium" style={{ color: accent }}>{res.rank}</div>
                       <div className="text-gray-400 text-xs leading-relaxed">{res.description}</div>
@@ -1547,7 +1698,7 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                   <ul className="space-y-1.5">
                     {team.achievements.map(ach => (
                       <li key={ach} className="flex items-start gap-2 text-xs text-gray-400">
-                        <span className="text-yellow-400 mt-0.5">🏆</span>{ach}
+                        <Trophy className="w-3.5 h-3.5 text-yellow-400 mt-0.5 flex-shrink-0" aria-hidden="true" />{ach}
                       </li>
                     ))}
                   </ul>
@@ -1590,7 +1741,7 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                       </div>
                     )}
                     <div className="p-5">
-                      {!photo && <div className="text-4xl mb-3">{food.emoji}</div>}
+                      {!photo && <Utensils className="w-7 h-7 mb-3" style={{ color: accent }} aria-hidden="true" />}
                       <div className="text-white font-semibold mb-1">{food.name}</div>
                       <div className="text-gray-500 text-xs mb-2">{food.origin}</div>
                       <div className="text-gray-400 text-xs leading-relaxed">{food.description}</div>
@@ -1678,7 +1829,7 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                         <img loading="lazy" decoding="async" src={`/images/flags/${flagFile}.png`} alt={`Flag of ${n.name}`}
                           className="h-9 w-auto mx-auto mb-3 rounded-[3px] border border-white/15" />
                       ) : (
-                        <div className="text-4xl mb-2">{n.flag}</div>
+                        <Globe className="w-9 h-9 mx-auto mb-2 text-gray-400" aria-hidden="true" />
                       )}
                       <div className="text-white font-semibold text-sm group-hover:underline">{n.name}</div>
                       <div className="text-gray-500 text-xs mt-1">Border: {n.border}</div>

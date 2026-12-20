@@ -50,10 +50,16 @@ export default async function NewsPanel() {
   );
   return (
     <div>
-      <figure className="relative h-40 sm:h-48 overflow-hidden rounded-2xl border t-border mb-5">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/home28/news-banner.webp" alt="The front page of the New York Times, 11 November 1918" width={900} height={400} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
-        <figcaption className="absolute bottom-0 right-0 bg-black/60 text-white/70 text-[11px] px-2.5 py-1 rounded-tl-lg">
+      {/* Whole front page, never cropped: the portrait newspaper is
+          shown object-contain (the old wide object-cover strip cut
+          the masthead headline off) and the caption sits below the
+          photo, not on it (20 Dec 2026 self-check fix). */}
+      <figure className="mb-5">
+        <div className="h-72 sm:h-80 overflow-hidden rounded-2xl border t-border t-panel-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/home28/news-banner.webp" alt="The front page of the New York Times, 11 November 1918" width={900} height={1142} loading="eager" decoding="async" className="h-full w-full object-contain" />
+        </div>
+        <figcaption className="text-right t-text-40 text-[11px] mt-1.5">
           A newspaper front page, 11 Nov 1918 · public domain
         </figcaption>
       </figure>

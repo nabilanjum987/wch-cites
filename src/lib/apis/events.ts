@@ -1,5 +1,6 @@
 import { CityEvent, EventCategory, LevelTab, TimeTab, RecurringEvent, NationalEvent, PendingEvent } from '../../types/city';
-import { getSupabase } from '../supabase';
+import { insertFormRow } from '../forms';
+import { fetchWithTimeout } from '../fetch-timeout';
 
 const TICKETMASTER_KEY = process.env.NEXT_PUBLIC_TICKETMASTER_KEY as string | undefined;
 
@@ -116,7 +117,7 @@ export async function fetchCityEvents(
 
   try {
     const url = buildTicketmasterUrl(city, countryCode, category, timeTab);
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    const res = await fetchWithTimeout(url, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error('Ticketmaster API error');
     const json = await res.json() as Record<string, unknown>;
     const embedded = json._embedded as Record<string, unknown> | undefined;
@@ -132,7 +133,7 @@ export async function fetchCityEvents(
 export async function fetchPublicHolidays(countryCode: string, year?: number): Promise<NationalEvent[]> {
   const y = year ?? new Date().getFullYear();
   try {
-    const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${y}/${countryCode}`, {
+    const res = await fetchWithTimeout(`https://date.nager.at/api/v3/PublicHolidays/${y}/${countryCode}`, {
       signal: AbortSignal.timeout(6000),
     });
     if (!res.ok) throw new Error('Holiday API error');
@@ -160,7 +161,7 @@ export async function fetchSportsEvents(countryCode: string): Promise<NationalEv
   const name = countryNames[countryCode] ?? '';
   if (!name) return [];
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://www.thesportsdb.com/api/v1/json/123/searchevents.php?e=${encodeURIComponent(name)}`,
       { signal: AbortSignal.timeout(6000) }
     );
@@ -194,23 +195,19 @@ export function fetchRecurringEvents(city: string): RecurringEvent[] {
 // ─── submit pending event to Supabase ────────────────────────────────────────
 
 export async function submitPendingEvent(event: PendingEvent): Promise<{ success: boolean; error?: string }> {
-  try {
-    const supabase = getSupabase();
-    const { error } = await supabase
-      .from('pending_events')
-      .insert([{
-        name: event.name,
-        date: event.date,
-        venue: event.venue,
-        category: event.category,
-        website: event.website,
-        city: event.city,
-        country_code: event.country_code,
-        status: 'pending',
-      }]);
-    if (error) return { success: false, error: error.message };
-    return { success: true };
-  } catch (err) {
-    return { success: false, error: err instanceof Error ? err.message : 'Unknown error' };
-  }
+  // Direct browser-to-Supabase insert (static conversion); RLS on
+  // pending_events is insert-only for anon.
+  const result = await insertFormRow('pending_events', {
+    name: event.name,
+    date: event.date,
+    venue: event.venue,
+    category: event.category,
+    website: event.website,
+    city: event.city,
+    country_code: event.country_code,
+    status: 'pending',
+  });
+  return result.ok
+    ? { success: true }
+    : { success: false, error: result.code === 'not_active' ? 'Submissions are being activated.' : 'Could not submit right now.' };
 }

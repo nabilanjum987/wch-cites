@@ -57,6 +57,13 @@ export default function FeaturedCountries() {
     return () => clearInterval(timer);
   }, [totalPages]);
 
+  // Preload every card photo once: the grid rotates every 4 seconds,
+  // and lazy images that only mount on rotation flashed as blank
+  // cards (20 Dec 2026 self-check). All eight files are local.
+  useEffect(() => {
+    COUNTRIES.forEach((c) => { const i = new Image(); i.src = c.img; });
+  }, []);
+
   return (
     <div className="mb-4">
       <div className="flex justify-end mb-4">
@@ -69,14 +76,14 @@ export default function FeaturedCountries() {
           const cardInner = (
             <div className="rounded-2xl overflow-hidden border transition-all h-full"
               style={{ background: `linear-gradient(135deg, ${c.color}25, var(--bg))`, borderColor: `${c.color}40` }}>
-              <div className="relative h-28 overflow-hidden">
+              <div className="relative h-28 overflow-hidden t-panel-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.img} alt={c.imgAlt} width={900} height={600} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                <img src={c.img} alt={c.imgAlt} width={900} height={600} loading="eager" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               </div>
               <div className="p-3">
                 <div className="flex items-center gap-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.flagImg} alt={`Flag of ${c.name}`} width={30} height={20} loading="lazy" decoding="async" className="rounded-sm shadow shrink-0" />
+                  <img src={c.flagImg} alt={`Flag of ${c.name}`} width={30} height={20} loading="eager" decoding="async" className="rounded-sm shadow shrink-0" />
                   <div className="t-text font-bold text-sm">{c.name}</div>
                 </div>
                 <div className="sub-desc mt-1">{c.live ? 'Country page is live' : 'Page in preparation'}</div>

@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from '../fetch-timeout';
 const BASE = 'https://www.thesportsdb.com/api/v1/json/123';
 const GNEWS_BASE = 'https://gnews.io/api/v1/search';
 
@@ -351,7 +352,7 @@ const MOCK_ATHLETES: Athlete[] = [
 
 async function fetchTodayEvents(sport: string, date: string): Promise<SportEvent[]> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${BASE}/eventsday.php?d=${date}&s=${encodeURIComponent(sport)}`,
       { next: { revalidate: 900 } }
     );
@@ -368,7 +369,7 @@ async function fetchNationalTeam(
   sport: string
 ): Promise<NationalTeam | null> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${BASE}/searchteams.php?t=${encodeURIComponent(country)}`,
       { next: { revalidate: 86400 } }
     );
@@ -388,7 +389,7 @@ async function fetchNationalTeam(
 
 async function fetchTeamPlayers(teamId: string): Promise<TeamPlayer[]> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${BASE}/lookup_all_players.php?id=${teamId}`,
       { next: { revalidate: 86400 } }
     );
@@ -402,7 +403,7 @@ async function fetchTeamPlayers(teamId: string): Promise<TeamPlayer[]> {
 
 async function fetchUpcomingEvents(teamId: string): Promise<SportEvent[]> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${BASE}/eventsnext.php?id=${teamId}`,
       { next: { revalidate: 3600 } }
     );
@@ -421,7 +422,7 @@ export async function fetchNextMatches(teamId: string, limit = 5): Promise<Sport
 
 export async function fetchRecentResults(teamId: string, limit = 5): Promise<SportEvent[]> {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${BASE}/eventslast.php?id=${teamId}`,
       { next: { revalidate: 3600 } }
     );
@@ -457,7 +458,7 @@ export async function fetchSportsNews(
   try {
     const searchQuery = query ? `${country} ${query}` : `${country} sports`;
     const gnewsKey = process.env.GNEWS_API_KEY || 'demo';
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `${GNEWS_BASE}?q=${encodeURIComponent(searchQuery)}&lang=en&max=5&apikey=${gnewsKey}`,
       { next: { revalidate: 1800 } }
     );

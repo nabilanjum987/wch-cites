@@ -10,7 +10,7 @@ import {
   RefreshCw, Calendar, ChevronLeft,
   Languages, Search, X
 } from 'lucide-react';
-import { getSupabase } from '../../lib/supabase';
+import { SNAPSHOT_CITIES } from '../../lib/snapshot-cities';
 import { fetchNews, fetchUrduNews, fetchNewsByDate, timeAgo, generateWeekInReview } from '../../lib/apis/news';
 import type { City, NewsArticle, NewsCategory, LocationLevel, LanguageTab, LocationLevelObject, SourceSet } from '../../types/city';
 import { NEWS_CATEGORIES, CATEGORY_COLORS, COUNTRY_SOURCES, DEFAULT_SOURCES, getSourceName } from '../../types/city';
@@ -97,19 +97,12 @@ export default function NewsPage({ country, province, city, cityData: initialCit
 
   const loadCity = useCallback(async () => {
     if (!country || !province || !city) return;
-    try {
-      const supabase = getSupabase();
-      const { data } = await supabase
-        .from('cities')
-        .select('*')
-        .eq('country_slug', country)
-        .eq('province_slug', province)
-        .eq('slug', city)
-        .maybeSingle();
-    if (data) setCityData(data as City);
-    } catch (err) {
-      console.error('Failed to load city data:', err);
-    }
+    // Snapshot city row (static conversion); baked families without a
+    // DB row resolve from the page props already on screen.
+    const data = SNAPSHOT_CITIES.find(
+      (r) => r.country_slug === country && r.province_slug === province && r.slug === city,
+    );
+    if (data) setCityData(data as unknown as City);
   }, [country, province, city]);
 
   const loadNews = useCallback(async () => {

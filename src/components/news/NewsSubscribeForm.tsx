@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { NEWS_CATEGORIES, type WchNewsCategory } from '@/lib/apis/news';
+import { cleanFormValue, insertFormRow, isBotTrap } from '@/lib/forms';
 
 // News subscription opt-in (Q13). Mount this in the /news hub (and,
 // later, inside the homepage news panel) — see the hand-off note in
@@ -33,20 +34,23 @@ export default function NewsSubscribeForm({
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (selected.size === 0) { setState('error'); return; }
-    setState('sending');
-    try {
-      const res = await fetch('/api/news-subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, categories: [...selected], website, startedAt }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.ok) setState('done');
-      else if (json.code === 'not_active') setState('not_active');
-      else setState('error');
-    } catch {
+    if (isBotTrap(website, startedAt)) { setState('done'); return; }
+    const cleanEmail = cleanFormValue(email, 160).toLowerCase();
+    const categories = [...new Set([...selected].filter((c) =>
+      NEWS_CATEGORIES.some((n) => n.key === c)))];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || categories.length === 0) {
       setState('error');
+      return;
     }
+    setState('sending');
+    const result = await insertFormRow(
+      'news_subscriptions',
+      { email: cleanEmail, categories, status: 'active' },
+      { mergeDuplicates: true },
+    );
+    if (result.ok) setState('done');
+    else if (result.code === 'not_active') setState('not_active');
+    else setState('error');
   }
 
   if (state === 'done') {

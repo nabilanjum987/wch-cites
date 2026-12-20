@@ -91,3 +91,7 @@ export default async function Page({ params }: PageProps) {
     </>
   );
 }
+
+export function generateStaticParams() {
+  return ZODIAC_SIGNS.map((s) => ({ sign: s.key }));
+}

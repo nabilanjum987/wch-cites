@@ -15,6 +15,8 @@ export default function WeeklyTable({ weekData, accent = '#10b981' }: Props) {
   const todayIdx = 0;
 
   return (
+    <>
+    <p className="text-white/40 text-xs mb-2 sm:hidden">Swipe sideways to see all prayer times.</p>
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -73,5 +75,6 @@ export default function WeeklyTable({ weekData, accent = '#10b981' }: Props) {
         </tbody>
       </table>
     </motion.div>
+    </>
   );
 }

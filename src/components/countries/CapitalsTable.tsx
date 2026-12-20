@@ -13,14 +13,46 @@ export interface CapitalRowWithTemp extends CapitalRow {
 // server-rendered (one cached Open-Meteo multi-location request made
 // by the /countries page); local times are computed here from each
 // capital's IANA timezone and refreshed every 30 seconds.
-export default function CapitalsTable({ rows }: { rows: CapitalRowWithTemp[] }) {
+export default function CapitalsTable({ rows: bakedRows }: { rows: CapitalRowWithTemp[] }) {
   const [query, setQuery] = useState('');
   const [now, setNow] = useState(() => Date.now());
+  const [rows, setRows] = useState(bakedRows);
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30000);
     return () => clearInterval(t);
   }, []);
+
+  // Live temperatures (static conversion): baked values paint first,
+  // then one keyless Open-Meteo multi-location request refreshes every
+  // capital in the browser, and again every 30 minutes.
+  useEffect(() => {
+    let live = true;
+    const refresh = async () => {
+      try {
+        const lats = bakedRows.map((c) => c.lat).join(',');
+        const lngs = bakedRows.map((c) => c.lng).join(',');
+        const res = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=temperature_2m`,
+          { signal: AbortSignal.timeout(8000) },
+        );
+        if (!res.ok) return;
+        const json = await res.json();
+        const arr = Array.isArray(json) ? json : [json];
+        if (!live) return;
+        setRows(bakedRows.map((c, i) => {
+          const t = arr[i]?.current?.temperature_2m;
+          return { ...c, tempC: typeof t === 'number' ? t : c.tempC };
+        }));
+      } catch { /* keep baked temperatures */ }
+    };
+    refresh();
+    const id = setInterval(refresh, 30 * 60 * 1000);
+    return () => {
+      live = false;
+      clearInterval(id);
+    };
+  }, [bakedRows]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

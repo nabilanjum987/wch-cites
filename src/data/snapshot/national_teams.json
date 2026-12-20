@@ -1,0 +1,56 @@
+[
+ {
+  "id": "0654afab-6a50-48e5-9e72-7f9be2daae83",
+  "slug": "pakistan-hockey",
+  "country_slug": "pakistan",
+  "sport": "Hockey",
+  "team_name": "Pakistan Hockey Team",
+  "current_ranking": "World #16",
+  "coach": null,
+  "captain": null,
+  "achievements": [
+   "4x World Cup Winner",
+   "3x Olympic Gold",
+   "4x Asian Games Gold"
+  ],
+  "next_match": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "updated_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "0e415ba7-1821-43c2-a3a5-f4af69c577e3",
+  "slug": "pakistan-squash",
+  "country_slug": "pakistan",
+  "sport": "Squash",
+  "team_name": "Pakistan Squash",
+  "current_ranking": "Historically #1",
+  "coach": null,
+  "captain": null,
+  "achievements": [
+   "Jahangir Khan 555 consecutive wins",
+   "Jansher Khan 8x World Champion"
+  ],
+  "next_match": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "updated_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "53d5aae4-7563-4a5a-87bf-ea4484d58e88",
+  "slug": "pakistan-cricket",
+  "country_slug": "pakistan",
+  "sport": "Cricket",
+  "team_name": "Pakistan Cricket Team",
+  "current_ranking": "World #4",
+  "coach": null,
+  "captain": null,
+  "achievements": [
+   "T20 World Cup 2009",
+   "Champions Trophy 2017",
+   "Asia Cup 2022",
+   "World Cup 1992"
+  ],
+  "next_match": null,
+  "created_at": "2026-06-26 04:01:51.450944+00",
+  "updated_at": "2026-06-26 04:01:51.450944+00"
+ }
+]

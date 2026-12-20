@@ -59,12 +59,14 @@ export default function ExploreByReligion() {
     <div className="mb-4">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-5">
         {FAITHS.map((f) => (
-          <div key={f.name}>
-            <div className="rounded-2xl border overflow-hidden flex flex-col"
+          // Islam spans two columns on lg so seven cards fill two
+          // complete rows instead of leaving a blank grid slot.
+          <div key={f.name} className={f.name === 'Islam' ? 'lg:col-span-2' : ''}>
+            <div className="rounded-2xl border overflow-hidden flex flex-col h-full"
               style={{ background: `linear-gradient(135deg, ${f.color}20, var(--bg))`, borderColor: `${f.color}30` }}>
-              <div className="relative h-36 overflow-hidden shrink-0">
+              <div className="relative h-36 overflow-hidden shrink-0 t-panel-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={f.img} alt={f.imgAlt} width={600} height={320} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                <img src={f.img} alt={f.imgAlt} width={600} height={320} loading="eager" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               </div>
               <p className="px-4 pt-2 text-[10px] t-text-40">Photo: {f.credit}</p>
               <div className="px-4 pb-4 pt-1 flex flex-col justify-between gap-2 grow">

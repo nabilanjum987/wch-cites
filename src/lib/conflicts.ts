@@ -10,6 +10,7 @@
 // attribution and a link. Peace Efforts is a compulsory section.
 
 import { gnewsSearch, type NewsArticle } from '@/lib/apis/news';
+import { fetchWithTimeout } from './fetch-timeout';
 
 const WHITELIST = [
   'reuters', 'associated press', 'ap news', 'bbc', 'al jazeera',
@@ -59,7 +60,7 @@ export interface UnhcrTotals {
 export async function fetchUnhcrTotals(): Promise<UnhcrTotals | null> {
   for (const year of [2024, 2023]) {
     try {
-      const res = await fetch(`https://api.unhcr.org/population/v1/population/?year=${year}`, {
+      const res = await fetchWithTimeout(`https://api.unhcr.org/population/v1/population/?year=${year}`, {
         next: { revalidate: 86400 },
       } as RequestInit);
       if (!res.ok) continue;

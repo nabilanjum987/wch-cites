@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from '../fetch-timeout';
 export interface WikipediaPage {
   pageid: number;
   title: string;
@@ -25,7 +26,7 @@ export interface WikipediaSearchResult {
 
 export async function fetchWikipediaData(title: string): Promise<WikipediaPage | null> {
   try {
-    const response = await fetch(
+    const response = await fetchWithTimeout(
       `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`
     );
     if (!response.ok) return null;
@@ -38,7 +39,7 @@ export async function fetchWikipediaData(title: string): Promise<WikipediaPage |
 
 export async function searchWikipedia(query: string): Promise<WikipediaSearchResult | null> {
   try {
-    const response = await fetch(
+    const response = await fetchWithTimeout(
       `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*`
     );
     if (!response.ok) return null;

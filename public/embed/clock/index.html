@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>WorldCityHub Clock</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0a0f1e; color: #fff; display: flex; align-items: stretch; justify-content: center;
+  }
+  .card {
+    position: relative; overflow: hidden; width: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px; padding: 16px 12px 12px; text-align: center;
+  }
+  .flag-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,12,24,.55), rgba(8,12,24,.8)); }
+  .inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .city { font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+  .country { font-size: 11px; color: rgba(255,255,255,.55); margin-top: -3px; }
+  .time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 21px; color: rgba(255,255,255,.92); }
+  .date { font-size: 12px; color: rgba(255,255,255,.45); }
+  .brand {
+    position: relative; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14);
+    font-size: 11.5px; color: rgba(255,255,255,.55);
+  }
+  .brand a { color: #7dd3fc; font-weight: 700; text-decoration: none; }
+  .brand a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="card" id="card"></div>
+<script>
+// Static embed clock (static conversion, 20 Dec 2026): same widget
+// the /embed/clock route handler served, now one static file reading
+// ?city=&design= in the browser. Time computed from the IANA
+// timezone every second; branding is part of the widget.
+(function () {
+  var SITE = 'https://worldcityhub.com';
+  var CLOCKS = [
+    { id: 'london', name: 'London', country: 'United Kingdom', tz: 'Europe/London', code: 'gb', primary: '#4f7ddf' },
+    { id: 'dubai', name: 'Dubai', country: 'United Arab Emirates', tz: 'Asia/Dubai', code: 'ae', primary: '#00a651' },
+    { id: 'karachi', name: 'Karachi', country: 'Pakistan', tz: 'Asia/Karachi', code: 'pk', primary: '#14a44d' },
+    { id: 'lahore', name: 'Lahore', country: 'Pakistan', tz: 'Asia/Karachi', code: 'pk', primary: '#14a44d' },
+    { id: 'islamabad', name: 'Islamabad', country: 'Pakistan', tz: 'Asia/Karachi', code: 'pk', primary: '#14a44d' },
+    { id: 'new-york', name: 'New York', country: 'United States', tz: 'America/New_York', code: 'us', primary: '#e05260' },
+    { id: 'tokyo', name: 'Tokyo', country: 'Japan', tz: 'Asia/Tokyo', code: 'jp', primary: '#e0576b' },
+    { id: 'sydney', name: 'Sydney', country: 'Australia', tz: 'Australia/Sydney', code: 'au', primary: '#f5c542' }
+  ];
+  var DESIGNS = [
+    { id: 'classic', flagCode: null, ring: null },
+    { id: 'pakistan', flagCode: 'pk', ring: '#14a44d' },
+    { id: 'united-kingdom', flagCode: 'gb', ring: '#4f7ddf' },
+    { id: 'united-arab-emirates', flagCode: 'ae', ring: '#00a651' },
+    { id: 'united-states', flagCode: 'us', ring: '#e05260' },
+    { id: 'japan', flagCode: 'jp', ring: '#e0576b' },
+    { id: 'australia', flagCode: 'au', ring: '#f5c542' }
+  ];
+  var params = new URLSearchParams(window.location.search);
+  var clock = CLOCKS.find(function (c) { return c.id === params.get('city'); }) || null;
+  var card = document.getElementById('card');
+  if (!clock) {
+    card.innerHTML = '<div class="inner">' +
+      '<div class="city">Pick a city</div>' +
+      '<p style="font-size:13px;color:rgba(255,255,255,.65);max-width:260px">' +
+      'This free clock widget needs a city. Build yours in a few seconds on WorldCityHub.</p>' +
+      '<div class="brand">Free clock by <a href="' + SITE + '/clock-widgets" target="_blank" rel="noopener">WorldCityHub</a> · worldcityhub.com</div></div>';
+    return;
+  }
+  var designParam = params.get('design');
+  var design = designParam
+    ? (DESIGNS.find(function (d) { return d.id === designParam; }) || DESIGNS[0])
+    : (DESIGNS.find(function (d) { return d.flagCode === clock.code; }) || DESIGNS[0]);
+  var ring = design.ring || clock.primary;
+  var flag = design.flagCode || clock.code;
+  document.title = clock.name + ' Clock | WorldCityHub';
+  card.innerHTML =
+    (flag ? '<img class="flag-bg" src="/images/flags/' + flag + '.png" alt="" aria-hidden="true"><div class="scrim"></div>' : '') +
+    '<div class="inner">' +
+    '<svg id="dial" width="148" height="148" viewBox="0 0 148 148" role="img" aria-label="Clock for ' + clock.name + '">' +
+    '<circle cx="74" cy="74" r="70" fill="#101828" stroke="' + ring + '" stroke-width="2.5"></circle>' +
+    '<g id="ticks"></g>' +
+    '<line id="hh" x1="74" y1="74" x2="74" y2="39" stroke="' + ring + '" stroke-width="4.5" stroke-linecap="round"></line>' +
+    '<line id="mh" x1="74" y1="74" x2="74" y2="24" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"></line>' +
+    '<line id="sh" x1="74" y1="74" x2="74" y2="15" stroke="#ef4444" stroke-width="1.2" stroke-linecap="round"></line>' +
+    '<circle cx="74" cy="74" r="4.5" fill="' + ring + '"></circle></svg>' +
+    '<div class="city">' + clock.name + '</div>' +
+    '<div class="country">' + clock.country + '</div>' +
+    '<div class="time" id="time">--:--</div>' +
+    '<div class="date" id="date"></div>' +
+    '<div class="brand">Live clock by <a href="' + SITE + '" target="_blank" rel="noopener">WorldCityHub</a> · worldcityhub.com</div></div>';
+
+  var TZ = clock.tz;
+  var ticks = document.getElementById('ticks');
+  var NS = 'http://www.w3.org/2000/svg';
+  for (var i = 0; i < 12; i++) {
+    var a = (i * 30 - 90) * Math.PI / 180;
+    var line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', 74 + 63 * Math.cos(a)); line.setAttribute('y1', 74 + 63 * Math.sin(a));
+    line.setAttribute('x2', 74 + 70 * Math.cos(a)); line.setAttribute('y2', 74 + 70 * Math.sin(a));
+    line.setAttribute('stroke', 'rgba(255,255,255,.35)'); line.setAttribute('stroke-width', '1.6');
+    ticks.appendChild(line);
+  }
+  function hand(el, angleDeg, len) {
+    var rad = (angleDeg - 90) * Math.PI / 180;
+    el.setAttribute('x2', 74 + len * Math.cos(rad));
+    el.setAttribute('y2', 74 + len * Math.sin(rad));
+  }
+  var hh = document.getElementById('hh'), mh = document.getElementById('mh'), sh = document.getElementById('sh');
+  function tick() {
+    var now = new Date();
+    var str24 = now.toLocaleTimeString('en-US', { timeZone: TZ, hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    var p = str24.split(':').map(Number);
+    var h = p[0] || 0, m = p[1] || 0, s = p[2] || 0;
+    hand(hh, ((h % 12) + m / 60) * 30, 35);
+    hand(mh, (m + s / 60) * 6, 50);
+    hand(sh, s * 6, 59);
+    document.getElementById('time').textContent =
+      now.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true });
+    document.getElementById('date').textContent =
+      now.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' });
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

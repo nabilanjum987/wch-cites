@@ -116,7 +116,6 @@ const CITY_DB: Record<string, CityParams> = {
 
 function getCityParams(country: string, province: string, city: string): CityParams | null {
   const key = `${country}/${province}/${city}`;
-   console.log('KEY:', key);
   return CITY_DB[key] ?? null;
 }
 

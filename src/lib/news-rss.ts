@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from './fetch-timeout';
 // ── WorldCityHub — verified-outlet RSS layer (WP8 / marathon Q13) ──────────
 // Server-side RSS reading for outlets the news spec names. Rules from
 // the spec: headline + source + link + time ONLY (no full text, no
@@ -85,7 +86,7 @@ export function parseRss(xml: string, feed: RssFeedDef, limit = 15): RssItem[] {
 
 export async function fetchRssFeed(feed: RssFeedDef, revalidate = 1800): Promise<RssItem[]> {
   try {
-    const res = await fetch(feed.url, {
+    const res = await fetchWithTimeout(feed.url, {
       signal: AbortSignal.timeout(8000),
       headers: { 'User-Agent': 'WorldCityHub/1.0 (+https://worldcityhub.com)' },
       next: { revalidate },

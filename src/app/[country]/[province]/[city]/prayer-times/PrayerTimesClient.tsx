@@ -14,7 +14,7 @@ import WeeklyTable from '../../../../../components/prayer/WeeklyTable';
 import AzanPlayer from '../../../../../components/prayer/AzanPlayer';
 
 import { getCityBySlug, type City } from '../../../../../types/city';
-import { fetchPrayerTimes, fetchWeeklyPrayerTimes } from '../../../../../lib/apis/prayer';
+import { fetchPrayerTimes, fetchWeeklyPrayerTimes, dateStringInTimezone, minutesSinceMidnightInTimezone } from '../../../../../lib/apis/prayer';
 import { fetchGoldRates, fetchSilverRates } from '../../../../../lib/apis/rates';
 import type { GoldSpotSource } from '../../../../../lib/gold';
 import { LAHORE_FAITH_SECTIONS } from '../../../../../lib/data/faiths-lahore-a11';
@@ -48,7 +48,6 @@ import {
 } from '../../../../../lib/paragraphs/prayer';
 import { getFlagPalette } from '../../../../../lib/design/flagPalettes';
 import {
-  FlagAuroraBackground,
   FlagCard,
   FlagGradientText,
   FlagPill,
@@ -73,15 +72,25 @@ function formatTime(t: string): string {
   return `${hour12}:${String(m).padStart(2, '0')} ${period}`;
 }
 
-function getNextPrayer(times: PrayerTimes, now: Date): string {
+function getNextPrayer(times: PrayerTimes, timezone: string): string {
+  // "Now" is read in the city's timezone, never the visitor's clock,
+  // so the next prayer agrees with the countdown ring and the ticker.
+  const nowMins = minutesSinceMidnightInTimezone(timezone);
   const prayers: (keyof PrayerTimes)[] = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
   for (const p of prayers) {
     const [h, m] = times[p].match(/\d{1,2}:\d{2}/)?.[0].split(':').map(Number) || [0, 0];
-    const t = new Date();
-    t.setHours(h, m, 0, 0);
-    if (t > now) return p;
+    if (h * 60 + m > nowMins) return p;
   }
   return 'Fajr';
+}
+
+// Proper-case a lowercase keyword heading for display
+// ('churches in lahore' -> 'Churches in Lahore'); the keyword phrase
+// itself stays in the section's body copy and questions.
+function properCaseHeading(text: string): string {
+  return text.replace(/\b\w+/g, (w) =>
+    w === 'in' || w === 'of' || w === 'the' ? w : w.charAt(0).toUpperCase() + w.slice(1),
+  );
 }
 
 function calculateQibla(lat: number, _lng: number): number {
@@ -183,25 +192,27 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
 
   useEffect(() => {
     if (!city) return;
-    const today = new Date();
+    // Today's date in the city's timezone: the timetable is for the
+    // city's day, whatever date the visitor's own clock is on.
+    const todayStr = dateStringInTimezone(city.timezone);
     // P13(a): the page claims Karachi method + Hanafi default, so fetch
     // exactly that (method 1, school 1). The old call used method 5 /
     // school 0 (Egypt / Shafi'i), which is why the timetable Asr did not
     // match the Hanafi label in the method section.
-    fetchPrayerTimes(city.lat, city.lng, 1, 1, today.toLocaleDateString("en-GB").replace(/\//g, '-')).then((data) => {
+    fetchPrayerTimes(city.lat, city.lng, 1, 1, todayStr).then((data) => {
       setTodayData(data);
       setTimes(data.timings);
     });
-    fetchPrayerTimes(city.lat, city.lng, 1, 0, today.toLocaleDateString("en-GB").replace(/\//g, '-')).then((data) => {
+    fetchPrayerTimes(city.lat, city.lng, 1, 0, todayStr).then((data) => {
       if (data?.timings?.Asr) setShafiiAsr(data.timings.Asr);
     });
-    fetchWeeklyPrayerTimes(city.lat, city.lng, 1, 1).then(setWeeklyData);
+    fetchWeeklyPrayerTimes(city.lat, city.lng, 1, 1, city.timezone).then(setWeeklyData);
     // PR3 (B7): live times for the comparison / nearby / world tables -
     // same Aladhan method as this page (method 1, school 1). Each city
     // fetches at its own coordinates; failures leave that city as a dash.
     Object.entries(LIVE_CITY_COORDS).forEach(([slug, c]) => {
-      // Dash date: Aladhan 404s on the slash form (DD/MM/YYYY).
-      fetchPrayerTimes(c.lat, c.lng, 1, 1, today.toLocaleDateString("en-GB").replace(/\//g, '-')).then((data) => {
+      // Each comparison city gets its own city's date.
+      fetchPrayerTimes(c.lat, c.lng, 1, 1, dateStringInTimezone(c.timezone)).then((data) => {
         if (data?.timings) setLiveCityTimes((prev) => ({ ...prev, [slug]: data.timings }));
       });
     });
@@ -222,9 +233,9 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
   }, [city]);
 
   const nextPrayer = useMemo(() => {
-    if (!times) return 'Fajr';
-    return getNextPrayer(times, new Date());
-  }, [times]);
+    if (!times || !city) return 'Fajr';
+    return getNextPrayer(times, city.timezone);
+  }, [times, city]);
 
   const qiblaDirection = useMemo(() => {
     if (!city) return 0;
@@ -312,18 +323,18 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
     const t = liveCityTimes[slug];
     return t ? formatTime(t[key]) : '-';
   };
-  const liveNote = 'Fetched live from Aladhan for today (Karachi method, Hanafi). A dash means the live response has not arrived, no stored time is shown in its place.';
+  const liveNote = "Calculated for today from each city's coordinates (Karachi method, Hanafi). A dash means the calculation has not run yet, no stored time is shown in its place.";
 
   if (!city) {
     return (
-      <FlagAuroraBackground palette={palette}>
+      <div className="relative w-full min-h-screen" style={{ backgroundColor: '#0a0f1e' }}>
         <div className="min-h-screen flex items-center justify-center px-4">
           <FlagCard color={palette.accent} className="max-w-md">
             <h1 className="text-2xl font-bold text-white">City Not Found</h1>
             <p className="text-white/60 mt-2">Please check the URL and try again.</p>
           </FlagCard>
         </div>
-      </FlagAuroraBackground>
+      </div>
     );
   }
 
@@ -331,10 +342,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
     ? (['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'] as const).map((p) => {
         const prayerTime = times[p as keyof PrayerTimes];
         const [h, m] = prayerTime.match(/\d{1,2}:\d{2}/)?.[0].split(':').map(Number) || [0, 0];
-        const t = new Date();
-        t.setHours(h, m, 0, 0);
-        const now = new Date();
-        const passed = t < now;
+        const passed = h * 60 + m < minutesSinceMidnightInTimezone(city.timezone);
         const isNext = p === nextPrayer;
         return { name: p, time: formatTime(prayerTime), passed, current: isNext };
       })
@@ -362,7 +370,9 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
   const aeoP = 'text-white/70 leading-relaxed text-sm';
 
   return (
-    <FlagAuroraBackground palette={palette}>
+    // Plain dark ground, no aurora glow blobs and no crescent
+    // watermark behind the prayer content (visual check 20 Dec 2026).
+    <div className="relative w-full min-h-screen" style={{ backgroundColor: '#0a0f1e' }}>
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
         {/* Breadcrumb (S3): real links, matching the places template.
             This template previously rendered no visible breadcrumb. */}
@@ -385,7 +395,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
             className="text-3xl md:text-4xl font-bold mb-2"
           />
           <p className="text-white/50">
-            {todayData?.date?.readable} {todayData?.date?.hijri?.date}
+            {[todayData?.date?.readable, todayData?.date?.hijri?.date].filter(Boolean).join(' · ')}
           </p>
         </motion.div>
 
@@ -396,100 +406,22 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
           </FlagCard>
         </motion.div>
 
-        {/* ── Faiths in this city (P13 main defect) ───────────────────────
-            Always rendered, not hidden behind a tab, so the page's
-            "Faiths Guide" title is true in raw HTML, not only after a
-            click. Depth follows the population rule in
-            lib/data/faith-profiles.ts: majority faith first/full, then
-            other faiths at medium/light depth. Cities with no profile
-            render nothing here, so this cannot misfire elsewhere. */}
-        {(() => {
-          const faithProfile = getFaithSectionsForCity(city.city_slug, city.major_religion);
-          if (!faithProfile) return null;
-          return (
-            <motion.div {...SECTION_FADE}>
-              <FlagCard color={colorAt(0)}>
-                <FlagSectionTitle icon={Globe} title={`Faiths in ${city.name}`} subtitle="Population-weighted: majority faith in full, other faiths present" color={colorAt(0)} />
-                <p className="text-white/70 leading-relaxed text-sm mb-5">
-                  {`${city.name} is a multi-faith city. The sections below follow the city's population: the majority faith is covered in full across this page, and the other faiths present in the city are covered at the depth their communities warrant. ${faithProfile.profile.censusNote}`}
-                </p>
-                <div className="space-y-6">
-                  {faithProfile.sections.map(({ section, depth }) => (
-                    <div key={section.key}>
-                      <h3 className="text-white font-bold text-base mb-1">
-                        {section.faith}
-                        <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-white/10 text-white/60 align-middle">
-                          {depth === 'full' ? 'Full coverage' : depth === 'medium' ? 'Medium coverage' : 'Light coverage'}
-                        </span>
-                      </h3>
-                      <p className="text-white/70 leading-relaxed text-sm mb-3">{section.intro}</p>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {section.places.map((place) => (
-                          <div key={place.name} className="rounded-xl p-4 border"
-                            style={{ backgroundColor: `${colorAt(0)}10`, borderColor: `${colorAt(0)}25` }}>
-                            <div className="text-white font-semibold text-sm">{place.name}</div>
-                            <div className="text-white/60 text-xs mt-1 leading-relaxed">{place.detail}</div>
-                          </div>
-                        ))}
-                      </div>
-                      <p className="text-white/40 text-xs mt-2">Sources: {section.source}</p>
-                    </div>
-                  ))}
-                </div>
-              </FlagCard>
-            </motion.div>
-          );
-        })()}
-
-        {/* ── final30 A11: Lahore minority-faith keyword sections ────────
-            Always rendered, not hidden behind a tab, so the three
-            keywords are true in raw HTML: 'churches in lahore',
-            'hindu temple in lahore', 'gurdwara in lahore' (one H2 each,
-            in 2023-Census population order). Lahore ONLY
-            (city_slug gate); every other city renders nothing here.
-            Content lives in lib/data/faiths-lahore-a11.ts and reuses the
-            Faiths block's card markup above, no design change. The
-            majority faith is not repeated: it is covered in full across
-            this page already (PR #100 population rule). */}
-        {city.city_slug === 'lahore' && (
-          <motion.div {...SECTION_FADE} className="space-y-6">
-            {LAHORE_FAITH_SECTIONS.map((section) => (
-              <FlagCard key={section.h2} color={colorAt(0)}>
-                <FlagSectionTitle title={section.h2} color={colorAt(0)} />
-                <p className="text-white/70 leading-relaxed text-sm mb-3">{section.intro}</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {section.places.map((place) => (
-                    <div key={place.name} className="rounded-xl p-4 border"
-                      style={{ backgroundColor: `${colorAt(0)}10`, borderColor: `${colorAt(0)}25` }}>
-                      <div className="text-white font-semibold text-sm">{place.name}</div>
-                      <div className="text-white/60 text-xs mt-1 leading-relaxed">{place.detail}</div>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-white/70 leading-relaxed text-sm mt-3">
-                  <span className="text-white font-semibold text-sm">Timings: </span>
-                  {section.timings}
-                </p>
-                <p className="text-white/70 leading-relaxed text-sm mt-2">
-                  <span className="text-white font-semibold text-sm">Major festivals: </span>
-                  {section.festivals}
-                </p>
-                {section.questions.map((qa) => (
-                  <div key={qa.question}>
-                    <h3 className="text-white font-bold text-base mt-5 mb-1">{qa.question}</h3>
-                    <p className="text-white/70 leading-relaxed text-sm">{qa.answer}</p>
-                  </div>
-                ))}
-                <p className="text-white/40 text-xs mt-2">Sources: {section.source}</p>
-              </FlagCard>
-            ))}
-          </motion.div>
-        )}
-
         {/* Islamic Content */}
         <AnimatePresence mode="wait">
           {faith === 'islam' && (
             <motion.div key="islam" {...SECTION_FADE} className="space-y-6">
+              {/* Prayer Times Table */}
+              <FlagCard color={colorAt(1)}>
+                <FlagSectionTitle icon={Clock} title={['lahore', 'karachi', 'multan', 'peshawar'].includes(citySlug) ? `namaz timings ${citySlug}` : 'Prayer Times Today'} color={colorAt(1)} />
+                <p className="text-white/70 leading-relaxed text-sm mb-4">
+                  {generatePrayerTableParagraph(city.name, times)}
+                </p>
+                <PrayerTable rows={prayerRows.map((p) => ({ name: p.name, arabicName: p.name, time: p.time, type: 'fard' as const }))} accent={colorAt(1)} timezone={city.timezone} />
+                <p className="text-white/50 leading-relaxed text-sm mt-4">
+                  {generatePrayerTableAfter(city.name)}
+                </p>
+              </FlagCard>
+
               {/* Countdown Rings */}
               <FlagCard color={colorAt(0)}>
                 <FlagSectionTitle icon={Clock} title="Next Prayer" subtitle={nextPrayer} color={colorAt(0)} />
@@ -498,6 +430,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                 </p>
                 <div className="flex flex-col items-center gap-6">
                   <CountdownRing
+                    timezone={city.timezone}
                     prayers={(['Fajr','Dhuhr','Asr','Maghrib','Isha'] as const).map((p) => ({
                       name: p,
                       arabicName: ({ Fajr:'\u0627\u0644\u0641\u062c\u0631', Dhuhr:'\u0627\u0644\u0638\u0647\u0631', Asr:'\u0627\u0644\u0639\u0635\u0631', Maghrib:'\u0627\u0644\u0645\u063a\u0631\u0628', Isha:'\u0627\u0644\u0639\u0634\u0627\u0621' } as Record<string,string>)[p],
@@ -507,18 +440,6 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                 </div>
                 <p className="text-white/50 leading-relaxed text-sm mt-4">
                   {generateNextPrayerAfter(city.name, nextPrayer)}
-                </p>
-              </FlagCard>
-
-              {/* Prayer Times Table */}
-              <FlagCard color={colorAt(1)}>
-                <FlagSectionTitle icon={Clock} title={['lahore', 'karachi', 'multan', 'peshawar'].includes(citySlug) ? `namaz timings ${citySlug}` : 'Prayer Times Today'} color={colorAt(1)} />
-                <p className="text-white/70 leading-relaxed text-sm mb-4">
-                  {generatePrayerTableParagraph(city.name, times)}
-                </p>
-                <PrayerTable rows={prayerRows.map((p) => ({ name: p.name, arabicName: p.name, time: p.time, type: 'fard' as const }))} accent={colorAt(1)} />
-                <p className="text-white/50 leading-relaxed text-sm mt-4">
-                  {generatePrayerTableAfter(city.name)}
                 </p>
               </FlagCard>
 
@@ -541,7 +462,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                       <p className={aeoP}>{entry.a}</p>
                     </div>
                   ))}
-                  <p className="text-white/40 text-xs mt-4">Times: live Aladhan timetable above, Karachi method, Hanafi default. Source: api.aladhan.com.</p>
+                  <p className="text-white/40 text-xs mt-4">Times: the timetable above, calculated for today from the city coordinates, Karachi method, Hanafi default.</p>
                 </FlagCard>
               )}
 
@@ -643,14 +564,13 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {[
-                    { name: 'Tahajjud', time: '3:15 AM', desc: 'Last third of night', icon: '🌙', type: 'optional' },
-                    { name: 'Ishraq', time: times ? formatTime(times.Sunrise) + ' +15min' : '6:17 AM', desc: 'After sunrise', icon: '🌅', type: 'sunnah' },
-                    { name: 'Dhuha', time: '7:30 – 11:30 AM', desc: 'Mid-morning window', icon: '☀️', type: 'sunnah' },
-                    { name: 'Chasht', time: '9:00 AM', desc: 'Peak of Dhuha', icon: '🌤️', type: 'optional' },
+                    { name: 'Tahajjud', time: '3:15 AM', desc: 'Last third of night', type: 'optional' },
+                    { name: 'Ishraq', time: times ? formatTime(times.Sunrise) + ' +15min' : '6:17 AM', desc: 'After sunrise', type: 'sunnah' },
+                    { name: 'Dhuha', time: '7:30 – 11:30 AM', desc: 'Mid-morning window', type: 'sunnah' },
+                    { name: 'Chasht', time: '9:00 AM', desc: 'Peak of Dhuha', type: 'optional' },
                   ].map((p) => (
                     <div key={p.name} className="rounded-xl p-4 border text-center"
                       style={{ backgroundColor: `${colorAt(0)}12`, borderColor: `${colorAt(0)}35` }}>
-                      <div className="text-2xl mb-2">{p.icon}</div>
                       <div className="text-white font-bold text-sm">{p.name}</div>
                       <div className="text-xs mt-1 font-medium" style={{ color: colorAt(0) }}>{p.time}</div>
                       <div className="text-white/40 text-xs mt-1">{p.desc}</div>
@@ -733,10 +653,10 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                     month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Karachi',
                   });
                   const tiles = [
-                    { label: 'Moon Phase', value: moon.phaseName, icon: '🌙' },
-                    { label: 'Illumination', value: `${moon.illuminationPct}%`, icon: '✨' },
-                    { label: 'Moon Age', value: `${moon.ageDays.toFixed(1)} days`, icon: '🌓' },
-                    { label: 'Next New Moon', value: nextMoonLabel, icon: '🌑' },
+                    { label: 'Moon Phase', value: moon.phaseName },
+                    { label: 'Illumination', value: `${moon.illuminationPct}%` },
+                    { label: 'Moon Age', value: `${moon.ageDays.toFixed(1)} days` },
+                    { label: 'Next New Moon', value: nextMoonLabel },
                   ];
                   return (
                     <>
@@ -744,7 +664,6 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                         {tiles.map((item) => (
                           <div key={item.label} className="rounded-xl p-4 border text-center"
                             style={{ backgroundColor: `${colorAt(0)}10`, borderColor: `${colorAt(0)}30` }}>
-                            <div className="text-2xl mb-1">{item.icon}</div>
                             <div className="text-white font-bold text-sm">{item.value}</div>
                             <div className="text-white/40 text-xs mt-0.5">{item.label}</div>
                           </div>
@@ -809,6 +728,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                   to the west see it slightly later. The differences below reflect today's calculated
                   times for each city based on its own coordinates.
                 </p>
+                <p className="text-white/40 text-xs mb-2 sm:hidden">Swipe sideways to see all prayer times.</p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs sm:text-sm min-w-[500px]">
                     <thead>
@@ -863,19 +783,18 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                   {[
                     // PR3 (B7): live values only, the old hard-coded
                     // summer grid is gone.
-                    { city: 'Mecca', flag: '🇸🇦', slug: 'mecca' },
-                    { city: 'Medina', flag: '🇸🇦', slug: 'medina' },
-                    { city: 'Dubai', flag: '🇦🇪', slug: 'dubai' },
-                    { city: 'Istanbul', flag: '🇹🇷', slug: 'istanbul' },
-                    { city: 'Jakarta', flag: '🇮🇩', slug: 'jakarta' },
-                    { city: 'Cairo', flag: '🇪🇬', slug: 'cairo' },
-                    { city: 'London', flag: '🇬🇧', slug: 'london' },
-                    { city: 'New York', flag: '🇺🇸', slug: 'new-york' },
+                    { city: 'Mecca', slug: 'mecca' },
+                    { city: 'Medina', slug: 'medina' },
+                    { city: 'Dubai', slug: 'dubai' },
+                    { city: 'Istanbul', slug: 'istanbul' },
+                    { city: 'Jakarta', slug: 'jakarta' },
+                    { city: 'Cairo', slug: 'cairo' },
+                    { city: 'London', slug: 'london' },
+                    { city: 'New York', slug: 'new-york' },
                   ].map((c) => (
                     <div key={c.city} className="rounded-xl p-3 border"
                       style={{ backgroundColor: `${colorAt(1)}10`, borderColor: `${colorAt(1)}25` }}>
                       <div className="flex items-center gap-1.5 mb-2">
-                        <span>{c.flag}</span>
                         <span className="text-white font-medium text-xs">{c.city}</span>
                       </div>
                       <div className="text-xs text-white/60">Fajr: <span className="text-white">{liveTime(c.slug, 'Fajr')}</span></div>
@@ -1077,8 +996,9 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                   method. Download the printable monthly or full annual PDF to keep on hand without needing
                   an internet connection, ideal for mosques, offices, and households.
                 </p>
+                <p className="text-white/40 text-xs mb-2 sm:hidden">Swipe sideways to see the full timetable.</p>
                 <div className="overflow-x-auto mb-5">
-                  <table className="w-full text-sm text-left">
+                  <table className="w-full text-sm text-left min-w-[520px]">
                     <thead>
                       <tr className="text-white/50 border-b" style={{ borderColor: `${colorAt(0)}30` }}>
                         <th className="py-2 pr-4">Date</th>
@@ -1109,14 +1029,14 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                     className="px-5 py-2.5 rounded-full text-sm font-medium border transition"
                     style={{ backgroundColor: `${colorAt(0)}20`, borderColor: `${colorAt(0)}50`, color: 'white' }}
                   >
-                    📄 Download Monthly PDF
+                    Download Monthly PDF
                   </button>
                   <button
                     onClick={() => downloadTimetablePdf('annual')}
                     className="px-5 py-2.5 rounded-full text-sm font-medium border transition"
                     style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderColor: 'rgba(255,255,255,0.2)', color: 'white' }}
                   >
-                    📅 Download Annual PDF
+                    Download Annual PDF
                   </button>
                 </div>
               </FlagCard>
@@ -1137,7 +1057,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                     className="px-5 py-2.5 rounded-full text-sm font-medium border transition disabled:opacity-60"
                     style={{ backgroundColor: `${colorAt(1)}20`, borderColor: `${colorAt(1)}50`, color: 'white' }}
                   >
-                    {notifStatus === 'granted' ? '🔔 Reminders enabled' : notifStatus === 'denied' ? '🔕 Notifications blocked' : '🔔 Enable Prayer Reminders'}
+                    {notifStatus === 'granted' ? 'Reminders enabled' : notifStatus === 'denied' ? 'Notifications blocked' : 'Enable Prayer Reminders'}
                   </button>
                   {notifStatus === 'granted' && (
                     <span className="text-xs text-white/50">You&apos;ll be reminded 10 minutes before each prayer</span>
@@ -1155,7 +1075,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                   teams, and families spread across different countries.
                 </p>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm text-left">
+                  <table className="w-full text-sm text-left min-w-[420px]">
                     <thead>
                       <tr className="text-white/50 border-b" style={{ borderColor: `${colorAt(0)}30` }}>
                         <th className="py-2 pr-4">City</th>
@@ -1552,6 +1472,107 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
           )}
         </AnimatePresence>
 
+        {/* Faiths in this city + Lahore minority-faith sections sit
+            AFTER the timetable and countdown: the namaz times are the
+            page's answer and come first (visual check, 20 Dec 2026).
+            Still always rendered, never hidden behind a tab. */}
+        {/* ── Faiths in this city (P13 main defect) ───────────────────────
+            Always rendered, not hidden behind a tab, so the page's
+            "Faiths Guide" title is true in raw HTML, not only after a
+            click. Depth follows the population rule in
+            lib/data/faith-profiles.ts: majority faith first/full, then
+            other faiths at medium/light depth. Cities with no profile
+            render nothing here, so this cannot misfire elsewhere. */}
+        {(() => {
+          const faithProfile = getFaithSectionsForCity(city.city_slug, city.major_religion);
+          if (!faithProfile) return null;
+          return (
+            <motion.div {...SECTION_FADE}>
+              <FlagCard color={colorAt(0)}>
+                <FlagSectionTitle icon={Globe} title={`Faiths in ${city.name}`} subtitle="Population-weighted: majority faith in full, other faiths present" color={colorAt(0)} />
+                <p className="text-white/70 leading-relaxed text-sm mb-5">
+                  {`${city.name} is a multi-faith city. The sections below follow the city's population: the majority faith is covered in full across this page, and the other faiths present in the city are covered at the depth their communities warrant. ${faithProfile.profile.censusNote}`}
+                </p>
+                <div className="space-y-6">
+                  {faithProfile.sections
+                    // Lahore: the Christian, Hindu and Sikh places are
+                    // covered once, in full, by their dedicated sections
+                    // below. Rendering them here as well duplicated the
+                    // same cards verbatim (visual check, 20 Dec 2026).
+                    .filter(({ section }) => city.city_slug !== 'lahore' || section.key === 'islam')
+                    .map(({ section, depth }) => (
+                    <div key={section.key}>
+                      <h3 className="text-white font-bold text-base mb-1">
+                        {section.faith}
+                        <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-white/10 text-white/60 align-middle">
+                          {depth === 'full' ? 'Full coverage' : depth === 'medium' ? 'Medium coverage' : 'Light coverage'}
+                        </span>
+                      </h3>
+                      <p className="text-white/70 leading-relaxed text-sm mb-3">{section.intro}</p>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {section.places.map((place) => (
+                          <div key={place.name} className="rounded-xl p-4 border"
+                            style={{ backgroundColor: `${colorAt(0)}10`, borderColor: `${colorAt(0)}25` }}>
+                            <div className="text-white font-semibold text-sm">{place.name}</div>
+                            <div className="text-white/60 text-xs mt-1 leading-relaxed">{place.detail}</div>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="text-white/40 text-xs mt-2">Sources: {section.source}</p>
+                    </div>
+                  ))}
+                </div>
+              </FlagCard>
+            </motion.div>
+          );
+        })()}
+
+        {/* ── final30 A11: Lahore minority-faith keyword sections ────────
+            Always rendered, not hidden behind a tab, so the three
+            keywords are true in raw HTML: 'churches in lahore',
+            'hindu temple in lahore', 'gurdwara in lahore' (one H2 each,
+            in 2023-Census population order). Lahore ONLY
+            (city_slug gate); every other city renders nothing here.
+            Content lives in lib/data/faiths-lahore-a11.ts and reuses the
+            Faiths block's card markup above, no design change. The
+            majority faith is not repeated: it is covered in full across
+            this page already (PR #100 population rule). */}
+        {city.city_slug === 'lahore' && (
+          <motion.div {...SECTION_FADE} className="space-y-6">
+            {LAHORE_FAITH_SECTIONS.map((section) => (
+              <FlagCard key={section.h2} color={colorAt(0)}>
+                <FlagSectionTitle title={properCaseHeading(section.h2)} color={colorAt(0)} />
+                <p className="text-white/70 leading-relaxed text-sm mb-3">{section.intro}</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {section.places.map((place) => (
+                    <div key={place.name} className="rounded-xl p-4 border"
+                      style={{ backgroundColor: `${colorAt(0)}10`, borderColor: `${colorAt(0)}25` }}>
+                      <div className="text-white font-semibold text-sm">{place.name}</div>
+                      <div className="text-white/60 text-xs mt-1 leading-relaxed">{place.detail}</div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-white/70 leading-relaxed text-sm mt-3">
+                  <span className="text-white font-semibold text-sm">Timings: </span>
+                  {section.timings}
+                </p>
+                <p className="text-white/70 leading-relaxed text-sm mt-2">
+                  <span className="text-white font-semibold text-sm">Major festivals: </span>
+                  {section.festivals}
+                </p>
+                {section.questions.map((qa) => (
+                  <div key={qa.question}>
+                    <h3 className="text-white font-bold text-base mt-5 mb-1">{qa.question}</h3>
+                    <p className="text-white/70 leading-relaxed text-sm">{qa.answer}</p>
+                  </div>
+                ))}
+                <p className="text-white/40 text-xs mt-2">Sources: {section.source}</p>
+              </FlagCard>
+            ))}
+          </motion.div>
+        )}
+
+
         {/* Prayer Learning Section */}
         <motion.div {...SECTION_FADE}>
           <FlagCard color={colorAt(0)}>
@@ -1595,7 +1616,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
           </FlagCard>
         </motion.div>
       </div>
-    </FlagAuroraBackground>
+    </div>
   );
 }
 

@@ -8,6 +8,7 @@ import {
   findCanonicalPair, type CanonicalPair, type EntityCompareData,
 } from '@/lib/compare';
 import EntityCompareView from '@/components/compare/EntityCompareView';
+import { CANONICAL_PAIRS } from '@/lib/compare-pairs';
 
 // Replaces the original client page, which rendered a hard-coded
 // `mockComparison` object: invented cost-of-living / safety / culture
@@ -127,6 +128,26 @@ export default async function CompareSlugPage({ params }: PageProps) {
       <div className="mt-8">
         <CompareView a={data.a} b={data.b} />
       </div>
+      {/* Research-add 20 Dec 2026: the reversed search phrase (for
+          example islamabad vs lahore, 1.8K) lands on this canonical
+          page through the 301, so the page answers it by name. */}
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-white">
+          {data.b.city.name} vs {data.a.city.name}: the same comparison
+        </h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-gray-300">
+          Searching {data.b.city.name.toLowerCase()} vs {data.a.city.name.toLowerCase()} or{' '}
+          {data.a.city.name.toLowerCase()} vs {data.b.city.name.toLowerCase()} leads to this one
+          page, so both cities are measured once, at the same moment, with the same live sources:
+          current weather, air quality, today&apos;s prayer times and population in the scorecard
+          above. Nothing changes with the word order; the verdict, the live conditions and the
+          questions and answers are identical whichever way round you searched.
+        </p>
+      </section>
     </main>
   );
+}
+
+export function generateStaticParams() {
+  return CANONICAL_PAIRS.map((p) => ({ slug: p.slug }));
 }

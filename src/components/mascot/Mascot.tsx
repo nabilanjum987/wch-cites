@@ -65,14 +65,16 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
   const timers = useRef<number[]>([]);
 
   const isMobile = () => window.matchMedia('(max-width: 640px)').matches;
-  const walkH = () => (isMobile() ? 94 : 118);
-  const sitH = () => (isMobile() ? 64 : 78);
+  // Smaller settled/walking figure (20 Dec 2026 self-check: the
+  // mascot covered clock and fact cards in the bottom-right corner).
+  const walkH = () => (isMobile() ? 72 : 88);
+  const sitH = () => (isMobile() ? 48 : 56);
   const heightFor = (p: Pose) => (p === 'sit' ? sitH() : walkH());
   const widthFor = (p: Pose) => heightFor(p) * ASPECT[p];
-  // Settled spot: sitting Billi's right edge sits 88px from the right
+  // Settled spot: sitting Billi's right edge sits 72px from the right
   // edge of the screen, just left of the assistant launcher circle
-  // (launcher: right 20px, width 56px).
-  const settleX = () => Math.max(8, window.innerWidth - 88 - widthFor('sit'));
+  // (launcher: right 16px + safe area, width 48px, 8px gap).
+  const settleX = () => Math.max(8, window.innerWidth - 72 - widthFor('sit'));
   const midX = () => Math.max(8, window.innerWidth * 0.44 - widthFor('wave') / 2);
 
   const clearTimers = () => {
@@ -185,7 +187,9 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
         transform: `translate3d(${x}px, 0, 0)`,
         transition: dur ? `transform ${dur}ms linear` : 'none',
         pointerEvents: 'none',
-        paddingBottom: phase === 'settled' ? 4 : 8,
+        paddingBottom: phase === 'settled'
+          ? 'calc(4px + env(safe-area-inset-bottom))'
+          : 'calc(8px + env(safe-area-inset-bottom))',
       }}
     >
       <style>{`

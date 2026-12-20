@@ -6,6 +6,11 @@ import CityPageImage from '@/components/city/CityPageImage';
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbJsonLd, cityJsonLd, citySubpageCrumbs, titleCaseSlug } from '@/lib/seo/breadcrumbs';
 import { getCountryEconomy, resolveIso2, type WBValues } from '@/lib/apis/worldbank';
+import { cityParams } from '@/lib/static-params';
+
+export function generateStaticParams() {
+  return cityParams();
+}
 
 interface PageProps {
   params: Promise<{ country: string; province: string; city: string }>;
@@ -115,3 +120,4 @@ export default async function EconomyPage({ params }: PageProps) {
     </>
   );
 }
+

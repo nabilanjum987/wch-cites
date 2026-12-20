@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Globe, Moon, TrendingUp, Thermometer, ArrowUp, ArrowDown } from 'lucide-react';
-import { getSupabase } from '../../lib/supabase';
+import { SNAPSHOT_CITIES } from '../../lib/snapshot-cities';
 import { getGoldSpot } from '../../lib/gold';
 
 interface GlobalStats {
@@ -31,7 +31,6 @@ export default function LiveGlobalStats() {
 
   const fetchStats = async () => {
     try {
-      const supabase = getSupabase();
       const fetchJson = async (url: string) => {
         const r = await fetch(url);
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -82,7 +81,7 @@ export default function LiveGlobalStats() {
       };
 
       const [countRes, goldRes, prayerRes, hotRes] = await Promise.allSettled([
-        supabase.from('cities').select('*', { count: 'exact', head: true }),
+        Promise.resolve({ count: SNAPSHOT_CITIES.length }),
         getGoldSpot(),
         meccaNextPrayer(),
         hottest(),

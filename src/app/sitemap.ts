@@ -1,11 +1,11 @@
 import { MetadataRoute } from 'next'
-import { getSupabase } from '@/lib/supabase'
+import { SNAPSHOT } from '@/lib/snapshot'
 import { CANONICAL_PAIRS } from '@/lib/compare'
 
-// The sitemap merges live Supabase cities, so it must be generated per
-// request — a static build-time sitemap kept serving stale city URLs
-// after the underlying data changed.
-export const dynamic = 'force-dynamic'
+// Static sitemap (static conversion): generated at build from the
+// same enumeration as the pages + snapshot cities. A short snapshot
+// fails the build in src/lib/snapshot.ts instead of shrinking this.
+export const dynamic = 'force-static'
 
 const baseUrl = 'https://worldcityhub.com'
 
@@ -166,6 +166,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Punjab/Sindh above. Verified: 200, 1 self-canonical, title 58,
     // description 114.
     { url: `${baseUrl}/pakistan/islamabad-capital-territory`, changeFrequency: 'daily', priority: 0.7 },
+    // Research hubs (20 Dec 2026 research-add): five Pakistan pages
+    // built from the 30 Nov 2026 priority sheet, live layer included.
+    { url: `${baseUrl}/pakistan/prayer-times`, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${baseUrl}/pakistan/gold-rate`, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${baseUrl}/pakistan/silver-rate`, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${baseUrl}/pakistan/usd-to-pkr`, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${baseUrl}/pakistan/petrol-price`, changeFrequency: 'daily', priority: 0.8 },
   ]
 
   // Compare pairs (B6): generated from the ONE canonical pair registry in
@@ -220,28 +227,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [...staticPages, ...comparePages, ...horoscopePages, ...cityPages, ...profilePages, ...placePages, ...oceanPages]
   const seen = new Set(pages.map((p) => p.url))
 
-  // Bonus: any additional active cities that appear in Supabase later are
-  // merged in automatically. A Supabase failure must never shrink the
-  // sitemap back to a stub again (that is how it ended up with 4 URLs).
-  try {
-    const supabase = getSupabase()
-    const { data: cities } = await supabase
-      .from('cities')
-      .select('country_slug, province_slug, city_slug:slug')
-
-    if (cities) {
-      for (const city of cities) {
-        for (const sub of CITY_SUBPAGES) {
-          const url = `${baseUrl}/${city.country_slug}/${city.province_slug}/${city.city_slug}${sub}`
-          if (!seen.has(url)) {
-            seen.add(url)
-            pages.push({ url, changeFrequency: 'daily', priority: sub === '' ? 0.8 : 0.6 })
-          }
-        }
+  // Snapshot cities merge: Islamabad/Multan/Peshawar families join
+  // Lahore/Karachi from the 20 Dec 2026 export (182 URLs total).
+  for (const city of SNAPSHOT.cities) {
+    for (const sub of CITY_SUBPAGES) {
+      const url = `${baseUrl}/${city.country_slug}/${city.province_slug}/${city.slug}${sub}`
+      if (!seen.has(url)) {
+        seen.add(url)
+        pages.push({ url, changeFrequency: 'daily', priority: sub === '' ? 0.8 : 0.6 })
       }
     }
-  } catch {
-    // Keep the static + live-city sitemap above; never fall back to a stub.
   }
 
   return pages

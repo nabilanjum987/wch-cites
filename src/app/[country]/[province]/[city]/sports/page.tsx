@@ -4,6 +4,11 @@ import CityPageImage from '@/components/city/CityPageImage';
 import { getCityData } from '@/lib/getCityData';
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbJsonLd, cityJsonLd, citySubpageCrumbs, titleCaseSlug } from '@/lib/seo/breadcrumbs';
+import { cityParams } from '@/lib/static-params';
+
+export function generateStaticParams() {
+  return cityParams();
+}
 
 // Server wrapper: the interactive sports page lives in SportsClient.tsx
 // (a client component). Metadata must be exported from a server
@@ -57,3 +62,4 @@ export default async function Page({ params }: PageProps) {
     </>
   );
 }
+

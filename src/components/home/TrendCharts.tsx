@@ -102,7 +102,11 @@ function ChartCard({ title, series, format, source }: {
       )}
       {series === 'failed' && (
         <div className="mt-3 flex h-20 items-center text-sm t-text-50">
-          Live series unavailable right now. <Link href="/rates" className="ml-1 t-amber hover:underline">See the Rates page</Link>
+          <span>
+            This live series did not load on this visit (checked{' '}
+            {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}).{' '}
+            <Link href="/rates" className="t-amber hover:underline">See today&apos;s figures on the Rates page</Link>
+          </span>
         </div>
       )}
       {typeof series === 'object' && (

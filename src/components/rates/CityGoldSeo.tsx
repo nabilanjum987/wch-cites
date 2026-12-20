@@ -20,9 +20,11 @@
 //       country currency rate, so the note was chosen).
 //   S2: the visible AEO Q&A below and the FAQPage JSON-LD are built
 //       from the SAME array (lib/data/gold-faqs.ts).
+import Link from 'next/link';
 import JsonLd from '@/components/seo/JsonLd';
 import { faqPageSchema } from '@/components/aeo/AnswerLayer';
 import { buildCityGoldFaqs, goldHonestySentence, GOLD_TICKER_NOTE } from '@/lib/data/gold-faqs';
+import { HUB_CITIES } from '@/lib/data/pakistan-hubs';
 
 interface CityGoldSeoProps {
   cityName: string;
@@ -75,6 +77,28 @@ export default function CityGoldSeo({
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-400">
               {GOLD_TICKER_NOTE}
             </p>
+            {/* Research-add 20 Dec 2026: city gold enumeration. One
+                national rate, every city page linked, hub on top. */}
+            <h3 className="mt-8 text-lg font-bold text-white">Gold rate today in Pakistan by city</h3>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <li>
+                <Link href="/pakistan/gold-rate" className="font-semibold text-cyan-300 underline">
+                  Gold rate in Pakistan today
+                </Link>
+              </li>
+              {HUB_CITIES.filter((c) => c.ratesPath && c.name !== cityName).map((c) => (
+                <li key={c.slug}>
+                  <Link href={c.ratesPath as string} className="text-cyan-300 underline">
+                    Gold price in {c.name} today
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/pakistan/silver-rate" className="text-cyan-300 underline">
+                  Silver rate in Pakistan today
+                </Link>
+              </li>
+            </ul>
             <div className="mt-8">
               <h3 className="text-lg font-bold text-white">Gold price in {cityName}, answered</h3>
               <div className="mt-3 space-y-4">

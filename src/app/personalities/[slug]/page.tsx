@@ -8,7 +8,6 @@ import { AchievementsSection } from '@/components/personality/AchievementsSectio
 import { FamousWorksSection } from '@/components/personality/FamousWorksSection';
 import { FamousQuotesSection } from '@/components/personality/FamousQuotesSection';
 import { PersonalityBreadcrumb } from '@/components/personality/PersonalityBreadcrumb';
-import FlagSymbolBackground from '@/components/shared/FlagSymbolBackground';
 import { getPersonalityBySlug, getAllPersonalitySlugs, getRelatedPersonalities, personalityImagePosition } from '@/lib/personalities';
 import { RelatedPersonalitiesSection } from '@/components/personality/RelatedPersonalitiesSection';
 import { PersonalityDescription } from '@/components/personality/PersonalityDescription';
@@ -481,10 +480,8 @@ export default async function PersonalityPage({ params }: PageProps) {
   return (
     <div style={{ backgroundColor: "#0a0f1e", minHeight: "100vh", position: "relative" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
-      {/* Flag background symbol */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
-        <FlagSymbolBackground countrySlug={p.countrySlug} />
-      </div>
+      {/* No flag-symbol watermark layer (20 Dec visual check: the
+          crescent sat behind the hero text). Plain ground only. */}
 
       {/* Breadcrumb */}
       <div style={{ backgroundColor: "rgba(255,255,255,0.04)", borderBottom: "1px solid rgba(255,255,255,0.08)" }} className="px-4 py-3">
@@ -524,10 +521,10 @@ export default async function PersonalityPage({ params }: PageProps) {
       {/* City connection badge */}
       <div className="max-w-5xl mx-auto px-4 -mt-4 mb-6">
         <div style={{ backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }} className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm">
-          <MapPin size={14} style={{ color: p.primaryColor }} />
+          <MapPin size={14} className="text-emerald-300" />
           <span className="text-gray-300">Connected to</span>
           <Link href={`/${p.countrySlug}/${p.provinceSlug}/${p.citySlug}`}
-            className="font-semibold hover:underline" style={{ color: p.primaryColor }}>
+            className="font-semibold text-emerald-300 hover:underline">
             {p.city}, {p.country}
           </Link>
         </div>

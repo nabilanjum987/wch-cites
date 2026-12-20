@@ -1,149 +1,81 @@
-import { Globe, Twitter, Facebook, Instagram, Github, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
+import { Globe } from 'lucide-react';
 
+// Site footer (visual self-check fix, 20 Dec 2026): this is now the
+// real footer rendered by the root layout on every page. It replaces
+// the old unused footer whose links were dead '#' placeholders, and
+// is based on the footer that previously lived inside the home
+// page's AboutAndFooter (real routes only, theme tokens), plus a
+// Pakistan Today column for the five Pakistan hub pages. Every href
+// below is a route that exists today; do not add a link here before
+// its page is live.
 const footerLinks = {
-  explore: [
-    { label: 'Cities', href: '#' },
-    { label: 'Countries', href: '#' },
-    { label: 'Prayer Times', href: '#' },
-    { label: 'Weather', href: '#' },
-    { label: 'Gold Rates', href: '#' },
+  Explore: [
+    { label: 'All Countries', href: '/countries' },
+    { label: 'Compare Cities', href: '/compare' },
+    { label: 'Horoscope', href: '/horoscope' },
+    { label: 'News', href: '/news' },
   ],
-  discover: [
-    { label: 'News', href: '#' },
-    { label: 'Events', href: '#' },
-    { label: 'Sports', href: '#' },
-    { label: 'Horoscope', href: '#' },
-    { label: 'Wonders', href: '#' },
+  'Pakistan Today': [
+    { label: 'Prayer Times in Pakistan', href: '/pakistan/prayer-times' },
+    { label: 'Gold Rate in Pakistan', href: '/pakistan/gold-rate' },
+    { label: 'Silver Rate in Pakistan', href: '/pakistan/silver-rate' },
+    { label: 'USD to PKR Converter', href: '/pakistan/usd-to-pkr' },
+    { label: 'Petrol Price in Pakistan', href: '/pakistan/petrol-price' },
   ],
-  features: [
-    { label: 'Compare Cities', href: '#' },
-    { label: 'Oceans', href: '#' },
-    { label: 'My Location', href: '#' },
-    { label: 'Heritage', href: '#' },
-    { label: 'Religion', href: '#' },
-  ],
-  legal: [
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms of Service', href: '#' },
-    { label: 'Contact', href: '#' },
+  'Tools & Data': [
+    { label: 'Gold & Rates', href: '/rates' },
+    { label: 'My Location', href: '/my-location' },
+    { label: 'Free Clock Widgets', href: '/clock-widgets' },
     { label: 'Improve WCH', href: '/improve' },
-    { label: 'Sitemap', href: '#' },
+  ],
+  'Top Cities': [
+    { label: 'Lahore', href: '/pakistan/punjab/lahore' },
+    { label: 'Karachi', href: '/pakistan/sindh/karachi' },
+    { label: 'Islamabad', href: '/pakistan/islamabad-capital-territory/islamabad' },
+  ],
+  Company: [
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Data Sources', href: '/sources' },
   ],
 };
 
-const dataSources = [
-  { name: 'OpenWeatherMap', href: 'https://openweathermap.org' },
-  { name: 'Aladhan', href: 'https://aladhan.com' },
-  { name: 'Wikipedia', href: 'https://wikipedia.org' },
-  { name: 'World Bank', href: 'https://worldbank.org' },
-];
-
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 border-t border-white/10 pt-12 pb-8">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
-          <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <div className="flex items-center space-x-2 mb-4">
-              <Globe className="w-8 h-8 text-teal-400" />
-              <span className="text-white font-bold text-xl">WorldCityHub</span>
+    // Extra bottom padding keeps the last footer row clear of the
+    // fixed assistant launcher + mascot in the bottom-right corner.
+    <footer className="border-t t-border-5 t-footer pt-12 pb-28 sm:pb-24 px-4">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-10">
+          {Object.entries(footerLinks).map(([category, links]) => (
+            <div key={category}>
+              <h4 className="t-text font-semibold text-sm mb-4">{category}</h4>
+              <ul className="space-y-2">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="t-g500 t-hover-g300 text-sm transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Your gateway to every city on Earth. Weather, prayer times, gold rates, news, and heritage, all in one place.
-            </p>
-            <div className="flex items-center space-x-3 mt-4">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg">
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg">
-                <Github className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-white font-semibold mb-4">Explore</h3>
-            <ul className="space-y-2">
-              {footerLinks.explore.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="text-gray-400 hover:text-white text-sm transition-colors">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-white font-semibold mb-4">Discover</h3>
-            <ul className="space-y-2">
-              {footerLinks.discover.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="text-gray-400 hover:text-white text-sm transition-colors">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-white font-semibold mb-4">Features</h3>
-            <ul className="space-y-2">
-              {footerLinks.features.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="text-gray-400 hover:text-white text-sm transition-colors">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-white font-semibold mb-4">Legal</h3>
-            <ul className="space-y-2">
-              {footerLinks.legal.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="text-gray-400 hover:text-white text-sm transition-colors">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          ))}
         </div>
 
-        <div className="border-t border-white/10 pt-6 mb-6">
-          <div className="text-gray-400 text-xs mb-3">Data Sources</div>
-          <div className="flex flex-wrap gap-4">
-            {dataSources.map((source) => (
-              <a
-                key={source.name}
-                href={source.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center space-x-1 text-gray-500 hover:text-gray-300 text-xs transition-colors"
-              >
-                <span>{source.name}</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            ))}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t t-border-5">
+          <div className="flex items-center gap-2">
+            <Globe className="w-5 h-5 text-indigo-400" />
+            <span className="t-text font-bold">WorldCityHub</span>
+            <span className="t-g600 text-sm">Every City. Every Culture. Every Day.</span>
           </div>
-        </div>
-
-        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between">
-          <p className="text-gray-500 text-sm">
+          <p className="t-g600 text-sm">
             © {new Date().getFullYear()} WorldCityHub. All rights reserved.
-          </p>
-          <p className="text-gray-600 text-xs mt-2 md:mt-0">
-            Every City. Every Culture. Every Day.
           </p>
         </div>
       </div>

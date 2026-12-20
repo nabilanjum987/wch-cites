@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from './fetch-timeout';
 // ─────────────────────────────────────────────────────────────────────────────
 // Canonical gold spot (F4) — ONE shared helper for every gold surface.
 // Headline spot: gold-api.com GET /price/XAU — true bullion spot,
@@ -39,7 +40,7 @@ export interface GoldPkr {
 
 async function jget(url: string): Promise<any | null> {
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       next: { revalidate: 300 },
     } as RequestInit);
     if (!res.ok) return null;

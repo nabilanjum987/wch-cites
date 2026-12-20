@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import './globals.css'
 import Navbar from '@/components/shared/Navbar'
+import Footer from '@/components/shared/Footer'
 import TickerBarSlot from '@/components/shared/TickerBarSlot'
+import { getMarketTickerItems } from '@/lib/tickers'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://worldcityhub.com'),
@@ -16,7 +18,12 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Baked ticker snapshot (static conversion): real values in the
+  // HTML for first paint/Google; TickerBarSlot refreshes live in the
+  // browser after load. A failed build-time fetch bakes an empty bar
+  // that the browser refresh fills — never a build failure.
+  const bakedTickerItems = await getMarketTickerItems().catch(() => [])
   // P8 rework (billi FAIL fix) — this layout is deliberately STATIC:
   // no request-header read, no ticker fetch, not async. The ticker
   // fetch lives in TickerBarSlot, a Suspense-wrapped child below, so
@@ -41,13 +48,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Fixed top bar: ticker + navbar */}
         <div className="fixed top-0 left-0 right-0 z-50">
           <Suspense fallback={null}>
-            <TickerBarSlot />
+            <TickerBarSlot initialItems={bakedTickerItems} />
           </Suspense>
           <Navbar />
         </div>
         {/* Spacer: ticker ~28px + navbar 64px */}
         <div style={{ paddingTop: '92px' }}>
           {children}
+          {/* Site footer on every page (20 Dec 2026 self-check: it
+              previously existed only on the home page). */}
+          <Footer />
         </div>
       </body>
     </html>

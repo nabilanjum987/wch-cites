@@ -19,6 +19,7 @@ export interface SearchEntity {
 }
 
 import { getGoldPkr } from '@/lib/gold';
+import { fetchWithTimeout } from './fetch-timeout';
 
 export const SEARCH_ENTITIES: SearchEntity[] = [
   { kind: 'city', name: 'Lahore', sub: 'Punjab, Pakistan', href: '/pakistan/punjab/lahore', lat: 31.5204, lng: 74.3587, tz: 'Asia/Karachi' },
@@ -51,7 +52,7 @@ const WMO: Record<number, string> = {
 
 async function jget(url: string): Promise<any | null> {
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    const res = await fetchWithTimeout(url, { signal: AbortSignal.timeout(6000) });
     if (!res.ok) return null;
     return await res.json();
   } catch {

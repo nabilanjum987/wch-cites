@@ -2,14 +2,14 @@ import { motion } from 'framer-motion';
 
 export type FaithKey = 'islam' | 'christian' | 'hindu' | 'jewish' | 'buddhist' | 'sikh' | 'none';
 
-export const FAITHS: { key: FaithKey; label: string; emoji: string }[] = [
-  { key: 'islam', label: 'Islam', emoji: '☪️' },
-  { key: 'christian', label: 'Christian', emoji: '✝️' },
-  { key: 'hindu', label: 'Hindu', emoji: '🕉️' },
-  { key: 'jewish', label: 'Jewish', emoji: '✡️' },
-  { key: 'buddhist', label: 'Buddhist', emoji: '☸️' },
-  { key: 'sikh', label: 'Sikh', emoji: '🙏' },
-  { key: 'none', label: 'None', emoji: '🧘' },
+export const FAITHS: { key: FaithKey; label: string }[] = [
+  { key: 'islam', label: 'Islam' },
+  { key: 'christian', label: 'Christian' },
+  { key: 'hindu', label: 'Hindu' },
+  { key: 'jewish', label: 'Jewish' },
+  { key: 'buddhist', label: 'Buddhist' },
+  { key: 'sikh', label: 'Sikh' },
+  { key: 'none', label: 'None' },
 ];
 
 interface Props {
@@ -35,7 +35,6 @@ export default function FaithTabs({ active, onChange, accent = '#10b981' }: Prop
                 : { backgroundColor: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.6)', borderColor: 'rgba(255,255,255,0.1)' }
             }
           >
-            <span className="text-base leading-none">{f.emoji}</span>
             <span>{f.label}</span>
           </motion.button>
         );

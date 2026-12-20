@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { GlassCard } from '@/components/ui/GlassCard';
+import { Award } from 'lucide-react';
 import { ANIMATIONS, STAGGER_CONTAINER } from '@/lib/design-system';
 
 interface Achievement {
@@ -46,7 +47,8 @@ export function AchievementsSection({
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           >
             <GlassCard variant="premium" glowColor="orange" className="h-full p-6">
-              <div className="text-4xl mb-4">{achievement.icon}</div>
+              {/* Lucide icon, never the emoji stored in the record (20 Dec check). */}
+              <Award className="mb-4 h-8 w-8 text-amber-400" aria-hidden="true" />
               <h3 className="text-xl font-bold text-white mb-2">{achievement.title}</h3>
               <p className="text-gray-400 text-sm">{achievement.description}</p>
             </GlassCard>

@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import NewsClient, { type WorldNewsItem } from './NewsClient';
+import NewsHubClient from './NewsHubClient';
 import JsonLd from '@/components/seo/JsonLd';
 import { hubBreadcrumbJsonLd, hubWebPageJsonLd } from '@/lib/seo/hub';
 import { HubQuestions, type AeoFaq } from '@/components/aeo/HubQuestions';
-import { fetchWorldNews, gnewsSearch, timeAgo, regionForCountry, type NewsArticle } from '@/lib/apis/news';
+import { HUB_CATEGORIES, fetchHubCategory, toHubItems, type HubCategory, type HubNewsItem } from '@/lib/news-hub';
 
 const DESCRIPTION =
   'Aggregated world news by country and city: top stories, business, sports and culture from trusted publishers, refreshed every 15 minutes.';
@@ -35,39 +34,6 @@ const NEWS_FAQS: AeoFaq[] = [
 // render real content (Link Laws L1/L6). Feeds use the existing GNews
 // functions only; a category whose feed is empty shows the hub's honest
 // unavailable state, never invented headlines.
-const HUB_CATEGORIES = [
-  { slug: 'world', label: 'World' },
-  { slug: 'pakistan', label: 'Pakistan' },
-  { slug: 'finance', label: 'Finance' },
-  { slug: 'crypto', label: 'Crypto' },
-  { slug: 'health', label: 'Health' },
-  { slug: 'science', label: 'Discoveries & Science' },
-  { slug: 'technology', label: 'Technology' },
-  { slug: 'sports', label: 'Sports' },
-] as const;
-
-type HubCategory = (typeof HUB_CATEGORIES)[number]['slug'];
-
-async function fetchHubCategory(slug: HubCategory): Promise<NewsArticle[]> {
-  switch (slug) {
-    case 'world':
-      return fetchWorldNews(24);
-    case 'pakistan':
-      return gnewsSearch('Pakistan', 'en', 10, 'all', 'PK');
-    case 'finance':
-      return gnewsSearch('stock market finance economy', 'en', 10, 'finance', '');
-    case 'crypto':
-      return gnewsSearch('bitcoin cryptocurrency', 'en', 10, 'finance', '');
-    case 'health':
-      return gnewsSearch('health medicine', 'en', 10, 'health', '');
-    case 'science':
-      return gnewsSearch('science discovery research', 'en', 10, 'tech', '');
-    case 'technology':
-      return gnewsSearch('technology', 'en', 10, 'tech', '');
-    case 'sports':
-      return gnewsSearch('sports', 'en', 10, 'sports', '');
-  }
-}
 
 // Server wrapper for the global news page. The old page hard-coded twelve
 // invented headlines with fake timestamps attributed to real publishers,
@@ -89,46 +55,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const { category } = await searchParams;
-  const active: HubCategory =
-    HUB_CATEGORIES.find((c) => c.slug === category)?.slug ?? 'world';
-  const articles = await fetchHubCategory(active);
-  const items: WorldNewsItem[] = articles.map((a) => ({
-    region: regionForCountry(a.country || ''),
-    headline: a.title,
-    source: typeof a.source === 'string' ? a.source : a.source.name,
-    time: timeAgo(a.publishedAt),
-    url: a.url,
-  }));
+export default async function Page() {
+  // Baked headlines for every category (static conversion): full
+  // content in the HTML; NewsHubClient reads ?category= in the
+  // browser and refreshes the active stream live.
+  const baked = {} as Record<HubCategory, HubNewsItem[]>;
+  await Promise.all(
+    HUB_CATEGORIES.map(async (c) => {
+      baked[c.slug] = toHubItems(await fetchHubCategory(c.slug).catch(() => []));
+    }),
+  );
   return (
     <>
       <JsonLd data={hubWebPageJsonLd('World News: Top Stories by City & Country', '/news', DESCRIPTION)} />
       <JsonLd data={hubBreadcrumbJsonLd('News', '/news')} />
-      <nav
-        aria-label="News categories"
-        className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4 pt-6"
-      >
-        {HUB_CATEGORIES.map((c) => (
-          <Link
-            key={c.slug}
-            href={c.slug === 'world' ? '/news' : `/news?category=${c.slug}`}
-            aria-current={active === c.slug ? 'page' : undefined}
-            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
-              active === c.slug
-                ? 'border-cyan-400/60 bg-cyan-400/15 font-semibold text-cyan-200'
-                : 'border-white/15 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
-            }`}
-          >
-            {c.label}
-          </Link>
-        ))}
-      </nav>
-      <NewsClient items={items} />
+      <NewsHubClient baked={baked} />
       <div className="bg-[#0a0e1a] px-6 pb-16 text-white">
         <div className="mx-auto max-w-5xl">
           <HubQuestions

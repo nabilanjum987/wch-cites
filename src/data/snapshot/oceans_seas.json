@@ -1,0 +1,184 @@
+[
+ {
+  "id": "1990f5d4-1c32-4202-b1bb-9b9fa65d6fee",
+  "slug": "arabian-sea",
+  "name": "Arabian Sea",
+  "type": "Sea",
+  "parent_ocean": null,
+  "area_km2": 3862000,
+  "max_depth_m": 4652,
+  "avg_temp_c": 27,
+  "bordering_countries": [
+   "India",
+   "Pakistan",
+   "Oman",
+   "Yemen",
+   "Somalia"
+  ],
+  "major_ports": [
+   "Karachi",
+   "Mumbai",
+   "Muscat",
+   "Aden"
+  ],
+  "shipping_routes": null,
+  "marine_species": 5000,
+  "economic_value": null,
+  "lat_center": 16,
+  "lng_center": 65,
+  "hero_image": null,
+  "description": "One of the world's busiest shipping lanes for Gulf oil",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "28af12ac-93e3-46de-93da-86b26499cc5a",
+  "slug": "mediterranean-sea",
+  "name": "Mediterranean Sea",
+  "type": "Sea",
+  "parent_ocean": null,
+  "area_km2": 2500000,
+  "max_depth_m": 5267,
+  "avg_temp_c": 18,
+  "bordering_countries": [
+   "Spain",
+   "France",
+   "Italy",
+   "Greece",
+   "Turkey"
+  ],
+  "major_ports": [
+   "Barcelona",
+   "Marseille",
+   "Piraeus",
+   "Alexandria"
+  ],
+  "shipping_routes": null,
+  "marine_species": 10000,
+  "economic_value": null,
+  "lat_center": 36,
+  "lng_center": 15,
+  "hero_image": null,
+  "description": "Sea of ancient civilisations, connecting Europe, Africa, and Asia",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "6b0d2246-c593-4032-9317-3ffc8d6d7301",
+  "slug": "atlantic-ocean",
+  "name": "Atlantic Ocean",
+  "type": "Ocean",
+  "parent_ocean": null,
+  "area_km2": 106460000,
+  "max_depth_m": 8376,
+  "avg_temp_c": 10,
+  "bordering_countries": [
+   "USA",
+   "Brazil",
+   "UK",
+   "France",
+   "Nigeria"
+  ],
+  "major_ports": [
+   "Rotterdam",
+   "New York",
+   "Santos",
+   "Lagos"
+  ],
+  "shipping_routes": null,
+  "marine_species": 80000,
+  "economic_value": null,
+  "lat_center": 0,
+  "lng_center": -30,
+  "hero_image": null,
+  "description": "Second-largest ocean, historically the route for European exploration",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "91eb7c88-b22c-49f1-a387-a0bd72efc2b1",
+  "slug": "pacific-ocean",
+  "name": "Pacific Ocean",
+  "type": "Ocean",
+  "parent_ocean": null,
+  "area_km2": 165250000,
+  "max_depth_m": 10924,
+  "avg_temp_c": 14,
+  "bordering_countries": [
+   "USA",
+   "China",
+   "Japan",
+   "Australia"
+  ],
+  "major_ports": [
+   "Shanghai",
+   "Singapore",
+   "Los Angeles",
+   "Tokyo"
+  ],
+  "shipping_routes": null,
+  "marine_species": 150000,
+  "economic_value": null,
+  "lat_center": 0,
+  "lng_center": -160,
+  "hero_image": null,
+  "description": "World's largest and deepest ocean, covering 30% of Earth's surface",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "9f83537b-f41e-4643-aa28-8989d5a5e2a4",
+  "slug": "indian-ocean",
+  "name": "Indian Ocean",
+  "type": "Ocean",
+  "parent_ocean": null,
+  "area_km2": 70560000,
+  "max_depth_m": 7906,
+  "avg_temp_c": 24,
+  "bordering_countries": [
+   "India",
+   "Australia",
+   "Indonesia",
+   "South Africa"
+  ],
+  "major_ports": [
+   "Mumbai",
+   "Singapore",
+   "Colombo",
+   "Durban"
+  ],
+  "shipping_routes": null,
+  "marine_species": 70000,
+  "economic_value": null,
+  "lat_center": -20,
+  "lng_center": 80,
+  "hero_image": null,
+  "description": "Third-largest ocean, warmest of all oceans, critical for global trade",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ },
+ {
+  "id": "af43b1ee-2d64-4d58-a253-b8e189d90186",
+  "slug": "red-sea",
+  "name": "Red Sea",
+  "type": "Sea",
+  "parent_ocean": null,
+  "area_km2": 438000,
+  "max_depth_m": 3040,
+  "avg_temp_c": 28,
+  "bordering_countries": [
+   "Egypt",
+   "Saudi Arabia",
+   "Yemen",
+   "Eritrea"
+  ],
+  "major_ports": [
+   "Suez",
+   "Jeddah",
+   "Aqaba"
+  ],
+  "shipping_routes": null,
+  "marine_species": 1000,
+  "economic_value": null,
+  "lat_center": 20,
+  "lng_center": 38,
+  "hero_image": null,
+  "description": "Strategic waterway connecting Mediterranean to Indian Ocean via Suez",
+  "created_at": "2026-06-26 04:01:51.450944+00"
+ }
+]

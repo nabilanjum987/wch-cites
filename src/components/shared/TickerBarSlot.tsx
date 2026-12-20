@@ -3,43 +3,40 @@
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import TickerBar from '@/components/shared/TickerBar'
-import type { MarketItem } from '@/lib/tickers'
+import { getMarketTickerItems, PUBLISHED_CITIES, type MarketItem } from '@/lib/tickers'
 
-// Fix batch (4 Nov 2026): this slot used to be an async server
-// component reading the x-wch-pathname request header. A headers()
-// read anywhere in the root layout tree opted EVERY route into
-// dynamic rendering (Cache-Control: private, no-store), which blocked
-// ISR for the whole site — the city route's revalidate = 300 could
-// never engage. The slot now derives the page city from the client
-// pathname (the same 3rd-segment rule as before) and fetches the
-// items from /api/ticker, where the original server logic runs
-// unchanged: same items, same Lahore fallback, same prayer gate.
-// Until the fetch lands the slot renders nothing — the same null the
-// old Suspense fallback rendered while the server fetch streamed in.
-// TickerBar itself is untouched, so the ticker's content, appearance
-// and gating are identical; only the delivery path changed.
-export default function TickerBarSlot() {
+// Static conversion (20 Dec 2026): the ticker's live layer must not
+// die with static hosting. The layout bakes a snapshot at build time
+// (initialItems, so first paint + Google see real values), then this
+// slot refreshes every item in the visitor's browser on load and
+// every 5 minutes — gold, silver, FX, BTC, Brent, Fear & Greed,
+// population tick and next prayer (local solar formula). All sources
+// are keyless public endpoints; a failed refresh keeps the last good
+// values instead of blanking the bar.
+export default function TickerBarSlot({ initialItems = [] }: { initialItems?: MarketItem[] }) {
   const pathname = usePathname() ?? ''
   const segs = pathname.split('/').filter(Boolean)
   const pageCity = segs.length >= 3 ? segs[2] : undefined
-  const [data, setData] = useState<{ items: MarketItem[]; gatePrayer: boolean } | null>(null)
+  const gatePrayer = !PUBLISHED_CITIES.some((c) => c.slug === pageCity)
+  const [items, setItems] = useState<MarketItem[]>(initialItems)
 
   useEffect(() => {
     let live = true
-    const url = pageCity ? `/api/ticker?city=${encodeURIComponent(pageCity)}` : '/api/ticker'
-    fetch(url)
-      .then((r) => r.json())
-      .then((d) => {
-        if (live) setData({ items: Array.isArray(d?.items) ? d.items : [], gatePrayer: !!d?.gatePrayer })
-      })
-      .catch(() => {
-        if (live) setData({ items: [], gatePrayer: true })
-      })
+    const refresh = () => {
+      getMarketTickerItems(pageCity)
+        .then((fresh) => {
+          if (live && fresh.length > 0) setItems(fresh)
+        })
+        .catch(() => { /* keep last good values */ })
+    }
+    refresh()
+    const id = setInterval(refresh, 5 * 60 * 1000)
     return () => {
       live = false
+      clearInterval(id)
     }
   }, [pageCity])
 
-  if (!data) return null
-  return <TickerBar items={data.items} gatePrayer={data.gatePrayer} />
+  if (items.length === 0) return null
+  return <TickerBar items={items} gatePrayer={gatePrayer} />
 }

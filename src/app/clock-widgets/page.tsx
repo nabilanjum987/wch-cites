@@ -72,12 +72,8 @@ const breadcrumbSchema = {
   ],
 };
 
-export default async function ClockWidgetsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ city?: string }>;
-}) {
-  const { city } = await searchParams;
+export default function ClockWidgetsPage() {
+  // Static page; ?city= is read client-side by WidgetBuilder.
 
   return (
     <main className="min-h-screen bg-[#0a0e1a] px-6 py-16 text-white">
@@ -102,7 +98,7 @@ export default async function ClockWidgetsPage({
           where you want the clock, a sidebar, a footer, a contact page. That is the whole
           process: nothing to install, nothing to maintain, and the clock looks after itself.
         </p>
-        <WidgetBuilder initialCity={city ?? ''} />
+        <WidgetBuilder initialCity="" />
 
         <h2 id="take" className="mb-3 mt-14 text-2xl font-bold">
           Take a clock with you

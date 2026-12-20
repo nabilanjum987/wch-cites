@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { CAPITALS } from '@/lib/capitals-table';
 import CapitalsTable, { type CapitalRowWithTemp } from '@/components/countries/CapitalsTable';
+import ContinentDetailClient from './ContinentDetailClient';
 import JsonLd from '@/components/seo/JsonLd';
 import { hubBreadcrumbJsonLd, hubWebPageJsonLd } from '@/lib/seo/hub';
 import { HubQuestions, type AeoFaq } from '@/components/aeo/HubQuestions';
@@ -96,45 +97,21 @@ const COUNTRIES_BY_CONTINENT: Record<string, CountryEntry[]> = {
   antarctica: [],
 };
 
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ continent?: string }>;
-}): Promise<Metadata> {
-  const { continent } = await searchParams;
-  const meta = CONTINENTS.find((c) => c.slug === continent);
-  if (!meta) {
-    // A5: the hub overview carries the "countries of the world"
-    // keyword in its title (37 chars) and description (127 chars).
-    // Continent-detail metadata below is unchanged.
-    return {
-      title: 'Countries of the World | WorldCityHub',
-      description:
-        'Countries of the world, every capital with live time and temperature, and full country guides as they go live on WorldCityHub.',
-      alternates: { canonical: 'https://worldcityhub.com/countries' },
-    };
-  }
-  return {
-    title: `Countries in ${meta.name} | WorldCityHub`,
-    description: `Explore countries and cities in ${meta.name} on WorldCityHub. ${meta.desc}.`,
-    alternates: { canonical: `https://worldcityhub.com/countries?continent=${meta.slug}` },
-  };
-}
+export const metadata: Metadata = {
+  title: 'Countries of the World | WorldCityHub',
+  description:
+    'Countries of the world, every capital with live time and temperature, and full country guides as they go live on WorldCityHub.',
+  alternates: { canonical: 'https://worldcityhub.com/countries' },
+};
 
-export default async function CountriesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ continent?: string }>;
-}) {
-  const { continent } = await searchParams;
-  const activeContinent = CONTINENTS.find((c) => c.slug === continent);
-  const capitalTemps = !activeContinent ? await fetchCapitalTemps() : [];
+export default async function CountriesPage() {
+  // Static overview baked in full; ?continent= detail is read in the
+  // browser by ContinentDetailClient (static conversion).
+  const capitalTemps = await fetchCapitalTemps();
   const capitalRows: CapitalRowWithTemp[] = CAPITALS.map((c, i) => ({ ...c, tempC: capitalTemps[i] ?? null }));
 
-  // ── Overview mode: no continent selected, show all 7 ──────────────────────
-  if (!activeContinent) {
-    // ItemList built from the SAME CAPITALS rows the table below renders.
-    const capitalsItemList = {
+  // ItemList built from the SAME CAPITALS rows the table below renders.
+  const capitalsItemList = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'World Capitals',
@@ -145,8 +122,9 @@ export default async function CountriesPage({
         name: `${c.capital}, ${c.country}`,
         url: `${BASE}/${c.countrySlug}`,
       })),
-    };
-    return (
+  };
+  return (
+    <ContinentDetailClient continents={CONTINENTS} countriesByContinent={COUNTRIES_BY_CONTINENT}>
       <main className="min-h-screen bg-[#0a0e1a] text-white px-6 py-16">
         <JsonLd data={hubWebPageJsonLd('Countries of the World', '/countries', HUB_DESCRIPTION)} />
         <JsonLd data={hubBreadcrumbJsonLd('Countries', '/countries')} />
@@ -276,52 +254,6 @@ export default async function CountriesPage({
           />
         </div>
       </main>
-    );
-  }
-
-  // ── Detail mode: a specific continent ──────────────────────────────────────
-  const countries = COUNTRIES_BY_CONTINENT[activeContinent.slug] ?? [];
-
-  return (
-    <main className="min-h-screen bg-[#0a0e1a] text-white px-6 py-16">
-      <div className="max-w-4xl mx-auto">
-        <Link href="/countries" className="text-white/40 hover:text-white/70 text-sm mb-6 inline-block">
-          ← All continents
-        </Link>
-        <div className="flex items-center gap-3 mb-3">
-          <span className="text-4xl">{activeContinent.emoji}</span>
-          <h1 className="text-4xl md:text-5xl font-bold">{activeContinent.name}</h1>
-        </div>
-        <p className="text-white/60 text-lg mb-10 max-w-xl">{activeContinent.desc}</p>
-
-        {countries.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-12">
-            {countries.map((c) => (
-              <Link
-                key={c.slug}
-                href={`/${c.slug}`}
-                className="no-underline flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition-colors"
-              >
-                <span className="text-2xl">{c.flag}</span>
-                <span className="font-semibold">{c.name}</span>
-                {c.live && (
-                  <span className="ml-auto rounded-full bg-emerald-400/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                    Full guide live
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
-        ) : null}
-
-        <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-6">
-          <p className="text-white/70">
-            {countries.length > 0
-              ? `More ${activeContinent.name} countries are being added regularly as we build out full city and country profiles. Every live guide follows the same verified template, real data only, with its sources named on the page.`
-              : `No ${activeContinent.name} countries are live yet, we're adding countries and capitals one at a time. Check back soon.`}
-          </p>
-        </div>
-      </div>
-    </main>
+    </ContinentDetailClient>
   );
 }
