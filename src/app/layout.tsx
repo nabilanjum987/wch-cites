@@ -4,6 +4,7 @@ import './globals.css'
 import Navbar from '@/components/shared/Navbar'
 import Footer from '@/components/shared/Footer'
 import TickerBarSlot from '@/components/shared/TickerBarSlot'
+import GlobalAssistant from '@/components/shared/GlobalAssistant'
 import { getMarketTickerItems } from '@/lib/tickers'
 
 export const metadata: Metadata = {
@@ -59,6 +60,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               previously existed only on the home page). */}
           <Footer />
         </div>
+        {/* Globe mascot chatbot launcher on every page (20 Dec 2026:
+            the only launcher, the round button is gone). */}
+        <GlobalAssistant />
       </body>
     </html>
   )

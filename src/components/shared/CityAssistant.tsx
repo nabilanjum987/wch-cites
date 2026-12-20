@@ -20,15 +20,17 @@
 // its host page does not carry.
 
 import { useEffect, useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
-import { Globe, MessageCircle } from 'lucide-react';
+import { Globe } from 'lucide-react';
 
-// Billi the mascot (8 Nov 2026): the assistant's face and launcher
-// companion. Loaded lazily as its own client chunk after first paint.
-// Clicking Billi dispatches the same 'wch:open-assistant' event this
-// file already listens for, so the panel opens exactly as it does
-// from the launcher. Nothing about the bot itself changes.
-const BilliMascot = dynamic(() => import('@/components/mascot/Mascot'), { ssr: false });
+// The globe mascot is the ONLY chatbot launcher (owner order,
+// 20 Dec 2026: "doosra gola khatam kar do"). It lives in
+// GlobalAssistant (root layout, every page); the old round launcher
+// button that used to render here is gone. This component renders
+// only the panel. A page-level instance registers its presence on
+// document.body so GlobalAssistant routes globe clicks to this
+// panel; the generic fallback instance (fallback prop, pages with
+// no page-level assistant) is controlled by GlobalAssistant and
+// neither registers nor listens, so exactly one panel ever opens.
 
 export interface AssistantPrayerTimes {
   Fajr?: string;
@@ -294,8 +296,23 @@ export function OpenAssistantButton() {
   );
 }
 
-export default function CityAssistant({ snapshot }: { snapshot: AssistantSnapshot }) {
-  const [open, setOpen] = useState(false);
+export default function CityAssistant({
+  snapshot,
+  fallback = false,
+  open: controlledOpen,
+  onOpenChange,
+}: {
+  snapshot: AssistantSnapshot;
+  fallback?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (v: boolean) => {
+    if (controlledOpen === undefined) setInternalOpen(v);
+    onOpenChange?.(v);
+  };
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<BotMessage[]>([
     {
@@ -308,10 +325,16 @@ export default function CityAssistant({ snapshot }: { snapshot: AssistantSnapsho
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (fallback) return;
+    document.body.dataset.wchPageAssistant = '1';
     const handler = () => setOpen(true);
     window.addEventListener('wch:open-assistant', handler);
-    return () => window.removeEventListener('wch:open-assistant', handler);
-  }, []);
+    return () => {
+      delete document.body.dataset.wchPageAssistant;
+      window.removeEventListener('wch:open-assistant', handler);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fallback]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -323,35 +346,8 @@ export default function CityAssistant({ snapshot }: { snapshot: AssistantSnapsho
     setMessages((prev) => [...prev, { role: 'user', text: trimmed }, matchAnswer(trimmed, snapshot)]);
   };
 
-  // A city page's basePath is /country/province/city (3 segments);
-  // country, province and homepage snapshots carry fewer.
-  const isCityPage = snapshot.basePath.split('/').filter(Boolean).length >= 3;
-
   return (
     <>
-      {/* Floating launcher: small circle, bottom-right, clear of the
-          safe area. Shrunk in the 20 Dec 2026 self-check fix so it
-          covers as little page content as possible; the footer
-          carries matching bottom padding. */}
-      <button
-        type="button"
-        aria-label={`${snapshot.scopeName} Assistant: open chat`}
-        title={`${snapshot.scopeName} Assistant`}
-        onClick={() => setOpen((v) => !v)}
-        className="fixed z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-lg transition hover:scale-105"
-        style={{
-          backgroundColor: '#0C7A3D',
-          border: '2px solid rgba(200,169,81,0.7)',
-          bottom: 'calc(1rem + env(safe-area-inset-bottom))',
-          right: 'calc(1rem + env(safe-area-inset-right))',
-        }}
-      >
-        <Globe className="w-6 h-6 text-white" aria-hidden="true" />
-        <span className="absolute -bottom-0.5 -right-0.5 flex items-center justify-center w-4 h-4 rounded-full" style={{ backgroundColor: '#C8A951' }} aria-hidden="true">
-          <MessageCircle className="w-2.5 h-2.5 text-black" />
-        </span>
-      </button>
-
       {open && (
         <div
           role="dialog"
@@ -439,10 +435,6 @@ export default function CityAssistant({ snapshot }: { snapshot: AssistantSnapsho
         </div>
       )}
 
-      {/* Billi the mascot: walks the screen once per session, then
-          sits beside the launcher above. Pure companion, the chat it
-          opens is the panel rendered by this same component. */}
-      <BilliMascot scopeName={snapshot.scopeName} cityPage={isCityPage} />
     </>
   );
 }

@@ -1,40 +1,44 @@
 'use client';
 
-// Billi, the WorldCityHub mascot (owner order, 8 Nov 2026: the mascot
-// ships before launch and it MOVES ON THE WHOLE SCREEN).
+// The WorldCityHub globe mascot (owner order, 20 Dec 2026: replace
+// the Billi cat with a world/globe character; behaviour unchanged
+// from the approved 8 Nov 2026 routine).
 //
-// Behaviour, exactly as approved from the owner's sample: Billi walks
-// in along the bottom of the screen across its full width, stops
-// midway, waves with a greeting bubble, then walks on and settles
-// beside the CityAssistant launcher as a small idle figure. Clicking
-// Billi does what clicking the launcher does: it opens the existing
-// assistant panel (the same 'wch:open-assistant' window event the
-// in-page Start Chat button already uses). The assistant itself is
-// final and untouched: no answers, panel content or quick buttons
-// change here.
+// Behaviour, exactly as approved from the owner's sample: the globe
+// walks in along the bottom of the screen across its full width,
+// stops midway, waves with a greeting bubble, then walks on and
+// settles in the bottom-right corner as a small idle figure. Since
+// 20 Dec 2026 (owner order: "doosra gola khatam kar do") the globe
+// is the ONLY chatbot launcher on every page: the old round
+// CityAssistant button is gone, and clicking the globe opens the
+// assistant panel via the onOpen callback from GlobalAssistant
+// (page-level panel where the page carries one, generic fallback
+// panel everywhere else). The assistant itself is final and
+// untouched: no answers, panel content or quick buttons change.
 //
 // The full routine runs ONCE per session (sessionStorage flag). On
 // later pages of the same session, and for visitors who prefer
-// reduced motion, Billi appears directly in the settled spot. A tiny
-// dismiss button hides Billi for the rest of the session. The walkway
-// never blocks the page: the fixed layer is click-through and only
-// the mascot itself takes pointer events.
+// reduced motion, the globe appears directly in the settled spot.
+// The tiny x during the walk only skips the routine and settles the
+// globe; it never removes it, because the globe is now the only
+// chat entry point. The
+// walkway never blocks the page: the fixed layer is click-through
+// and only the mascot itself takes pointer events.
 
 import { useEffect, useRef, useState } from 'react';
 
-const SEEN_KEY = 'wch-billi-seen';
-const DISMISSED_KEY = 'wch-billi-dismissed';
+const SEEN_KEY = 'wch-globe-seen';
 
-const CITY_GREETING = 'Assalam o Alaikum! Main Billi. Is sheher ke bare mein kuch poochna hai?';
-const GENERAL_GREETING = 'Hello! I am Billi, your WorldCityHub guide. Tap me to open the chat.';
+const CITY_GREETING = 'Assalam o Alaikum! Is sheher ke bare mein kuch poochna hai?';
+const GENERAL_GREETING = 'Hello! I am your WorldCityHub guide. Tap me to open the chat.';
 
 type Pose = 'walk' | 'wave' | 'sit';
 type Phase = 'offscreen' | 'walk-in' | 'wave' | 'walk-over' | 'settled';
 
 const ASPECT: Record<Pose, number> = {
-  walk: 350 / 420,
-  wave: 361 / 420,
-  sit: 359 / 420,
+  walk: 360 / 420,
+  wave: 360 / 420,
+  sit: 360 / 420,
 };
 
 function storageGet(key: string): string | null {
@@ -54,9 +58,8 @@ function storageSet(key: string): void {
   }
 }
 
-export default function Mascot({ scopeName, cityPage }: { scopeName: string; cityPage: boolean }) {
+export default function Mascot({ cityPage, onOpen }: { cityPage: boolean; onOpen?: () => void }) {
   const [ready, setReady] = useState(false);
-  const [gone, setGone] = useState(false);
   const [phase, setPhase] = useState<Phase>('offscreen');
   const [pose, setPose] = useState<Pose>('walk');
   const [x, setX] = useState(-200);
@@ -71,10 +74,10 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
   const sitH = () => (isMobile() ? 48 : 56);
   const heightFor = (p: Pose) => (p === 'sit' ? sitH() : walkH());
   const widthFor = (p: Pose) => heightFor(p) * ASPECT[p];
-  // Settled spot: sitting Billi's right edge sits 72px from the right
-  // edge of the screen, just left of the assistant launcher circle
-  // (launcher: right 16px + safe area, width 48px, 8px gap).
-  const settleX = () => Math.max(8, window.innerWidth - 72 - widthFor('sit'));
+  // Settled spot: bottom-right corner where the old round launcher
+  // sat (right edge 16px from the screen edge). The globe alone is
+  // the chatbot launcher now, so it takes that corner itself.
+  const settleX = () => Math.max(8, window.innerWidth - 16 - widthFor('sit'));
   const midX = () => Math.max(8, window.innerWidth * 0.44 - widthFor('wave') / 2);
 
   const clearTimers = () => {
@@ -95,10 +98,6 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
   };
 
   useEffect(() => {
-    if (storageGet(DISMISSED_KEY)) {
-      setGone(true);
-      return;
-    }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const seen = storageGet(SEEN_KEY) !== null;
     if (reduced || seen) {
@@ -145,7 +144,7 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Keep the settled spot glued beside the launcher on resize.
+  // Keep the settled spot glued to the corner on resize.
   useEffect(() => {
     const onResize = () => {
       if (phase === 'settled') {
@@ -158,25 +157,28 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
-  if (!ready || gone) return null;
+  if (!ready) return null;
 
   const walking = phase === 'walk-in' || phase === 'walk-over';
   const imgClass = walking
-    ? 'wch-billi-bob-fast'
+    ? 'wch-mascot-bob-fast'
     : phase === 'wave'
-      ? 'wch-billi-rock'
-      : 'wch-billi-bob-slow';
+      ? 'wch-mascot-rock'
+      : 'wch-mascot-bob-slow';
   const h = heightFor(pose);
 
   const openChat = () => {
     if (phase !== 'settled') settleNow(450);
-    window.dispatchEvent(new CustomEvent('wch:open-assistant'));
+    if (onOpen) onOpen();
+    else window.dispatchEvent(new CustomEvent('wch:open-assistant'));
   };
 
-  const dismiss = () => {
-    storageSet(DISMISSED_KEY);
-    clearTimers();
-    setGone(true);
+  // The x only skips the walk routine and settles the globe in its
+  // corner. It must never remove the globe: it is the only chat
+  // entry point on the page.
+  const skipRoutine = () => {
+    storageSet(SEEN_KEY);
+    settleNow(450);
   };
 
   return (
@@ -193,34 +195,34 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
       }}
     >
       <style>{`
-        @keyframes wch-billi-bob-fast {
+        @keyframes wch-mascot-bob-fast {
           0%, 100% { transform: translateY(0); }
           50% { transform: translateY(-5px); }
         }
-        @keyframes wch-billi-bob-slow {
+        @keyframes wch-mascot-bob-slow {
           0%, 100% { transform: translateY(0); }
           50% { transform: translateY(-2.5px); }
         }
-        @keyframes wch-billi-rock {
+        @keyframes wch-mascot-rock {
           0%, 100% { transform: rotate(-2deg); }
           50% { transform: rotate(2.5deg); }
         }
-        @keyframes wch-billi-pop {
+        @keyframes wch-mascot-pop {
           from { opacity: 0; transform: translate(-50%, 6px) scale(0.92); }
           to { opacity: 1; transform: translate(-50%, 0) scale(1); }
         }
-        .wch-billi-bob-fast { animation: wch-billi-bob-fast 0.36s ease-in-out infinite; }
-        .wch-billi-bob-slow { animation: wch-billi-bob-slow 2.8s ease-in-out infinite; }
-        .wch-billi-rock { animation: wch-billi-rock 0.55s ease-in-out infinite; transform-origin: 50% 85%; }
-        .wch-billi-bubble { animation: wch-billi-pop 0.28s ease-out both; }
+        .wch-mascot-bob-fast { animation: wch-mascot-bob-fast 0.36s ease-in-out infinite; }
+        .wch-mascot-bob-slow { animation: wch-mascot-bob-slow 2.8s ease-in-out infinite; }
+        .wch-mascot-rock { animation: wch-mascot-rock 0.55s ease-in-out infinite; transform-origin: 50% 85%; }
+        .wch-mascot-bubble { animation: wch-mascot-pop 0.28s ease-out both; }
         @media (prefers-reduced-motion: reduce) {
-          .wch-billi-bob-fast, .wch-billi-bob-slow, .wch-billi-rock, .wch-billi-bubble { animation: none; }
+          .wch-mascot-bob-fast, .wch-mascot-bob-slow, .wch-mascot-rock, .wch-mascot-bubble { animation: none; }
         }
       `}</style>
       <div className="relative" style={{ width: widthFor(pose), height: h }}>
         {bubble && (
           <div
-            className="wch-billi-bubble absolute left-1/2 z-10 rounded-2xl px-3 py-2 text-[13px] leading-snug shadow-xl"
+            className="wch-mascot-bubble absolute left-1/2 z-10 rounded-2xl px-3 py-2 text-[13px] leading-snug shadow-xl"
             style={{
               bottom: 'calc(100% + 10px)',
               transform: 'translate(-50%, 0)',
@@ -250,14 +252,14 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
         <button
           type="button"
           onClick={openChat}
-          aria-label={`Billi the mascot: open the ${scopeName} assistant chat`}
-          title="Billi: open the assistant chat"
+          aria-label="Open WorldCityHub chat assistant"
+          title="Open WorldCityHub chat assistant"
           className="block border-0 bg-transparent p-0 cursor-pointer transition hover:scale-105"
           style={{ pointerEvents: 'auto', width: widthFor(pose), height: h }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`/images/mascot/${pose}.webp`}
+            src={`/images/mascot/globe-${pose}.svg`}
             alt=""
             draggable={false}
             loading="lazy"
@@ -265,11 +267,12 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
             style={{ width: widthFor(pose), height: h, display: 'block', userSelect: 'none' }}
           />
         </button>
+        {phase !== 'settled' && (
         <button
           type="button"
-          onClick={dismiss}
-          aria-label="Hide Billi for this visit"
-          title="Hide Billi for this visit"
+          onClick={skipRoutine}
+          aria-label="Skip the mascot walk"
+          title="Skip the mascot walk"
           className="absolute flex items-center justify-center rounded-full text-white cursor-pointer"
           style={{
             top: -4,
@@ -286,6 +289,7 @@ export default function Mascot({ scopeName, cityPage }: { scopeName: string; cit
         >
           ×
         </button>
+        )}
       </div>
     </div>
   );
