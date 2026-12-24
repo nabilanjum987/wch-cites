@@ -70,6 +70,31 @@ function fmt(hours: number): string {
 }
 
 /**
+ * UTC offset (hours) of an IANA timezone at an instant, DST included,
+ * via Intl's longOffset name ("GMT+03:00"). Batch A (22 Dec 2026):
+ * the nearby/world/compare tables compute cities outside Pakistan
+ * (Istanbul UTC+3, London BST, New York EDT), where estimating the
+ * offset from longitude alone is an hour wrong for part of the year.
+ * Falls back to 0 if the name cannot be parsed.
+ */
+export function utcOffsetHours(timezone: string, instant: Date = new Date()): number {
+  try {
+    const name = new Intl.DateTimeFormat('en-US', {
+      timeZone: timezone,
+      timeZoneName: 'longOffset',
+    })
+      .formatToParts(instant)
+      .find((p) => p.type === 'timeZoneName')?.value;
+    const m = name?.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+    if (!m) return 0;
+    const sign = m[1] === '-' ? -1 : 1;
+    return sign * (Number(m[2]) + Number(m[3] ?? 0) / 60);
+  } catch {
+    return 0;
+  }
+}
+
+/**
  * Compute prayer times for a date/coordinate.
  * tzOffsetHours: UTC offset of the place (Pakistan = 5). When omitted
  * it is estimated from longitude — exact for the site's built cities

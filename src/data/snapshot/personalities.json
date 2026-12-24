@@ -24,7 +24,7 @@
   "city_name": "Islamabad",
   "province_name": "Islamabad Capital Territory",
   "country_name": "Pakistan",
-  "summary": "Benazir Bhutto, born in Karachi, led the Pakistan Peoples Party from exile to power and twice governed from Islamabad as prime minister — the first woman to lead a Muslim-majority country. She was assassinated in Rawalpindi in 2007 while campaigning for a third term.",
+  "summary": "Benazir Bhutto, born in Karachi, led the Pakistan Peoples Party from exile to power and twice governed from Islamabad as prime minister, the first woman to lead a Muslim-majority country. She was assassinated in Rawalpindi in 2007 while campaigning for a third term.",
   "timeline": [
    {
     "year": "1953",
@@ -121,7 +121,7 @@
   "city_name": "Mardan",
   "province_name": "Khyber Pakhtunkhwa",
   "country_name": "Pakistan",
-  "summary": "Ameer Haider Khan Hoti of Mardan led Khyber Pakhtunkhwa as its chief minister from 2008 to 2013 — the ANP government that governed through the province's hardest militancy years and renamed the province itself in the 18th Amendment era.",
+  "summary": "Ameer Haider Khan Hoti of Mardan led Khyber Pakhtunkhwa as its chief minister from 2008 to 2013, the ANP government that governed through the province's hardest militancy years and renamed the province itself in the 18th Amendment era.",
   "timeline": [
    {
     "year": "1971",
@@ -210,7 +210,7 @@
    {
     "year": "1994",
     "title": "Shaukat Khanum Hospital",
-    "description": "Opened Pakistan's first dedicated cancer hospital, where — by the hospital's own published figures — more than 75% of patients are treated free of charge or with financial support."
+    "description": "Opened Pakistan's first dedicated cancer hospital, where, by the hospital's own published figures, more than 75% of patients are treated free of charge or with financial support."
    },
    {
     "year": "1996",
@@ -250,7 +250,7 @@
   "description_sections": [
    {
     "title": "Cricket Career",
-    "content": "Imran Khan played international cricket for Pakistan from 1971 to 1992, captaining the side for much of that period. His all-round ability — combining 362 Test wickets with 3,807 Test runs — placed him among the greatest all-rounders of the 20th century."
+    "content": "Imran Khan played international cricket for Pakistan from 1971 to 1992, captaining the side for much of that period. His all-round ability, combining 362 Test wickets with 3,807 Test runs, placed him among the greatest all-rounders of the 20th century."
    },
    {
     "title": "Humanitarian Work",
@@ -272,7 +272,7 @@
    {
     "icon": "🏆",
     "title": "World Cup Champion",
-    "description": "Led Pakistan to the 1992 Cricket World Cup — the team's only World Cup win."
+    "description": "Led Pakistan to the 1992 Cricket World Cup, the team's only World Cup win."
    },
    {
     "icon": "🏥",
@@ -316,12 +316,12 @@
   "city_name": "Bahawalpur",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Nawab Bahawal Khan I, of the Daudpotra Abbasi family, founded Bahawalpur in 1748 after migrating from Sindh, and made it his clan's capital in place of Derawar. The city still carries his name. (Dates are year-precise at best on Wikidata: born c. 1715, died 12 June 1750.)",
+  "summary": "Nawab Bahawal Khan I, of the Daudpotra Abbasi family, founded Bahawalpur in 1748 after migrating from Sindh, and made it his clan's capital in place of Derawar. The city still carries his name.",
   "timeline": [
    {
     "year": "1715",
     "title": "Born",
-    "description": "Born into the Daudpotra family of Sindh (year per Wikidata)."
+    "description": "Born into the Daudpotra family of Sindh around 1715 (year per Wikidata)."
    },
    {
     "year": "1748",
@@ -433,17 +433,17 @@
    {
     "type": "Poem",
     "title": "Mujh Se Pehli Si Mohabbat",
-    "description": "His most quoted poem — a turn from private love to public sorrow."
+    "description": "His most quoted poem, a turn from private love to public sorrow."
    }
   ],
   "quotes": [
    {
     "text": "Mujh se pehli si mohabbat mere mehboob na maang",
-    "context": "From his poem \"Mujh Se Pehli Si Mohabbat\" — Do not ask of me, my love, the love I once had for you"
+    "context": "From his poem \"Mujh Se Pehli Si Mohabbat\", Do not ask of me, my love, the love I once had for you"
    },
    {
     "text": "Bol ke lab azaad hain tere",
-    "context": "From his poem \"Bol\" — Speak, for your lips are free"
+    "context": "From his poem \"Bol\", Speak, for your lips are free"
    }
   ],
   "description_sections": [],
@@ -515,7 +515,7 @@
    {
     "year": "1964",
     "title": "First performance at father's chehlum",
-    "description": "Following his father's death in 1964, sings at his father's chehlum — his first public performance, at age 15 — and trains with his uncles Mubarak Ali Khan and Salamat Ali Khan."
+    "description": "Following his father's death in 1964, sings at his father's chehlum, his first public performance, at age 15, and trains with his uncles Mubarak Ali Khan and Salamat Ali Khan."
    },
    {
     "year": "1965",
@@ -676,7 +676,7 @@
   "city_name": "Lahore",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Noor Jehan, born Allah Rakhi Wasai in Kasur, became the defining voice of South Asian film music — first in Lahore’s studios and Bombay, then as the grande dame of Pakistan’s own cinema. Her wartime anthem singing in 1965 made her a national institution.",
+  "summary": "Noor Jehan, born Allah Rakhi Wasai in Kasur, became the defining voice of South Asian film music, first in Lahore’s studios and Bombay, then as the grande dame of Pakistan’s own cinema. Her wartime anthem singing in 1965 made her a national institution.",
   "timeline": [
    {
     "year": "1926",
@@ -822,7 +822,7 @@
   "city_name": "Karachi",
   "province_name": "Sindh",
   "country_name": "Pakistan",
-  "summary": "Sadequain, born Syed Ahmed Ali in Amroha and based in Karachi, fused calligraphy and modern painting into a style recognised worldwide — giant murals, cactus-thorn figures and Quranic calligraphy panels, most of them given away rather than sold. He died in Karachi in 1987.",
+  "summary": "Sadequain, born Syed Ahmed Ali in Amroha and based in Karachi, fused calligraphy and modern painting into a style recognised worldwide, giant murals, cactus-thorn figures and Quranic calligraphy panels, most of them given away rather than sold. He died in Karachi in 1987.",
   "timeline": [
    {
     "year": "1923",
@@ -849,7 +849,7 @@
    {
     "type": "Mural",
     "title": "Frere Hall Ceiling, Karachi",
-    "description": "His vast calligraphic ceiling mural — a Karachi landmark."
+    "description": "His vast calligraphic ceiling mural, a Karachi landmark."
    },
    {
     "type": "Illustration",
@@ -917,7 +917,7 @@
   "city_name": "Lahore",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Ashfaq Ahmed, born in Muktsar and based in Lahore, wrote fiction and drama steeped in Punjabi soil and Sufi reflection. His radio and television presence — above all the storytelling persona of Baba Sahib in \"Zavia\" — made him a household sage across Pakistan.",
+  "summary": "Ashfaq Ahmed, born in Muktsar and based in Lahore, wrote fiction and drama steeped in Punjabi soil and Sufi reflection. His radio and television presence, above all the storytelling persona of Baba Sahib in \"Zavia\", made him a household sage across Pakistan.",
   "timeline": [
    {
     "year": "1925",
@@ -944,7 +944,7 @@
    {
     "type": "Stories",
     "title": "Aik Mohabbat Sau Afsanay",
-    "description": "One love, a hundred tales — his signature story collection."
+    "description": "One love, a hundred tales, his signature story collection."
    },
    {
     "type": "Novel",
@@ -1018,7 +1018,7 @@
   "city_name": "Lahore",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Amrita Pritam, born in Gujranwala and formed in Lahore’s literary circles, became the foremost woman’s voice in Punjabi letters. Her elegy \"Ajj Aakhaan Waris Shah Nu\" — addressed to Punjab’s great Sufi poet amid Partition’s violence — is recited on both sides of the border.",
+  "summary": "Amrita Pritam, born in Gujranwala and formed in Lahore’s literary circles, became the foremost woman’s voice in Punjabi letters. Her elegy \"Ajj Aakhaan Waris Shah Nu\", addressed to Punjab’s great Sufi poet amid Partition’s violence, is recited on both sides of the border.",
   "timeline": [
    {
     "year": "1919",
@@ -1058,13 +1058,13 @@
     "type": "Memoir",
     "year": "1976",
     "title": "Rasidi Ticket",
-    "description": "Her candid autobiography — \"The Revenue Stamp\"."
+    "description": "Her candid autobiography, \"The Revenue Stamp\"."
    }
   ],
   "quotes": [
    {
     "text": "Ajj aakhaan Waris Shah nu, kiton qabran vichon bol.",
-    "context": "Opening of her 1947 elegy: \"Today I call on Waris Shah — speak, from among the graves.\""
+    "context": "Opening of her 1947 elegy: \"Today I call on Waris Shah, speak, from among the graves.\""
    }
   ],
   "description_sections": [],
@@ -1126,12 +1126,12 @@
   "city_name": "Sukkur",
   "province_name": "Sindh",
   "country_name": "Pakistan",
-  "summary": "Mir Muhammad Masum of Bhakkar, in the Sukkur region, was a Mughal-era historian, poet and physician whose Tarikh-i-Masumi (c. 1600) remains a foundational history of Sindh. Sukkur's great minaret — the Minar of Masum Shah — was raised by his son Mir Buzurg in his memory in 1607. (Years per Wikidata Q20101203; the R4B package seed's birth year is corrected here from 1576 to 1538.)",
+  "summary": "Mir Muhammad Masum of Bhakkar, in the Sukkur region, was a Mughal-era historian, poet and physician whose Tarikh-i-Masumi (c. 1600) remains a foundational history of Sindh. Sukkur's great minaret, the Minar of Masum Shah, was raised by his son Mir Buzurg in his memory in 1607.",
   "timeline": [
    {
     "year": "1538",
     "title": "Born",
-    "description": "Born in Bhakkar, in the Sukkur region (year per Wikidata)."
+    "description": "Born in Bhakkar, in the Sukkur region, in 1538 (year per Wikidata)."
    },
    {
     "year": "c. 1600",
@@ -1200,7 +1200,7 @@
   "city_name": "Bahawalpur",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Sadiq Muhammad Khan V, the twelfth and last ruling Nawab of Bahawalpur (r. 1907–1955), was the first princely ruler to pledge his state's resources to the Allied war effort in 1939, and he acceded Bahawalpur to Pakistan on 7 October 1947. His palaces — Noor Mahal, Darbar Mahal, Gulzar Mahal — remain the city's architectural inheritance.",
+  "summary": "Sadiq Muhammad Khan V, the twelfth and last ruling Nawab of Bahawalpur (r. 1907–1955), was the first princely ruler to pledge his state's resources to the Allied war effort in 1939, and he acceded Bahawalpur to Pakistan on 7 October 1947. His palaces, Noor Mahal, Darbar Mahal, Gulzar Mahal, remain the city's architectural inheritance.",
   "timeline": [
    {
     "year": "1904",
@@ -1284,7 +1284,7 @@
   "city_name": "Karachi",
   "province_name": "Sindh",
   "country_name": "Pakistan",
-  "summary": "Fatima Jinnah, born in Karachi, was a dental surgeon who left her practice to stand beside her brother Muhammad Ali Jinnah through the Pakistan Movement. In 1965 she contested the presidency itself, and Pakistan remembers her as Madar-e-Millat — Mother of the Nation.",
+  "summary": "Fatima Jinnah, born in Karachi, was a dental surgeon who left her practice to stand beside her brother Muhammad Ali Jinnah through the Pakistan Movement. In 1965 she contested the presidency itself, and Pakistan remembers her as Madar-e-Millat, Mother of the Nation.",
   "timeline": [
    {
     "year": "1893",
@@ -1380,22 +1380,47 @@
   "city_name": "Sukkur",
   "province_name": "Sindh",
   "country_name": "Pakistan",
-  "summary": "Syed Khurshid Ahmed Shah, born in Sukkur in 1952, is among Pakistan's longest-serving parliamentarians — repeatedly elected from Sukkur since 1988, a federal minister in several governments, and Leader of the Opposition in the National Assembly (2013–18). (Birth date per Wikidata; some references give 13 April 1952.)",
+  "summary": "Syed Khurshid Ahmed Shah, born in Sukkur on 20 April 1952, is among Pakistan's longest-serving parliamentarians. First elected to the Sindh Assembly in 1988 and to the National Assembly in 1990, he has served as a federal minister in several governments and was Leader of the Opposition in the National Assembly from 2013 to 2018. He returned to the National Assembly in 2024 from NA-201 Sukkur-II.",
   "timeline": [
    {
     "year": "1952",
     "title": "Born in Sukkur",
-    "description": "Born in Sukkur, Sindh (date per Wikidata Q17388811)."
+    "description": "Born in Sukkur, Sindh, on 20 April 1952, the date given by Dawn and Wikidata. Wikipedia's opening line gives 13 November 1954, but its own infobox and early-life section give 20 April 1952, so this profile follows Dawn and Wikidata."
    },
    {
     "year": "1988",
-    "title": "Enters the Assembly",
-    "description": "Begins his parliamentary career from Sukkur."
+    "title": "Sindh Assembly",
+    "description": "Elected to the Provincial Assembly of Sindh from Sukkur and serves in the provincial cabinet."
+   },
+   {
+    "year": "1990",
+    "title": "National Assembly",
+    "description": "Elected to the National Assembly from Sukkur for the first time."
+   },
+   {
+    "year": "1993",
+    "title": "Federal Education Minister",
+    "description": "Joins Benazir Bhutto's second federal cabinet as Minister for Education."
    },
    {
     "year": "2013",
     "title": "Opposition Leader",
-    "description": "Becomes Leader of the Opposition in the National Assembly."
+    "description": "Becomes Leader of the Opposition in the National Assembly, serving until 2018."
+   },
+   {
+    "year": "2019",
+    "title": "NAB arrest",
+    "description": "Arrested by the National Accountability Bureau on 18 September 2019 in an assets-beyond-means case."
+   },
+   {
+    "year": "2021",
+    "title": "Bail",
+    "description": "Granted bail by the Supreme Court on 21 October 2021 after more than two years in custody."
+   },
+   {
+    "year": "2024",
+    "title": "Returns to the National Assembly",
+    "description": "Re-elected to the National Assembly from NA-201 Sukkur-II in the 2024 general election."
    }
   ],
   "works": [],
@@ -1413,6 +1438,22 @@
    {
     "url": "https://www.wikidata.org/wiki/Q17388811",
     "name": "Wikidata"
+   },
+   {
+    "url": "https://www.dawn.com/news/729379",
+    "name": "Dawn profile (birth date, 20 April 1952)"
+   },
+   {
+    "url": "https://www.dawn.com/news/1426962",
+    "name": "Dawn profile (1988 Sindh Assembly, 1993 federal education minister)"
+   },
+   {
+    "url": "https://www.dawn.com/news/print/1653197",
+    "name": "Dawn (18 September 2019 NAB arrest, 21 October 2021 Supreme Court bail)"
+   },
+   {
+    "url": "https://www.dawn.com/news/1812646",
+    "name": "Dawn (2024 NA-201 Sukkur-II result)"
    }
   ],
   "verified": true,
@@ -1423,9 +1464,14 @@
     "description": "Led the opposition benches in the National Assembly."
    },
    {
+    "icon": "🎓",
+    "title": "Federal Education Minister (1993)",
+    "description": "Served as federal Minister for Education in Benazir Bhutto's second government."
+   },
+   {
     "icon": "🗳️",
     "title": "Sukkur’s Long-Serving MNA",
-    "description": "Elected from Sukkur constituencies across four decades."
+    "description": "Elected from Sukkur constituencies across four decades, most recently in 2024."
    }
   ]
  },
@@ -1454,7 +1500,7 @@
   "city_name": "Lahore",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Bano Qudsia, born in Amritsar and settled in Lahore after Partition, wrote \"Raja Gidh\" — among the most debated Urdu novels of the twentieth century. Wife of Ashfaq Ahmed, she built her own towering reputation in fiction and drama from Lahore.",
+  "summary": "Bano Qudsia, born in Amritsar and settled in Lahore after Partition, wrote \"Raja Gidh\", among the most debated Urdu novels of the twentieth century. Wife of Ashfaq Ahmed, she built her own towering reputation in fiction and drama from Lahore.",
   "timeline": [
    {
     "year": "1928",
@@ -1477,7 +1523,7 @@
     "type": "Novel",
     "year": "1981",
     "title": "Raja Gidh",
-    "description": "The vulture king — a novel of sin, heredity and society."
+    "description": "The vulture king, a novel of sin, heredity and society."
    },
    {
     "type": "Stories",
@@ -1609,7 +1655,7 @@
     "context": "Address to the United Nations Youth Assembly, 12 July 2013"
    },
    {
-    "text": "I raise up my voice — not so that I can shout, but so that those without a voice can be heard.",
+    "text": "I raise up my voice, not so that I can shout, but so that those without a voice can be heard.",
     "context": "Documented statement of her campaign's message"
    }
   ],
@@ -1749,7 +1795,7 @@
   "quotes": [
    {
     "text": "Khudi ko kar buland itna ke har taqdeer se pehle, Khuda bande se khud pooche bata teri raza kya hai.",
-    "context": "From Bang-e-Dra — on elevating the self"
+    "context": "From Bang-e-Dra, on elevating the self"
    },
    {
     "text": "Nations are born in the hearts of poets, they prosper and die in the hands of politicians.",
@@ -1767,7 +1813,7 @@
    },
    {
     "title": "Philosophy of Khudi (Self)",
-    "content": "Iqbal's central philosophical concept is Khudi — the development of the individual self through action, love and creative power. Drawing on Rumi, Nietzsche and Bergson, he argued that spiritual vitality begins with self-affirmation, not self-negation. This philosophy became the intellectual foundation for Muslim political awakening in South Asia."
+    "content": "Iqbal's central philosophical concept is Khudi, the development of the individual self through action, love and creative power. Drawing on Rumi, Nietzsche and Bergson, he argued that spiritual vitality begins with self-affirmation, not self-negation. This philosophy became the intellectual foundation for Muslim political awakening in South Asia."
    },
    {
     "title": "Legacy in Pakistan",
@@ -1943,7 +1989,7 @@
   "city_name": "Karachi",
   "province_name": "Sindh",
   "country_name": "Pakistan",
-  "summary": "Muhammad Ali Jinnah, born in Karachi, was the barrister who led the Pakistan Movement and became the country’s first Governor-General in 1947. Karachi is his birthplace, his political cradle and his burial place — the mausoleum Mazar-e-Quaid stands at the city’s heart.",
+  "summary": "Muhammad Ali Jinnah, born in Karachi, was the barrister who led the Pakistan Movement and became the country’s first Governor-General in 1947. Karachi is his birthplace, his political cradle and his burial place, the mausoleum Mazar-e-Quaid stands at the city’s heart.",
   "timeline": [
    {
     "year": "1876",
@@ -2053,7 +2099,7 @@
   "city_name": "Abbottabad",
   "province_name": "Khyber Pakhtunkhwa",
   "country_name": "Pakistan",
-  "summary": "Baba Haider Zaman Khan of Abbottabad led the movement demanding a separate Hazara province — the cause that defined Abbottabad's politics after 2010, when the province was renamed Khyber Pakhtunkhwa. A long-serving district nazim, his funeral in 2018 drew the region's political class. (Birth year only on Wikidata: 1936.)",
+  "summary": "Baba Haider Zaman Khan of Abbottabad led the movement demanding a separate Hazara province, the cause that defined Abbottabad's politics after 2010, when the province was renamed Khyber Pakhtunkhwa. A long-serving district nazim, his funeral in 2018 drew the region's political class.",
   "timeline": [
    {
     "year": "1936",
@@ -2127,7 +2173,7 @@
   "city_name": "Lahore",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Abdus Salam, born in Jhang and educated at Government College Lahore, shared the 1979 Nobel Prize in Physics for electroweak unification — the first Pakistani and first Muslim Nobel laureate in science. He founded the ICTP in Trieste so scientists from the developing world could work at the frontier.",
+  "summary": "Abdus Salam, born in Jhang and educated at Government College Lahore, shared the 1979 Nobel Prize in Physics for electroweak unification, the first Pakistani and first Muslim Nobel laureate in science. He founded the ICTP in Trieste so scientists from the developing world could work at the frontier.",
   "timeline": [
    {
     "year": "1926",
@@ -2228,7 +2274,7 @@
   "city_name": "Bahawalpur",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Sadiq Muhammad Khan IV ruled Bahawalpur state for over three decades of its princely-era consolidation. The Noor Mahal — the city's signature palace — was built in his reign (1872), and the state's treaty relations with the British Crown were formalised in his time.",
+  "summary": "Sadiq Muhammad Khan IV ruled Bahawalpur state for over three decades of its princely-era consolidation. The Noor Mahal, the city's signature palace, was built in his reign (1872), and the state's treaty relations with the British Crown were formalised in his time.",
   "timeline": [
    {
     "year": "1861",
@@ -2307,7 +2353,7 @@
   "city_name": "Karachi",
   "province_name": "Sindh",
   "country_name": "Pakistan",
-  "summary": "Mehdi Hasan, born in Luna, Rajasthan and settled in Karachi, gave the Urdu ghazal its modern concert voice — a classically trained, velvet delivery that made poets from Ghalib to Faiz beloved of millions. Pakistan named him Shahenshah-e-Ghazal, the Emperor of Ghazal.",
+  "summary": "Mehdi Hasan, born in Luna, Rajasthan and settled in Karachi, gave the Urdu ghazal its modern concert voice, a classically trained, velvet delivery that made poets from Ghalib to Faiz beloved of millions. Pakistan named him Shahenshah-e-Ghazal, the Emperor of Ghazal.",
   "timeline": [
    {
     "year": "1927",
@@ -2334,7 +2380,7 @@
    {
     "type": "Song",
     "title": "Ranjish Hi Sahi",
-    "description": "His signature ghazal — longing rendered in velvet."
+    "description": "His signature ghazal, longing rendered in velvet."
    },
    {
     "type": "Song",
@@ -2481,7 +2527,7 @@
   "city_name": "Sargodha",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Mohammad Hafeez, born in Sargodha in 1980, served Pakistan cricket for two decades as an opening batter and off-spinner — nicknamed 'The Professor' for his analytical game. He captained Pakistan's T20 side and played in the team that won the 2017 Champions Trophy.",
+  "summary": "Mohammad Hafeez, born in Sargodha in 1980, served Pakistan cricket for two decades as an opening batter and off-spinner, nicknamed 'The Professor' for his analytical game. He captained Pakistan's T20 side and played in the team that won the 2017 Champions Trophy.",
   "timeline": [
    {
     "year": "1980",
@@ -2666,7 +2712,7 @@
   "city_name": "Sargodha",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Air Chief Marshal Mushaf Ali Mir led the Pakistan Air Force from 2000 until his death in a Fokker F27 crash near Kohat in 2003. PAF Base Mushaf — Sargodha's great air base and the source of its 'City of Eagles' identity — is named in his honour; his association with the city is institutional rather than by birth, and it is recorded that way.",
+  "summary": "Air Chief Marshal Mushaf Ali Mir led the Pakistan Air Force from 2000 until his death in a Fokker F27 crash near Kohat in 2003. PAF Base Mushaf, Sargodha's great air base and the source of its 'City of Eagles' identity, is named in his honour; his association with the city is institutional rather than by birth, and it is recorded that way.",
   "timeline": [
    {
     "year": "1947",
@@ -2955,7 +3001,7 @@
    {
     "year": "2003",
     "title": "Retires",
-    "description": "Retires from international cricket after the 2003 World Cup, with 414 Test wickets and 502 ODI wickets — the first bowler to 500 ODI wickets."
+    "description": "Retires from international cricket after the 2003 World Cup, with 414 Test wickets and 502 ODI wickets, the first bowler to 500 ODI wickets."
    },
    {
     "year": "2009",
@@ -2995,7 +3041,7 @@
   "description_sections": [
    {
     "title": "The Sultan of Swing",
-    "content": "Wasim was a left-arm fast bowler who could swing the new ball both ways and, as it aged, make it reverse — a skill he and Waqar Younis turned into Pakistan's signature weapon in the 1990s. His yorker at the death and his control at pace made him dangerous in every phase of a one-day innings, and his batting — crowned by 257 not out against Zimbabwe — made him a genuine all-rounder."
+    "content": "Wasim was a left-arm fast bowler who could swing the new ball both ways and, as it aged, make it reverse, a skill he and Waqar Younis turned into Pakistan's signature weapon in the 1990s. His yorker at the death and his control at pace made him dangerous in every phase of a one-day innings, and his batting, crowned by 257 not out against Zimbabwe, made him a genuine all-rounder."
    },
    {
     "title": "After Playing",
@@ -3029,7 +3075,7 @@
    {
     "icon": "🏏",
     "title": "916 International Wickets",
-    "description": "414 wickets in 104 Tests and 502 in 356 one-day internationals — the first bowler to reach 500 ODI wickets."
+    "description": "414 wickets in 104 Tests and 502 in 356 one-day internationals, the first bowler to reach 500 ODI wickets."
    },
    {
     "icon": "🏆",
@@ -3073,7 +3119,7 @@
   "city_name": "Lahore",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Habib Jalib, born in Hoshiarpur and settled in Lahore, was Pakistan’s street-corner revolutionary poet — jailed by successive regimes, he recited defiance to crowds in plain, unforgettable language. Lahore was his stage and his home until his death in 1993.",
+  "summary": "Habib Jalib, born in Hoshiarpur and settled in Lahore, was Pakistan’s street-corner revolutionary poet, jailed by successive regimes, he recited defiance to crowds in plain, unforgettable language. Lahore was his stage and his home until his death in 1993.",
   "timeline": [
    {
     "year": "1928",
@@ -3100,7 +3146,7 @@
    {
     "type": "Poem",
     "title": "Dastoor",
-    "description": "His signature poem of defiance against unjust rule — \"Main nahin manta\" (I refuse to accept)."
+    "description": "His signature poem of defiance against unjust rule, \"Main nahin manta\" (I refuse to accept)."
    },
    {
     "type": "Poetry",
@@ -3111,7 +3157,7 @@
   "quotes": [
    {
     "text": "Main nahin manta, main nahin janta.",
-    "context": "From his poem \"Dastoor\" — I do not accept, I do not acknowledge (this unjust order)."
+    "context": "From his poem \"Dastoor\", I do not accept, I do not acknowledge (this unjust order)."
    }
   ],
   "description_sections": [],
@@ -3173,12 +3219,12 @@
   "city_name": "Sargodha",
   "province_name": "Punjab",
   "country_name": "Pakistan",
-  "summary": "Malik Feroz Khan Noon, from Shahpur in the Sargodha region, was Pakistan's seventh prime minister (1957–58) and before that a minister in British India's wartime government and Pakistan's ambassador to the United Nations. His government negotiated the purchase of Gwadar from Oman in 1958. (Birth date per Wikidata; some references give 7 May 1893.)",
+  "summary": "Malik Feroz Khan Noon, from Shahpur in the Sargodha region, was Pakistan's seventh prime minister (1957–58) and before that a minister in British India's wartime government and Pakistan's ambassador to the United Nations. His government negotiated the purchase of Gwadar from Oman in 1958.",
   "timeline": [
    {
     "year": "1893",
     "title": "Born in Shahpur",
-    "description": "Born in Hamoka village, Shahpur district — today’s Sargodha division."
+    "description": "Born in Hamoka village, Shahpur district, in today's Sargodha division. Wikidata gives 18 June 1893; some references give 7 May 1893."
    },
    {
     "year": "1940s",
@@ -3257,12 +3303,12 @@
   "city_name": "Sukkur",
   "province_name": "Sindh",
   "country_name": "Pakistan",
-  "summary": "Syed Nasir Hussain Shah, born in 1964 and long associated with Sukkur's politics, is a senior Pakistan Peoples Party figure who has held major Sindh portfolios including Local Government and Energy. (Birth year per Wikidata Q47394189, which records 1 January 1964 at year precision.)",
+  "summary": "Syed Nasir Hussain Shah, born in 1964 and long associated with Sukkur's politics, is a senior Pakistan Peoples Party figure who has held major Sindh portfolios including Local Government and Energy.",
   "timeline": [
    {
     "year": "1964",
     "title": "Born",
-    "description": "Born in 1964 (Wikidata year precision)."
+    "description": "Born in 1964 (Wikidata records the year only, at year precision)."
    },
    {
     "year": "2008",
@@ -3326,7 +3372,7 @@
   "city_name": "Abbottabad",
   "province_name": "Khyber Pakhtunkhwa",
   "country_name": "Pakistan",
-  "summary": "General Sir James Abbott, the East India Company officer who served as the first Deputy Commissioner of Hazara, founded the town of Abbottabad in January 1853 — and the city still bears his name (Abbott + abad, 'Abbott's town'). His farewell poem 'Abbottabad' is displayed in the city's Lady Garden. (No Wikidata item was located in this pass; dates per his Wikipedia biography.)",
+  "summary": "General Sir James Abbott, the East India Company officer who served as the first Deputy Commissioner of Hazara, founded the town of Abbottabad in January 1853, and the city still bears his name (Abbott + abad, 'Abbott's town'). His farewell poem 'Abbottabad' is displayed in the city's Lady Garden.",
   "timeline": [
    {
     "year": "1807",
@@ -3405,7 +3451,7 @@
   "city_name": "Mardan",
   "province_name": "Khyber Pakhtunkhwa",
   "country_name": "Pakistan",
-  "summary": "Younis Khan, born in Mardan in 1977, is Pakistan's most prolific Test batter — the only Pakistani past 10,000 Test runs — and the captain who lifted the 2009 ICC World Twenty20 trophy at Lord's. Mardan's most famous sporting son.",
+  "summary": "Younis Khan, born in Mardan in 1977, is Pakistan's most prolific Test batter, the only Pakistani past 10,000 Test runs, and the captain who lifted the 2009 ICC World Twenty20 trophy at Lord's. Mardan's most famous sporting son.",
   "timeline": [
    {
     "year": "1977",
@@ -3489,7 +3535,7 @@
   "city_name": "Islamabad",
   "province_name": "Islamabad Capital Territory",
   "country_name": "Pakistan",
-  "summary": "Abdul Qadeer Khan, born in Bhopal and settled in Pakistan, was the metallurgist who built and led the Khan Research Laboratories at Kahuta, near Islamabad — the centre of Pakistan’s uranium enrichment programme. The capital was his home and workplace for the decisive decades of his career.",
+  "summary": "Abdul Qadeer Khan, born in Bhopal and settled in Pakistan, was the metallurgist who built and led the Khan Research Laboratories at Kahuta, near Islamabad, the centre of Pakistan’s uranium enrichment programme. The capital was his home and workplace for the decisive decades of his career.",
   "timeline": [
    {
     "year": "1936",
@@ -3546,7 +3592,7 @@
    {
     "icon": "🏅",
     "title": "Nishan-e-Imtiaz (twice)",
-    "description": "Received Pakistan’s highest civil award twice — a rare distinction."
+    "description": "Received Pakistan’s highest civil award twice, a rare distinction."
    },
    {
     "icon": "🎓",

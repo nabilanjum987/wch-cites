@@ -10,6 +10,9 @@
 // `/{country}/{province}/{city}` and the anchor is appended here). The
 // /personalities hub (B1) indexes every profile, but the city listing
 // is the closest relative of this section, so it stays the target.
+// Batch A3: when the profile's city is not built, the page passes
+// cityHref=null (the city URL would 404) and "See All" goes to the
+// /personalities hub instead.
 //
 // S2 + B4: the pool functions now fall through to the seed on an empty
 // database result (previously an empty verified-rows response
@@ -26,7 +29,8 @@ import {
 interface RelatedPersonalitiesSectionProps {
   profiles: PersonalityProfile[];
   city: string;
-  cityHref: string;
+  /** Built city page href, or null when the city is not built (404). */
+  cityHref: string | null;
 }
 
 export function RelatedPersonalitiesSection({
@@ -44,10 +48,10 @@ export function RelatedPersonalitiesSection({
       <div className="flex items-center justify-between gap-4 mb-4">
         <h2 className="font-semibold text-white text-base">Related Personalities</h2>
         <Link
-          href={`${cityHref}#personalities`}
+          href={cityHref ? `${cityHref}#personalities` : '/personalities'}
           className="inline-flex items-center gap-1 text-sm font-medium hover:underline shrink-0"
         >
-          See all personalities from {city} <ArrowRight size={14} />
+          {cityHref ? `See all personalities from ${city}` : 'See all personalities'} <ArrowRight size={14} />
         </Link>
       </div>
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">

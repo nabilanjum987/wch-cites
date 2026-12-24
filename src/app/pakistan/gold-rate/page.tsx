@@ -1,21 +1,31 @@
 import type { Metadata } from 'next';
 import HubShell, { HubSection, prose } from '@/components/research/HubShell';
 import { GoldLive, type MetalInitial } from '@/components/research/LiveHubs';
-import { getGoldPkr, getUsdPkrRate } from '@/lib/gold';
+import {
+  getGoldPkr,
+  getUsdPkrRate,
+  SARAPA_BAKED,
+  NISAB_GOLD_TOLA,
+  NISAB_GOLD_GRAMS,
+  NISAB_SILVER_TOLA,
+} from '@/lib/gold';
 import { HUB_CITIES, fmtPkr } from '@/lib/data/pakistan-hubs';
 import type { AeoFaq } from '@/components/aeo/AnswerLayer';
 import Link from 'next/link';
 
 // Gold rate in Pakistan hub (research-add, 20 Dec 2026). 96 WIN
 // keywords from the 30 Nov 2026 sheet plus the city gold clusters.
-// Baked snapshot from the gold-api XAU spot at build, refreshed live
-// in the browser. One national spot-derived rate; city pages carry
-// the same figure and say so.
+// Headline honesty (Batch A6, 22 Dec 2026): the headline figure is
+// the baked, dated APGJSA sarafa rate (SARAPA_BAKED in
+// src/lib/gold.ts). The gold-api XAU spot conversion is shown as a
+// second, labelled line and drives the live tables below; it ran
+// about 2.2% below sarafa on 20 Dec 2026, so it must never be
+// presented as the Pakistan sarafa rate itself.
 
 const PATH = '/pakistan/gold-rate';
 const TITLE = 'Gold Rate in Pakistan Today | WorldCityHub';
 const DESCRIPTION =
-  'Gold rate in Pakistan today per tola and per gram in PKR: 24K, 22K, 21K and 18K prices, city gold rates and jewellery weight prices, live.';
+  'Gold rate in Pakistan today: APGJSA sarafa rate per tola and per gram in PKR, dated, plus the live international spot conversion and 22K/18K prices.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -46,41 +56,44 @@ export default async function Page() {
   };
   const perTola = gold ? fmtPkr(gold.perTola) : null;
   const perGram = gold ? fmtPkr(gold.perGram) : null;
-  const k22Tola = gold ? fmtPkr(gold.perTola * (22 / 24)) : null;
-  const k18Gram = gold ? fmtPkr(gold.perGram * (18 / 24)) : null;
+  // Sarafa headline figures (baked, dated). Karat rows derive from
+  // the sarafa 24K rate by purity, the same way the bulletin quotes
+  // them (22K per tola = 22/24 of 24K).
+  const sarafaTola = fmtPkr(SARAPA_BAKED.gold24kPerTola);
+  const sarafa10g = fmtPkr(SARAPA_BAKED.gold24kPer10g);
+  const sarafaGram = fmtPkr(SARAPA_BAKED.gold24kPer10g / 10);
+  const k22Tola = fmtPkr(SARAPA_BAKED.gold24kPerTola * (22 / 24));
+  const k18Gram = fmtPkr((SARAPA_BAKED.gold24kPer10g / 10) * (18 / 24));
+  const nisabGoldValue = fmtPkr(SARAPA_BAKED.gold24kPerTola * NISAB_GOLD_TOLA);
 
   const faqs: AeoFaq[] = [
     {
       q: 'What is the gold rate in Pakistan today?',
-      a: perTola
-        ? `The gold rate in Pakistan today is PKR ${perTola} per tola for 24 karat gold, or PKR ${perGram} per gram, converted live from the gold-api XAU spot at the day's dollar rate. Today's gold rate is one national spot-derived figure, so it is the same starting point in Lahore, Karachi, Islamabad and every other city before jeweller margins.`
-        : 'The gold rate in Pakistan today is converted live from the gold-api XAU spot at the day\u2019s dollar rate, per tola and per gram. The feed could not be read at the last update, so no figure is shown in its place; please refresh shortly.',
+      a: `The APGJSA sarafa rate for 24 karat gold in Pakistan is PKR ${sarafaTola} per tola and PKR ${sarafa10g} per 10 grams (about PKR ${sarafaGram} per gram), announced on ${SARAPA_BAKED.dateLabel}, the latest bulletin when this page was updated.${perTola ? ` For comparison, the international spot price converted into rupees is PKR ${perTola} per tola; that spot conversion usually sits below the sarafa rate and is not the rate jewellers quote.` : ''} Confirm the day's rate with your jeweller before buying.`,
     },
     {
       q: 'What is 22 carat gold price in Pakistan today per tola?',
-      a: k22Tola
-        ? `22 carat gold price in Pakistan today is PKR ${k22Tola} per tola, which is 22/24 of the 24 karat rate of PKR ${perTola} per tola. Most jewellery in Pakistan is 22K or 21K, so the karat table above lists 24, 22, 21, 20 and 18 karat per gram and per tola, all from the same live spot figure.`
-        : '22 carat gold is 22/24 of the 24 karat rate, per gram and per tola, as listed in the karat table above. The live figure is unavailable at this moment; please refresh shortly.',
+      a: `22 carat gold price in Pakistan is PKR ${k22Tola} per tola on the ${SARAPA_BAKED.dateLabel} APGJSA sarafa rate, which is 22/24 of the 24 karat rate of PKR ${sarafaTola} per tola. Most jewellery in Pakistan is 22K or 21K. The live table above lists 24, 22, 21, 20 and 18 karat from the international spot conversion, labelled as such, so its figures differ slightly from the sarafa bulletin.`,
     },
     {
       q: 'What is 18 carat gold price in Pakistan?',
-      a: k18Gram
-        ? `18 carat gold price in Pakistan today is PKR ${k18Gram} per gram, which is 18/24 of the 24 karat rate. 18K gold is common in lighter and white gold jewellery because the alloy is harder. White gold price in Pakistan follows the same 18K metal value, with the retail price set by design and making charges.`
-        : '18 carat gold is 18/24 of the 24 karat rate per gram, as listed in the karat table above. The live figure is unavailable at this moment; please refresh shortly.',
+      a: `18 carat gold price in Pakistan is about PKR ${k18Gram} per gram on the ${SARAPA_BAKED.dateLabel} APGJSA sarafa rate, which is 18/24 of the 24 karat rate. 18K gold is common in lighter and white gold jewellery because the alloy is harder. White gold price in Pakistan follows the same 18K metal value, with the retail price set by design and making charges.`,
     },
     {
       q: 'How much is a gold ring, chain or earrings in Pakistan?',
-      a: perGram
-        ? `A gold ring, chain, bracelet, earrings, tops or nose pin in Pakistan is priced by its weight and karat, plus making charges. At today's 24K rate of PKR ${perGram} per gram, a 2 gram gold ring carries about PKR ${fmtPkr((gold?.perGram ?? 0) * 2)} of metal value before making charges, and a 1 gram gold nose ring about PKR ${perGram}. The weight table above covers 1 gram to 10 tola.`
-        : 'Gold jewellery in Pakistan is priced by weight and karat plus making charges, using the per gram rate in the tables above. The live figure is unavailable at this moment; please refresh shortly.',
+      a: `A gold ring, chain, bracelet, earrings, tops or nose pin in Pakistan is priced by its weight and karat, plus making charges. At the ${SARAPA_BAKED.dateLabel} sarafa rate of about PKR ${sarafaGram} per gram for 24K, a 2 gram gold ring carries about PKR ${fmtPkr((SARAPA_BAKED.gold24kPer10g / 10) * 2)} of metal value before making charges, and a 1 gram gold nose ring about PKR ${sarafaGram}. The weight table above, from the live spot conversion, covers 1 gram to 10 tola.`,
     },
     {
       q: 'Is the gold rate different in Lahore, Karachi and other cities?',
-      a: 'The gold rate on this page is the national spot-derived figure, so the starting rate is the same in Lahore, Karachi, Islamabad, Peshawar, Multan and Faisalabad. Each city page linked below carries that city\u2019s figure from the same feed. Jewellers\u2019 retail prices for finished pieces can still differ from shop to shop and city to city.',
+      a: 'The APGJSA sarafa rate is one national announced rate, so the starting rate is the same in Lahore, Karachi, Islamabad, Peshawar, Multan and Faisalabad. The city pages linked below carry the live international spot conversion for each city, labelled as spot, not as a separate city sarafa quote. Jewellers\u2019 retail prices for finished pieces can still differ from shop to shop and city to city.',
+    },
+    {
+      q: 'What is the zakat nisab for gold in Pakistan?',
+      a: `The gold nisab is ${NISAB_GOLD_TOLA} tola, which is ${NISAB_GOLD_GRAMS} grams of gold. At the ${SARAPA_BAKED.dateLabel} APGJSA sarafa rate of PKR ${sarafaTola} per tola, that nisab is worth about PKR ${nisabGoldValue}. The silver nisab used on this site is ${NISAB_SILVER_TOLA} tola of silver; the silver page shows its value at the sarafa silver rate.`,
     },
     {
       q: 'Is there a Pakistan gold rate app?',
-      a: 'WorldCityHub does not publish a gold rate app. This page does the same job in the browser: the gold rate in Pakistan today per tola and per gram, by karat and by weight, refreshed live from the XAU spot with its source and time shown. Bookmark it for the daily rate, and use the city pages for your own city\u2019s figure.',
+      a: 'WorldCityHub does not publish a gold rate app. This page does the same job in the browser: the dated APGJSA sarafa rate per tola and per gram as the headline, with the live international spot conversion below it, by karat and by weight, each labelled with its source. Bookmark it for the daily rate, and use the city pages for your own city\u2019s spot figure.',
     },
   ];
 
@@ -91,24 +104,49 @@ export default async function Page() {
       description={DESCRIPTION}
       eyebrow="Pakistan · Gold rate"
       h1="Gold Rate in Pakistan Today"
-      directAnswer={
-        perTola
-          ? `The gold rate in Pakistan today is PKR ${perTola} per tola for 24 karat gold and PKR ${perGram} per gram, converted live from the world XAU spot at today's dollar rate. The tables below list 22K, 21K, 20K and 18K prices and weights from 1 gram to 10 tola, refreshed in your browser.`
-          : 'The gold rate in Pakistan today is converted live from the world XAU spot at today\u2019s dollar rate, shown per tola and per gram for 24K, 22K, 21K, 20K and 18K in the tables below. The feed could not be read at the last update, so no figure is shown in its place. Please refresh shortly.'
-      }
-      directSource="Source: gold-api.com XAU spot, converted at the ExchangeRate-API open USD/PKR rate. Refreshed live in your browser; jeweller retail prices may differ."
+      directAnswer={`The gold rate in Pakistan is PKR ${sarafaTola} per tola for 24 karat gold (PKR ${sarafa10g} per 10 grams), the APGJSA sarafa rate announced on ${SARAPA_BAKED.dateLabel}.${perTola ? ` The international spot price converted into rupees, shown below as a second line, is PKR ${perTola} per tola and usually sits below the sarafa rate jewellers quote.` : ''}`}
+      directSource={`Headline source: ${SARAPA_BAKED.source}. Spot line: gold-api.com XAU spot converted at the ExchangeRate-API open USD/PKR rate, refreshed live in your browser. Jeweller retail prices may differ; confirm the day's rate before buying.`}
       faqs={faqs}
-      faqSource="Sources: gold-api.com XAU spot; ExchangeRate-API open endpoint for USD/PKR. One tola = 11.6638 grams, one masha = 0.972 gram. Jewellery adds making charges over metal value."
+      faqSource={`Sources: APGJSA sarafa bulletin of ${SARAPA_BAKED.dateLabel} for headline and karat figures; gold-api.com XAU spot and ExchangeRate-API open endpoint for the labelled spot conversion. One tola = 11.6638 grams, one masha = 0.972 gram. Jewellery adds making charges over metal value.`}
     >
-      <HubSection title="Today's gold rate in Pakistan, live">
-        <GoldLive initial={initial} />
+      <HubSection title="Gold rate in Pakistan: sarafa headline, live spot below">
+        <div className="rounded-2xl border border-amber-400/40 bg-amber-400/10 px-5 py-4">
+          <p className="text-lg font-semibold text-gray-100">
+            APGJSA sarafa rate, {SARAPA_BAKED.dateLabel}: PKR {sarafaTola} per tola (24K) · PKR{' '}
+            {sarafa10g} per 10 grams · about PKR {sarafaGram} per gram
+          </p>
+          <p className="mt-1 text-sm text-gray-300">
+            Source: {SARAPA_BAKED.source}. This announced sarafa rate is the headline Pakistan
+            rate on this page. It is updated when a new APGJSA bulletin is announced, and the
+            date above always shows which bulletin the figure comes from.
+          </p>
+          <p className="mt-2 text-sm text-gray-300">
+            <strong className="text-gray-100">Second line, international spot converted:</strong>{' '}
+            {perTola
+              ? `PKR ${perTola} per tola · PKR ${perGram} per gram, from the world XAU spot at today's dollar rate, refreshed live in your browser in the table below.`
+              : 'the live spot table below refreshes in your browser from the world XAU spot.'}{' '}
+            The spot conversion usually sits below the sarafa rate, because the sarafa price
+            carries local premium and market costs. Do not read the spot figure as the rate a
+            jeweller will quote; confirm the day&apos;s sarafa rate before buying.
+          </p>
+          <p className="mt-2 text-sm text-gray-300">
+            Zakat nisab: {NISAB_GOLD_TOLA} tola ({NISAB_GOLD_GRAMS}g) of gold, worth about PKR{' '}
+            {nisabGoldValue} at this sarafa rate. The silver nisab is {NISAB_SILVER_TOLA} tola.
+          </p>
+        </div>
+        <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-400">
+          Live international spot conversion (not the sarafa rate)
+        </p>
+        <div className="mt-2">
+          <GoldLive initial={initial} />
+        </div>
         <p className={`mt-4 ${prose}`}>
           پاکستان میں آج سونے کی قیمت: aaj ka sone ka rate, today&apos;s gold price in Pakistan,
-          starts from one national figure: the
-          world gold spot in dollars, converted at the day&apos;s dollar rate. Gold ki price moves
-          through the day with both, which is why this page refreshes live in your browser and
-          shows its source and time instead of printing a fixed morning number. For the metal
-          beside it, chandi ka rate, see the{' '}
+          is announced once a day by the sarafa association, and that dated bulletin is the
+          headline above. The world gold spot in dollars moves through the day, so the spot
+          conversion below refreshes live in your browser and shows its source and time; it is
+          a reference line, not a second Pakistan rate. For the metal beside it, chandi ka rate,
+          see the{' '}
           <Link href="/pakistan/silver-rate" className="text-cyan-300 underline">
             silver rate in Pakistan today
           </Link>
@@ -118,11 +156,12 @@ export default async function Page() {
 
       <HubSection title="Gold rate in Pakistan by city">
         <p className={prose}>
-          Gold rate today in Lahore, Karachi, Islamabad, Peshawar, Multan, Faisalabad and
-          Rawalpindi all start from the same national spot-derived rate above; each city page
-          carries its own figure, karat table and 30-day price history from the same feed.
-          Gujranwala, Sialkot and Sargodha gold rates follow the same national figure on this
-          page until their city pages are published.
+          The APGJSA sarafa rate is one national rate, so Lahore, Karachi, Islamabad, Peshawar,
+          Multan, Faisalabad and Rawalpindi all start from the same announced figure above.
+          Each city page carries the live international spot conversion, karat table and
+          30-day price history from the same spot feed, labelled as spot. Gujranwala, Sialkot
+          and Sargodha follow the same national sarafa rate on this page until their city pages
+          are published.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {HUB_CITIES.filter((c) => c.ratesPath).map((c) => (
@@ -141,9 +180,11 @@ export default async function Page() {
       <HubSection title="Jewellery, coins and gold by weight">
         <p className={prose}>
           A gold ring price in Pakistan, a gold chain, bracelet, earrings, tops or nose pin: all
-          are weight times karat rate, plus making charges. The weight table above gives the
-          metal value for 1 gram, 2 gram, 2.5 gram, 3 gram and 5 gram pieces, 1 masha, and 1, 5
-          and 10 tola, so you can check a quote before the making charges are added. A gold
+          are weight times karat rate, plus making charges. The weight table above, from the
+          live spot conversion, gives the metal value for 1 gram, 2 gram, 2.5 gram, 3 gram and
+          5 gram pieces, 1 masha, and 1, 5 and 10 tola, so you can check a quote before the
+          making charges are added; a jeweller&apos;s quote starts from the sarafa rate instead,
+          so expect it to sit above the spot table. A gold
           biscuit or gold coin is priced close to its weight value with a small dealer premium,
           and gold leaf is sold by the sheet for decoration, priced by size rather than the tola
           rate. White gold is usually 18K alloyed with white metals, so its metal value follows

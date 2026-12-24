@@ -14,7 +14,8 @@ import WeeklyTable from '../../../../../components/prayer/WeeklyTable';
 import AzanPlayer from '../../../../../components/prayer/AzanPlayer';
 
 import { getCityBySlug, type City } from '../../../../../types/city';
-import { fetchPrayerTimes, fetchWeeklyPrayerTimes, dateStringInTimezone, minutesSinceMidnightInTimezone } from '../../../../../lib/apis/prayer';
+import { fetchPrayerTimes, fetchWeeklyPrayerTimes, dateInTimezone, dateStringInTimezone, minutesSinceMidnightInTimezone } from '../../../../../lib/apis/prayer';
+import { calculatePrayerTimes, utcOffsetHours } from '../../../../../lib/prayer-calc';
 import { fetchGoldRates, fetchSilverRates } from '../../../../../lib/apis/rates';
 import type { GoldSpotSource } from '../../../../../lib/gold';
 import { LAHORE_FAITH_SECTIONS } from '../../../../../lib/data/faiths-lahore-a11';
@@ -121,6 +122,22 @@ export interface InitialZakatRates {
   goldSource?: GoldSpotSource;
 }
 
+// Batch A (22 Dec 2026): nearby/world/compare times are COMPUTED
+// synchronously with the local prayer-calc formula (Karachi method,
+// Hanafi Asr) at each city's own coordinates, on that city's own
+// date and UTC offset (DST included). The tables therefore carry
+// real values in the server-rendered HTML; the old version waited on
+// a client fetch and baked dashes ("calculation has not run yet")
+// into the page.
+function computeLiveCityTimes(): Record<string, PrayerTimes> {
+  const out: Record<string, PrayerTimes> = {};
+  for (const [slug, c] of Object.entries(LIVE_CITY_COORDS)) {
+    const t = calculatePrayerTimes(dateInTimezone(c.timezone), c.lat, c.lng, 1, 1, utcOffsetHours(c.timezone));
+    out[slug] = { Fajr: t.Fajr, Sunrise: t.Sunrise, Dhuhr: t.Dhuhr, Asr: t.Asr, Maghrib: t.Maghrib, Isha: t.Isha };
+  }
+  return out;
+}
+
 export default function PrayerTimesPage({ initialTimes, initialZakat, initialShafiiAsr }: { initialTimes?: InitialPrayerTimes | null; initialZakat?: InitialZakatRates | null; initialShafiiAsr?: string | null }) {
   const _params = useParams();
   const country = String(_params?.country ?? '');
@@ -142,10 +159,9 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
   const [goldPerGram, setGoldPerGram] = useState<number | null>(initialZakat?.goldPerGram ?? null);
   const [silverPerGram, setSilverPerGram] = useState<number | null>(initialZakat?.silverPerGram ?? null);
   const [goldSource, setGoldSource] = useState<GoldSpotSource | null>(initialZakat?.goldSource ?? null);
-  // PR3 (B7): live times for the comparison / nearby / world tables.
-  // Empty until each city's live Aladhan response arrives, a dash is
-  // rendered in place of a missing value, never a stored time.
-  const [liveCityTimes, setLiveCityTimes] = useState<Record<string, PrayerTimes | null>>({});
+  // PR3 (B7) + Batch A: computed times for the comparison / nearby /
+  // world tables, ready on first render (see computeLiveCityTimes).
+  const [liveCityTimes, setLiveCityTimes] = useState<Record<string, PrayerTimes>>(() => computeLiveCityTimes());
   const [todayData, setTodayData] = useState<any>(null);
   const [weeklyData, setWeeklyData] = useState<any[]>([]);
   const [hadith, setHadith] = useState<{ text: string; narrator: string; book: string } | null>(null);
@@ -159,11 +175,15 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
     const found = getCityBySlug(citySlug || '');
     if (found) return found;
     if (!citySlug) return undefined;
-    // Fallback: construct city from URL slugs so any city works.
-    // final30 prayer cluster: CITY_COORDS overrides the Lahore default
-    // for Karachi/Islamabad (repo prayer-tables coordinates), otherwise
-    // those pages would fetch Lahore's times.
+    // Batch A (22 Dec 2026): construct the city from URL slugs ONLY
+    // when CITY_COORDS knows its coordinates. There is no Lahore
+    // default any more (it showed Lahore's times on Faisalabad and
+    // Rawalpindi); an unknown city returns undefined and the page
+    // shows an honest "not available yet" state instead of another
+    // city's timetable. The server wrapper fails the build for a
+    // built city missing coordinates, so this is defence in depth.
     const coords = CITY_COORDS[citySlug || ''];
+    if (!coords) return undefined;
     return {
       name: (citySlug || '').replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase()),
       city_slug: citySlug || '',
@@ -172,10 +192,10 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
       country_slug: country || '',
       province: (province || '').replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase()),
       province_slug: province || '',
-      lat: coords?.lat ?? 31.5204,
-      lng: coords?.lng ?? 74.3587,
+      lat: coords.lat,
+      lng: coords.lng,
       population: 0,
-      timezone: 'Asia/Karachi',
+      timezone: coords.timezone,
       major_religion: 'Islam',
       religion_percent: 96,
       primary_color: '#01411C',
@@ -207,15 +227,10 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
       if (data?.timings?.Asr) setShafiiAsr(data.timings.Asr);
     });
     fetchWeeklyPrayerTimes(city.lat, city.lng, 1, 1, city.timezone).then(setWeeklyData);
-    // PR3 (B7): live times for the comparison / nearby / world tables -
-    // same Aladhan method as this page (method 1, school 1). Each city
-    // fetches at its own coordinates; failures leave that city as a dash.
-    Object.entries(LIVE_CITY_COORDS).forEach(([slug, c]) => {
-      // Each comparison city gets its own city's date.
-      fetchPrayerTimes(c.lat, c.lng, 1, 1, dateStringInTimezone(c.timezone)).then((data) => {
-        if (data?.timings) setLiveCityTimes((prev) => ({ ...prev, [slug]: data.timings }));
-      });
-    });
+    // Batch A: refresh the comparison / nearby / world tables for the
+    // visitor's current date (the initial render may carry the build
+    // date). Same local calculation, no fetch, no dashes.
+    setLiveCityTimes(computeLiveCityTimes());
     // P13(b): live bullion via the site's existing rates mechanism.
     fetch('https://open.er-api.com/v6/latest/USD')
       .then((r) => (r.ok ? r.json() : null))
@@ -259,40 +274,63 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
     });
   };
 
-  const currentMonthName = useMemo(
-    () => new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
-    []
-  );
+  const currentMonthName = useMemo(() => {
+    const base = city ? dateInTimezone(city.timezone) : new Date();
+    return base.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }, [city]);
 
-  // Derive an approximate full-month timetable by offsetting today's times by a few minutes/day.
-  // This is a structural placeholder until Phase 2 wires a true monthly Aladhan calendar fetch.
+  // Batch A (22 Dec 2026): the monthly timetable is computed day by
+  // day with the same prayer-calc formula (Karachi method, Hanafi
+  // Asr) at this city's coordinates. The old table was an admitted
+  // placeholder that interpolated today's times by a minute a day
+  // and held Dhuhr fixed, which published wrong times.
   const monthTimetable = useMemo(() => {
-    if (!times) return [];
-    const daysInMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate();
-    const shiftTime = (t: string, minutesOffset: number) => {
-      const match = t.match(/\d{1,2}:\d{2}/);
-      if (!match) return t;
-      const [h, m] = match[0].split(':').map(Number);
-      const d = new Date();
-      d.setHours(h, m + minutesOffset, 0, 0);
-      return formatTime(`${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`);
-    };
+    if (!city) return [];
+    const base = dateInTimezone(city.timezone);
+    const year = base.getFullYear();
+    const month = base.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
     return Array.from({ length: daysInMonth }, (_, i) => {
-      const dayOffset = i - new Date().getDate();
+      const d = new Date(year, month, i + 1);
+      const t = calculatePrayerTimes(d, city.lat, city.lng, 1, 1, utcOffsetHours(city.timezone, new Date(Date.UTC(year, month, i + 1, 12))));
       return {
         date: `${i + 1} ${currentMonthName.split(' ')[0]}`,
-        fajr: shiftTime(times.Fajr, dayOffset * -1),
-        dhuhr: formatTime(times.Dhuhr),
-        asr: shiftTime(times.Asr, dayOffset * 1),
-        maghrib: shiftTime(times.Maghrib, dayOffset * 1),
-        isha: shiftTime(times.Isha, dayOffset * 1),
+        fajr: formatTime(t.Fajr),
+        dhuhr: formatTime(t.Dhuhr),
+        asr: formatTime(t.Asr),
+        maghrib: formatTime(t.Maghrib),
+        isha: formatTime(t.Isha),
       };
     });
-  }, [times, currentMonthName]);
+  }, [city, currentMonthName]);
 
   const downloadTimetablePdf = (period: 'monthly' | 'annual') => {
-    if (typeof window === 'undefined') return;
-    const rows = period === 'monthly' ? monthTimetable : monthTimetable;
+    if (typeof window === 'undefined' || !city) return;
+    // Annual means the full current year, computed day by day like
+    // the monthly table (it previously downloaded the month again).
+    // The file is CSV; the buttons and copy now say so.
+    const rows = period === 'monthly'
+      ? monthTimetable
+      : (() => {
+          const year = dateInTimezone(city.timezone).getFullYear();
+          const out: typeof monthTimetable = [];
+          for (let month = 0; month < 12; month++) {
+            const days = new Date(year, month + 1, 0).getDate();
+            const monthName = new Date(year, month, 1).toLocaleDateString('en-US', { month: 'long' });
+            for (let day = 1; day <= days; day++) {
+              const t = calculatePrayerTimes(new Date(year, month, day), city.lat, city.lng, 1, 1, utcOffsetHours(city.timezone, new Date(Date.UTC(year, month, day, 12))));
+              out.push({
+                date: `${day} ${monthName} ${year}`,
+                fajr: formatTime(t.Fajr),
+                dhuhr: formatTime(t.Dhuhr),
+                asr: formatTime(t.Asr),
+                maghrib: formatTime(t.Maghrib),
+                isha: formatTime(t.Isha),
+              });
+            }
+          }
+          return out;
+        })();
     const header = 'Date,Fajr,Dhuhr,Asr,Maghrib,Isha\n';
     const csv = header + rows.map((r) => `${r.date},${r.fajr},${r.dhuhr},${r.asr},${r.maghrib},${r.isha}`).join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
@@ -309,29 +347,30 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
   // hard-coded times (including the P13(f) 28 Oct 2026 snapshot) went
   // stale, which is exactly what this PR removes.
   const comparisonCities = useMemo(
-    () => [
-      { name: 'Karachi', slug: 'karachi' },
-      { name: 'Islamabad', slug: 'islamabad' },
-      { name: 'Dubai', slug: 'dubai' },
-      { name: 'Mecca', slug: 'mecca' },
-    ],
-    []
+    () =>
+      [
+        { name: 'Karachi', slug: 'karachi' },
+        { name: 'Islamabad', slug: 'islamabad' },
+        { name: 'Dubai', slug: 'dubai' },
+        { name: 'Mecca', slug: 'mecca' },
+      ].filter((c) => c.slug !== citySlug),
+    [citySlug]
   );
-  // Live time for a comparison-table city, or a dash while its live
-  // response is missing, never a stored time shown as current.
+  // Computed time for a comparison-table city (always present: the
+  // calculation runs synchronously, see computeLiveCityTimes).
   const liveTime = (slug: string, key: keyof PrayerTimes): string => {
     const t = liveCityTimes[slug];
     return t ? formatTime(t[key]) : '-';
   };
-  const liveNote = "Calculated for today from each city's coordinates (Karachi method, Hanafi). A dash means the calculation has not run yet, no stored time is shown in its place.";
+  const liveNote = "Calculated for today from each city's own coordinates (Karachi method, Hanafi Asr), shown in each city's local time.";
 
   if (!city) {
     return (
       <div className="relative w-full min-h-screen" style={{ backgroundColor: '#0a0f1e' }}>
         <div className="min-h-screen flex items-center justify-center px-4">
           <FlagCard color={palette.accent} className="max-w-md">
-            <h1 className="text-2xl font-bold text-white">City Not Found</h1>
-            <p className="text-white/60 mt-2">Please check the URL and try again.</p>
+            <h1 className="text-2xl font-bold text-white">Prayer Times Not Available Yet</h1>
+            <p className="text-white/60 mt-2">We do not have verified coordinates for this city yet, so we cannot calculate its prayer times. We would rather show nothing than another city&apos;s timetable. Please check the URL, or open a city from the Pakistan prayer times hub.</p>
           </FlagCard>
         </div>
       </div>
@@ -390,7 +429,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
         {/* Header */}
         <motion.div {...SECTION_FADE} className="text-center pt-4">
           <FlagGradientText
-            text={prayerSeo?.h1 ?? `${city.name}, ${city.country}`}
+            text={prayerSeo?.h1 ?? `Prayer Times in ${city.name} Today`}
             palette={palette}
             className="text-3xl md:text-4xl font-bold mb-2"
           />
@@ -682,22 +721,23 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                 <FlagSectionTitle icon={Calendar} title="Zakat Calculator" subtitle="Based on today's gold & silver prices" color={colorAt(1)} />
                 <p className="text-white/70 leading-relaxed text-sm mb-5">
                   Zakat is the obligatory annual charity representing 2.5% of qualifying wealth held
-                  for one lunar year. The Nisab threshold is calculated from the value of either 85g
-                  of gold or 595g of silver, whichever benefits the poor more. Based on today's
-                  rates in {city.country}, the current Nisab values are shown below.
+                  for one lunar year. The Nisab threshold is calculated from the value of either
+                  7.5 tola (87.48g) of gold or 52.5 tola (612.35g) of silver, whichever benefits
+                  the poor more. Based on today's rates in {city.country}, the current Nisab
+                  values are shown below.
                 </p>
                 {goldPerGram && silverPerGram ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div className="rounded-xl p-5 border"
                       style={{ backgroundColor: 'rgba(251,191,36,0.1)', borderColor: 'rgba(251,191,36,0.35)' }}>
-                      <div className="text-amber-400 text-xs font-semibold mb-2">GOLD NISAB (85g × live rate)</div>
-                      <div className="text-2xl font-bold text-white">PKR {Math.round(85 * goldPerGram).toLocaleString('en-US')}</div>
+                      <div className="text-amber-400 text-xs font-semibold mb-2">GOLD NISAB (7.5 tola / 87.48g × live rate)</div>
+                      <div className="text-2xl font-bold text-white">PKR {Math.round(87.48 * goldPerGram).toLocaleString('en-US')}</div>
                       <div className="text-white/40 text-xs mt-1">Based on PKR {Math.round(goldPerGram).toLocaleString('en-US')}/gram live gold rate ({goldSource === 'coingecko-pax-gold' ? 'CoinGecko PAX Gold' : 'gold-api spot'}, converted at USD to PKR)</div>
                     </div>
                     <div className="rounded-xl p-5 border"
                       style={{ backgroundColor: 'rgba(148,163,184,0.1)', borderColor: 'rgba(148,163,184,0.35)' }}>
-                      <div className="text-slate-300 text-xs font-semibold mb-2">SILVER NISAB (595g × live rate)</div>
-                      <div className="text-2xl font-bold text-white">PKR {Math.round(595 * silverPerGram).toLocaleString('en-US')}</div>
+                      <div className="text-slate-300 text-xs font-semibold mb-2">SILVER NISAB (52.5 tola / 612.35g × live rate)</div>
+                      <div className="text-2xl font-bold text-white">PKR {Math.round(612.35 * silverPerGram).toLocaleString('en-US')}</div>
                       <div className="text-white/40 text-xs mt-1">Based on PKR {Math.round(silverPerGram).toLocaleString('en-US')}/gram live silver rate (gold-api spot, converted at USD to PKR)</div>
                     </div>
                   </div>
@@ -740,19 +780,34 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                     </thead>
                     <tbody>
                       {[
-                        // PR3 (B7): every row is live now. The current-city
-                        // row uses the page's own live timetable; the
-                        // others use the live per-city fetch. The old
-                        // hard-coded rows (stale summer values) are gone,
-                        // including for Rawalpindi, Multan and Islamabad.
-                        { city: city.name, fajr: times ? formatTime(times.Fajr) : '-', dhuhr: times ? formatTime(times.Dhuhr) : '-', asr: times ? formatTime(times.Asr) : '-', mgh: times ? formatTime(times.Maghrib) : '-', isha: times ? formatTime(times.Isha) : '-', current: true },
-                        { city: 'Gujranwala', fajr: liveTime('gujranwala', 'Fajr'), dhuhr: liveTime('gujranwala', 'Dhuhr'), asr: liveTime('gujranwala', 'Asr'), mgh: liveTime('gujranwala', 'Maghrib'), isha: liveTime('gujranwala', 'Isha'), current: false },
-                        { city: 'Faisalabad', fajr: liveTime('faisalabad', 'Fajr'), dhuhr: liveTime('faisalabad', 'Dhuhr'), asr: liveTime('faisalabad', 'Asr'), mgh: liveTime('faisalabad', 'Maghrib'), isha: liveTime('faisalabad', 'Isha'), current: false },
-                        { city: 'Rawalpindi', fajr: liveTime('rawalpindi', 'Fajr'), dhuhr: liveTime('rawalpindi', 'Dhuhr'), asr: liveTime('rawalpindi', 'Asr'), mgh: liveTime('rawalpindi', 'Maghrib'), isha: liveTime('rawalpindi', 'Isha'), current: false },
-                        { city: 'Multan', fajr: liveTime('multan', 'Fajr'), dhuhr: liveTime('multan', 'Dhuhr'), asr: liveTime('multan', 'Asr'), mgh: liveTime('multan', 'Maghrib'), isha: liveTime('multan', 'Isha'), current: false },
-                        { city: 'Islamabad', fajr: liveTime('islamabad', 'Fajr'), dhuhr: liveTime('islamabad', 'Dhuhr'), asr: liveTime('islamabad', 'Asr'), mgh: liveTime('islamabad', 'Maghrib'), isha: liveTime('islamabad', 'Isha'), current: false },
-                        { city: 'Karachi', fajr: liveTime('karachi', 'Fajr'), dhuhr: liveTime('karachi', 'Dhuhr'), asr: liveTime('karachi', 'Asr'), mgh: liveTime('karachi', 'Maghrib'), isha: liveTime('karachi', 'Isha'), current: false },
-                      ].map((row) => (
+                        // PR3 (B7) + Batch A: every row is computed
+                        // from that city's own coordinates. The
+                        // current city appears once, at the top; the
+                        // fixed list below excludes it (Faisalabad
+                        // previously appeared twice on its own page).
+                        { city: city.name, slug: citySlug, current: true },
+                        { city: 'Lahore', slug: 'lahore', current: false },
+                        { city: 'Gujranwala', slug: 'gujranwala', current: false },
+                        { city: 'Faisalabad', slug: 'faisalabad', current: false },
+                        { city: 'Rawalpindi', slug: 'rawalpindi', current: false },
+                        { city: 'Multan', slug: 'multan', current: false },
+                        { city: 'Peshawar', slug: 'peshawar', current: false },
+                        { city: 'Islamabad', slug: 'islamabad', current: false },
+                        { city: 'Karachi', slug: 'karachi', current: false },
+                      ]
+                        .filter((row, i) => i === 0 || row.slug !== citySlug)
+                        .map((row) => {
+                          const t = row.current ? (times ?? liveCityTimes[row.slug]) : liveCityTimes[row.slug];
+                          return {
+                            ...row,
+                            fajr: t ? formatTime(t.Fajr) : '-',
+                            dhuhr: t ? formatTime(t.Dhuhr) : '-',
+                            asr: t ? formatTime(t.Asr) : '-',
+                            mgh: t ? formatTime(t.Maghrib) : '-',
+                            isha: t ? formatTime(t.Isha) : '-',
+                          };
+                        })
+                        .map((row) => (
                         <tr key={row.city}
                           className="border-b border-white/5"
                           style={row.current ? { backgroundColor: `${colorAt(0)}15` } : {}}>
@@ -809,7 +864,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
               <FlagCard color={colorAt(0)}>
                 <FlagSectionTitle icon={Settings} title="Calculation Method" subtitle="Karachi Method · Hanafi Madhab" color={colorAt(0)} />
                 <p className="text-white/70 leading-relaxed text-sm mb-5">
-                  {`Prayer times for ${city.name} are calculated using the Karachi method, established by the University of Islamic Sciences in Karachi and adopted as the standard methodology across Pakistan, Afghanistan, Bangladesh and parts of India. This method sets the Fajr angle at 18 degrees and Isha angle at 18 degrees below the horizon. Users following the Hanafi madhab observe Asr prayer approximately one hour later than the Shafi'i timing.`}
+                  {`Prayer times for ${city.name} are calculated using the Karachi method, established by the University of Islamic Sciences in Karachi and adopted as the standard methodology across Pakistan, Afghanistan, Bangladesh and parts of India. This method sets the Fajr angle at 18 degrees and Isha angle at 18 degrees below the horizon. Users following the Hanafi madhab observe Asr prayer ${(() => { const mins = (t: string | null | undefined) => { const m = t?.match(/\d{1,2}:\d{2}/); if (!m) return null; const [h, mm] = m[0].split(':').map(Number); return h * 60 + mm; }; const hanafi = mins(times?.Asr); const shafii = mins(shafiiAsr); const gap = hanafi !== null && shafii !== null ? hanafi - shafii : null; return gap !== null && gap > 0 ? `about ${gap} minutes later today` : 'about 40 minutes later in Pakistan'; })()} than the Shafi'i timing.`}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -993,7 +1048,7 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                   Planning ahead for work, travel, or fasting means knowing prayer times beyond just today.
                   The complete {currentMonthName} timetable for {city.name} below lists Fajr through Isha for every
                   day of the month, calculated using the {city.name === 'Lahore' || true ? 'University of Islamic Sciences, Karachi' : 'standard'}{' '}
-                  method. Download the printable monthly or full annual PDF to keep on hand without needing
+                  method. Download the monthly or full annual timetable as a CSV file to keep on hand without needing
                   an internet connection, ideal for mosques, offices, and households.
                 </p>
                 <p className="text-white/40 text-xs mb-2 sm:hidden">Swipe sideways to see the full timetable.</p>
@@ -1029,14 +1084,14 @@ export default function PrayerTimesPage({ initialTimes, initialZakat, initialSha
                     className="px-5 py-2.5 rounded-full text-sm font-medium border transition"
                     style={{ backgroundColor: `${colorAt(0)}20`, borderColor: `${colorAt(0)}50`, color: 'white' }}
                   >
-                    Download Monthly PDF
+                    Download Monthly CSV
                   </button>
                   <button
                     onClick={() => downloadTimetablePdf('annual')}
                     className="px-5 py-2.5 rounded-full text-sm font-medium border transition"
                     style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderColor: 'rgba(255,255,255,0.2)', color: 'white' }}
                   >
-                    Download Annual PDF
+                    Download Annual CSV
                   </button>
                 </div>
               </FlagCard>

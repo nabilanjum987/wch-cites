@@ -615,8 +615,8 @@ export async function getContinentCompare(aSlug: string, bSlug: string): Promise
   const densA = ta.population / ta.landKm2;
   const densB = tb.population / tb.landKm2;
   const rows: EntityRow[] = [
-    { label: 'Population', a: fmtBig(ta.population), b: fmtBig(tb.population), note: `World Bank SP.POP.TOTL summed over each continent's countries · most recent value per country, ${ta.popYears}` },
-    { label: 'Land area', a: `${fmtInt(ta.landKm2)} km²`, b: `${fmtInt(tb.landKm2)} km²`, note: 'World Bank AG.LND.TOTL.K2 summed the same way.' },
+    { label: 'Population', a: fmtBig(ta.population), b: fmtBig(tb.population), note: `World Bank SP.POP.TOTL summed over each continent's countries · most recent value per country, ${ta.popYears}. Grouping note: in this dataset Russia is counted with Europe, and Türkiye and the Central Asian states with Asia.` },
+    { label: 'Land area', a: `${fmtInt(ta.landKm2)} km²`, b: `${fmtInt(tb.landKm2)} km²`, note: 'World Bank AG.LND.TOTL.K2 summed the same way, with Russia counted in Europe per this dataset grouping.' },
     { label: 'Population density (computed)', a: `${densA.toFixed(1)} /km²`, b: `${densB.toFixed(1)} /km²`, note: 'Population divided by land area, from the two totals above.' },
   ];
   const popLeader = ta.population >= tb.population ? ca : cb;
@@ -629,7 +629,8 @@ export async function getContinentCompare(aSlug: string, bSlug: string): Promise
     `${popLeader.name} holds more people (${fmtBig(popLeader === ca ? ta.population : tb.population)} against ${fmtBig(popOther === ca ? ta.population : tb.population)}), ` +
     `while ${landLeader.name} covers more land (${fmtInt(landLeader === ca ? ta.landKm2 : tb.landKm2)} km² against ${fmtInt(landOther === ca ? ta.landKm2 : tb.landKm2)} km²). ` +
     `On density, ${densLeader.name} is the more crowded side at ${(densLeader === ca ? densA : densB).toFixed(1)} people per km² against ${(densOther === ca ? densA : densB).toFixed(1)}. ` +
-    'Each figure is a category of its own: the lead is split, and there is no single overall winner.';
+    'Each figure is a category of its own: the lead is split, and there is no single overall winner. ' +
+    'Grouping note: Russia is counted with Europe in this dataset (UN geoscheme split), and Türkiye and the Central Asian states with Asia, so the totals follow that grouping.';
   const faqs: EntityFaq[] = [
     {
       q: `Which continent has more people, ${ca.name} or ${cb.name}?`,
@@ -653,8 +654,15 @@ export async function getContinentCompare(aSlug: string, bSlug: string): Promise
     slug: `${aSlug}-vs-${bSlug}`,
     a: { name: ca.name, sub: 'World Bank country data, grouped by continent' },
     b: { name: cb.name, sub: 'World Bank country data, grouped by continent' },
-    aHref: `/countries?continent=${ca.slug}`,
-    bHref: `/countries?continent=${cb.slug}`,
+    // Batch A11 (22 Dec 2026): link the published continent guide
+    // where one exists. Only Asia is published today
+    // (PUBLISHED_CONTINENTS in src/lib/continents.ts), so only Asia
+    // goes to /continents/asia; the other continents keep the
+    // /countries?continent= listing until their guides publish,
+    // rather than linking to /continents/* pages that would 404.
+    // Add a slug here in the same change that publishes its guide.
+    aHref: ca.slug === 'asia' ? '/continents/asia' : `/countries?continent=${ca.slug}`,
+    bHref: cb.slug === 'asia' ? '/continents/asia' : `/countries?continent=${cb.slug}`,
     rows,
     verdict,
     sourceNote: 'Population and land area: World Bank World Development Indicators (SP.POP.TOTL and AG.LND.TOTL.K2), most recent value per country, summed over the countries of each continent with the UN geoscheme grouping this site publishes on its homepage. Density is computed from those totals. If the Bank feed is unavailable, this page does not render.',

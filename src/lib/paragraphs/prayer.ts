@@ -42,7 +42,7 @@ export function generatePrayerTableParagraph(
 
 export function generatePrayerTableAfter(city: string): string {
   const { month, year } = now();
-  return `For residents following the Hanafi madhab, the most common school of jurisprudence in ${city} and across Pakistan, the Asr time shown above follows the longer shadow-length calculation, typically around an hour later than the Shafi'i timing used in much of the Arab world. ${city}'s prayer times shift noticeably across the seasons: Fajr can fall as early as 3:30 AM during the long days of June and as late as 5:30 AM during December's shorter daylight hours, which is why checking the live timetable rather than relying on memory matters, especially around the changing seasons of ${month} ${year}. The weekly table further down this page extends this same calculation seven days ahead for anyone planning beyond today.`;
+  return `For residents following the Hanafi madhab, the most common school of jurisprudence in ${city} and across Pakistan, the Asr time shown above follows the longer shadow-length calculation, typically about 40 minutes later in Pakistan than the Shafi'i timing used in much of the Arab world. ${city}'s prayer times shift noticeably across the seasons: Fajr can fall as early as 3:30 AM during the long days of June and as late as 5:30 AM during December's shorter daylight hours, which is why checking the live timetable rather than relying on memory matters, especially around the changing seasons of ${month} ${year}. The weekly table further down this page extends this same calculation seven days ahead for anyone planning beyond today.`;
 }
 
 // ─── 3. QIBLA DIRECTION & AZAN ──────────────────────────────────────────────

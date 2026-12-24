@@ -784,8 +784,8 @@ export default async function CityPage({
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
               {[
                 ...(glance ? [
-                  { label: hasCensusPopulation(cityKey) ? 'Population (2023 census)' : 'Population', value: glance.population },
-                  { label: 'Area', value: `${glance.area} km²` },
+                  { label: hasCensusPopulation(cityKey) ? 'District population (2023 census)' : 'District population', value: glance.population },
+                  { label: 'District area', value: `${glance.area} km²` },
                   { label: 'Elevation', value: `${glance.elevation} m` },
                 ] : []),
                 { label: 'Province', value: province },
@@ -1029,7 +1029,7 @@ export default async function CityPage({
               <a href={`/${resolvedParams.country}/${resolvedParams.province}/${resolvedParams.city}/sports`} className="hover:text-green-400 transition-colors">Sports</a>
             </div>
             <p className="text-xs text-gray-600">
-              Data updates every hour. Prayer times: Karachi method. Gold: LBMA + SBP rate.
+              Data updates through the day. Prayer times: Karachi method. Gold: international spot price (gold-api.com) converted to PKR; local sarafa and jeweller rates can differ.
               <br />© {currentYear} WorldCityHub · <a href="/privacy" className="hover:underline">Privacy</a> · <a href="/sitemap.xml" className="hover:underline">Sitemap</a>
             </p>
           </section>
@@ -1173,7 +1173,7 @@ async function FaqBlockSection(props: {
   return (
 <FaqBlock
             faqs={cityFaqs}
-            source={`Figures: WorldCityHub city dataset (population) · Weather, prayer times & gold rate: live, ${todayStr}`}
+            source={`Figures: WorldCityHub city dataset (district population) · Weather, prayer times & gold rate: live, ${todayStr}`}
           />
   );
 }
@@ -1255,13 +1255,13 @@ async function DirectAnswerBlock(props: {
   const { temp, weatherDesc } = deriveWeatherCore(weather);
   const todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const directAnswer = glance
-    ? `${city} has a population of ${glance.population} and is one of the principal cities of ${province}, ${country}. The city covers about ${glance.area} km² at roughly ${glance.elevation} metres above sea level, and its main languages are ${glance.languages}.${temp ? ` Right now it is ${Math.round(temp)}°C in ${city}${weatherDesc ? ` with ${weatherDesc}` : ''}.` : ''} The sections below cover its live weather, prayer times, gold rates, news, events and economy in full.`
+    ? `${city} is one of the principal cities of ${province}, ${country}. Its district population is ${glance.population} and the district covers about ${glance.area} km²; the city sits at roughly ${glance.elevation} metres above sea level, and its main languages are ${glance.languages}.${temp ? ` Right now it is ${Math.round(temp)}°C in ${city}${weatherDesc ? ` with ${weatherDesc}` : ''}.` : ''} The sections below cover its live weather, prayer times, gold rates, news, events and economy in full.`
     : `${city} is a city of ${province}, ${country}, and this page is its complete guide.${temp ? ` Right now it is ${Math.round(temp)}°C in ${city}${weatherDesc ? ` with ${weatherDesc}` : ''}.` : ''} The sections below cover its live weather, prayer times, gold rates, news, events, famous places and people, and economy in full, each with a dedicated page of its own, plus the city's at-a-glance facts, emergency numbers and comparisons with other cities.`;
   return (
 <DirectAnswer
             answer={directAnswer}
             source={glance
-              ? `Population, area & elevation: WorldCityHub city dataset · Weather & prayer times: live, ${todayStr}`
+              ? `District population & area and city elevation: WorldCityHub city dataset · Weather & prayer times: live, ${todayStr}`
               : `Weather & prayer times: live, ${todayStr}`}
           />
   );

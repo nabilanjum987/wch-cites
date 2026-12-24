@@ -108,7 +108,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
     "cityName": "Sargodha",
     "provinceName": "Punjab",
     "countryName": "Pakistan",
-    "summary": "Malik Feroz Khan Noon, from Shahpur in the Sargodha region, was Pakistan's seventh prime minister (1957–58) and before that a minister in British India's wartime government and Pakistan's ambassador to the United Nations. His government negotiated the purchase of Gwadar from Oman in 1958. (Birth date per Wikidata; some references give 7 May 1893.)",
+    "summary": "Malik Feroz Khan Noon, from Shahpur in the Sargodha region, was Pakistan's seventh prime minister (1957–58) and before that a minister in British India's wartime government and Pakistan's ambassador to the United Nations. His government negotiated the purchase of Gwadar from Oman in 1958.",
     "achievements": [
       {
         "icon": "🏛️",
@@ -130,7 +130,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
       {
         "year": "1893",
         "title": "Born in Shahpur",
-        "description": "Born in Hamoka village, Shahpur district, today’s Sargodha division."
+        "description": "Born in Hamoka village, Shahpur district, in today's Sargodha division. Wikidata gives 18 June 1893; some references give 7 May 1893."
       },
       {
         "year": "1940s",
@@ -249,7 +249,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
     "cityName": "Bahawalpur",
     "provinceName": "Punjab",
     "countryName": "Pakistan",
-    "summary": "Nawab Bahawal Khan I, of the Daudpotra Abbasi family, founded Bahawalpur in 1748 after migrating from Sindh, and made it his clan's capital in place of Derawar. The city still carries his name. (Dates are year-precise at best on Wikidata: born c. 1715, died 12 June 1750.)",
+    "summary": "Nawab Bahawal Khan I, of the Daudpotra Abbasi family, founded Bahawalpur in 1748 after migrating from Sindh, and made it his clan's capital in place of Derawar. The city still carries his name.",
     "achievements": [
       {
         "icon": "🏙️",
@@ -266,7 +266,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
       {
         "year": "1715",
         "title": "Born",
-        "description": "Born into the Daudpotra family of Sindh (year per Wikidata)."
+        "description": "Born into the Daudpotra family of Sindh around 1715 (year per Wikidata)."
       },
       {
         "year": "1748",
@@ -453,7 +453,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
     "cityName": "Abbottabad",
     "provinceName": "Khyber Pakhtunkhwa",
     "countryName": "Pakistan",
-    "summary": "General Sir James Abbott, the East India Company officer who served as the first Deputy Commissioner of Hazara, founded the town of Abbottabad in January 1853, and the city still bears his name (Abbott + abad, 'Abbott's town'). His farewell poem 'Abbottabad' is displayed in the city's Lady Garden. (No Wikidata item was located in this pass; dates per his Wikipedia biography.)",
+    "summary": "General Sir James Abbott, the East India Company officer who served as the first Deputy Commissioner of Hazara, founded the town of Abbottabad in January 1853, and the city still bears his name (Abbott + abad, 'Abbott's town'). His farewell poem 'Abbottabad' is displayed in the city's Lady Garden.",
     "achievements": [
       {
         "icon": "🏙️",
@@ -589,7 +589,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
     "cityName": "Abbottabad",
     "provinceName": "Khyber Pakhtunkhwa",
     "countryName": "Pakistan",
-    "summary": "Baba Haider Zaman Khan of Abbottabad led the movement demanding a separate Hazara province, the cause that defined Abbottabad's politics after 2010, when the province was renamed Khyber Pakhtunkhwa. A long-serving district nazim, his funeral in 2018 drew the region's political class. (Birth year only on Wikidata: 1936.)",
+    "summary": "Baba Haider Zaman Khan of Abbottabad led the movement demanding a separate Hazara province, the cause that defined Abbottabad's politics after 2010, when the province was renamed Khyber Pakhtunkhwa. A long-serving district nazim, his funeral in 2018 drew the region's political class.",
     "achievements": [
       {
         "icon": "✊",
@@ -652,7 +652,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
     "cityName": "Sukkur",
     "provinceName": "Sindh",
     "countryName": "Pakistan",
-    "summary": "Syed Khurshid Ahmed Shah, born in Sukkur in 1952, is among Pakistan's longest-serving parliamentarians, repeatedly elected from Sukkur since 1988, a federal minister in several governments, and Leader of the Opposition in the National Assembly (2013–18). (Birth date per Wikidata; some references give 13 April 1952.)",
+    "summary": "Syed Khurshid Ahmed Shah, born in Sukkur on 20 April 1952, is among Pakistan's longest-serving parliamentarians. First elected to the Sindh Assembly in 1988 and to the National Assembly in 1990, he has served as a federal minister in several governments and was Leader of the Opposition in the National Assembly from 2013 to 2018. He returned to the National Assembly in 2024 from NA-201 Sukkur-II.",
     "achievements": [
       {
         "icon": "🏛️",
@@ -660,26 +660,56 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
         "description": "Led the opposition benches in the National Assembly."
       },
       {
+        "icon": "🎓",
+        "title": "Federal Education Minister (1993)",
+        "description": "Served as federal Minister for Education in Benazir Bhutto's second government."
+      },
+      {
         "icon": "🗳️",
         "title": "Sukkur’s Long-Serving MNA",
-        "description": "Elected from Sukkur constituencies across four decades."
+        "description": "Elected from Sukkur constituencies across four decades, most recently in 2024."
       }
     ],
     "timeline": [
       {
         "year": "1952",
         "title": "Born in Sukkur",
-        "description": "Born in Sukkur, Sindh (date per Wikidata Q17388811)."
+        "description": "Born in Sukkur, Sindh, on 20 April 1952, the date given by Dawn and Wikidata. Wikipedia's opening line gives 13 November 1954, but its own infobox and early-life section give 20 April 1952, so this profile follows Dawn and Wikidata."
       },
       {
         "year": "1988",
-        "title": "Enters the Assembly",
-        "description": "Begins his parliamentary career from Sukkur."
+        "title": "Sindh Assembly",
+        "description": "Elected to the Provincial Assembly of Sindh from Sukkur and serves in the provincial cabinet."
+      },
+      {
+        "year": "1990",
+        "title": "National Assembly",
+        "description": "Elected to the National Assembly from Sukkur for the first time."
+      },
+      {
+        "year": "1993",
+        "title": "Federal Education Minister",
+        "description": "Joins Benazir Bhutto's second federal cabinet as Minister for Education."
       },
       {
         "year": "2013",
         "title": "Opposition Leader",
-        "description": "Becomes Leader of the Opposition in the National Assembly."
+        "description": "Becomes Leader of the Opposition in the National Assembly, serving until 2018."
+      },
+      {
+        "year": "2019",
+        "title": "NAB arrest",
+        "description": "Arrested by the National Accountability Bureau on 18 September 2019 in an assets-beyond-means case."
+      },
+      {
+        "year": "2021",
+        "title": "Bail",
+        "description": "Granted bail by the Supreme Court on 21 October 2021 after more than two years in custody."
+      },
+      {
+        "year": "2024",
+        "title": "Returns to the National Assembly",
+        "description": "Re-elected to the National Assembly from NA-201 Sukkur-II in the 2024 general election."
       }
     ],
     "works": [],
@@ -697,6 +727,22 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
       {
         "name": "Wikidata",
         "url": "https://www.wikidata.org/wiki/Q17388811"
+      },
+      {
+        "name": "Dawn profile (birth date, 20 April 1952)",
+        "url": "https://www.dawn.com/news/729379"
+      },
+      {
+        "name": "Dawn profile (1988 Sindh Assembly, 1993 federal education minister)",
+        "url": "https://www.dawn.com/news/1426962"
+      },
+      {
+        "name": "Dawn (18 September 2019 NAB arrest, 21 October 2021 Supreme Court bail)",
+        "url": "https://www.dawn.com/news/print/1653197"
+      },
+      {
+        "name": "Dawn (2024 NA-201 Sukkur-II result)",
+        "url": "https://www.dawn.com/news/1812646"
       }
     ],
     "verified": false
@@ -715,7 +761,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
     "cityName": "Sukkur",
     "provinceName": "Sindh",
     "countryName": "Pakistan",
-    "summary": "Mir Muhammad Masum of Bhakkar, in the Sukkur region, was a Mughal-era historian, poet and physician whose Tarikh-i-Masumi (c. 1600) remains a foundational history of Sindh. Sukkur's great minaret, the Minar of Masum Shah, was raised by his son Mir Buzurg in his memory in 1607. (Years per Wikidata Q20101203; the R4B package seed's birth year is corrected here from 1576 to 1538.)",
+    "summary": "Mir Muhammad Masum of Bhakkar, in the Sukkur region, was a Mughal-era historian, poet and physician whose Tarikh-i-Masumi (c. 1600) remains a foundational history of Sindh. Sukkur's great minaret, the Minar of Masum Shah, was raised by his son Mir Buzurg in his memory in 1607.",
     "achievements": [
       {
         "icon": "📜",
@@ -732,7 +778,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
       {
         "year": "1538",
         "title": "Born",
-        "description": "Born in Bhakkar, in the Sukkur region (year per Wikidata)."
+        "description": "Born in Bhakkar, in the Sukkur region, in 1538 (year per Wikidata)."
       },
       {
         "year": "c. 1600",
@@ -778,7 +824,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
     "cityName": "Sukkur",
     "provinceName": "Sindh",
     "countryName": "Pakistan",
-    "summary": "Syed Nasir Hussain Shah, born in 1964 and long associated with Sukkur's politics, is a senior Pakistan Peoples Party figure who has held major Sindh portfolios including Local Government and Energy. (Birth year per Wikidata Q47394189, which records 1 January 1964 at year precision.)",
+    "summary": "Syed Nasir Hussain Shah, born in 1964 and long associated with Sukkur's politics, is a senior Pakistan Peoples Party figure who has held major Sindh portfolios including Local Government and Energy.",
     "achievements": [
       {
         "icon": "🏛️",
@@ -795,7 +841,7 @@ export const EXTENSION_PERSONALITIES: ExtensionPersonality[] = [
       {
         "year": "1964",
         "title": "Born",
-        "description": "Born in 1964 (Wikidata year precision)."
+        "description": "Born in 1964 (Wikidata records the year only, at year precision)."
       },
       {
         "year": "2008",

@@ -22,6 +22,42 @@ import { fetchWithTimeout } from './fetch-timeout';
 export const TROY_OZ_GRAMS = 31.1035;
 export const TOLA_GRAMS = 11.6638;
 
+// ── One nisab, site-wide (Batch A7, 22 Dec 2026) ────────────────────
+// Gold nisab: 7.5 tola = 87.48g. Silver nisab: 52.5 tola. Every
+// surface that states a nisab uses these figures and no other
+// (the rates client already used 87.48g; the prayer template's
+// 595g/85g wording is a separate file, fixed by its owner).
+export const NISAB_GOLD_TOLA = 7.5;
+export const NISAB_GOLD_GRAMS = 87.48;
+export const NISAB_SILVER_TOLA = 52.5;
+
+// ── Baked APGJSA sarafa headline (Batch A6, 22 Dec 2026) ────────────
+// The Pakistan headline rate is the All-Pakistan Gems and Jewellers
+// Sarafa Association (APGJSA) daily announced rate, baked here with
+// its date like the petrol price, NOT the international spot
+// conversion (which ran about 2.2% below sarafa on 20 Dec 2026).
+// The spot conversion stays on the pages as a second, labelled line.
+// REFRESH RUNBOOK: when a newer APGJSA rate is announced, update ALL
+// figures and the date together from a named report of the APGJSA
+// bulletin (Business Recorder / APP / ProPakistani), then rebuild.
+// Never relabel a stale bake as "today": pages print the date below
+// beside the figure, so an old bake reads as old, not as current.
+// 23 Dec 2026 bulletin: gold Rs382,736/tola (up Rs1,100 from
+// Rs381,636 on 22 Dec), 10g Rs328,134; silver Rs4,605/tola,
+// 10g Rs3,948 (converted). Latest announced APGJSA rate as of
+// the morning of 24 Dec 2026, cross-checked across two reports.
+export const SARAPA_BAKED = {
+  isoDate: '2026-12-23',
+  dateLabel: '23 December 2026',
+  gold24kPerTola: 382736,
+  gold24kPer10g: 328134,
+  silverPerTola: 4605,
+  silverPer10g: 3948,
+  source:
+    'All-Pakistan Gems and Jewellers Sarafa Association (APGJSA) daily rate announced on 23 December 2026',
+  sourceUrl: 'https://expresspakistan.pk/gold-rate-pakistan-today/',
+} as const;
+
 export type GoldSpotSource = 'gold-api-xau' | 'coingecko-pax-gold';
 
 export interface GoldSpot {

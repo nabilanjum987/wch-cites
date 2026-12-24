@@ -146,7 +146,7 @@ export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlo
       {/* ── §9A WORLD CAPITALS (Q5 — Sayyed's amendment) ── */}
       <div id="capitals">
       <Section bg="darker" title="World Capitals"
-        desc="Capitals are where a country keeps its government, its oldest streets and usually its biggest airport. 'Capital of…' is also one of the most-asked questions on the web. Here each capital shows its flag, its local time right now and its current temperature, and links through to its country page.">
+        desc="Capitals are where a country keeps its government, its oldest streets and usually its biggest airport. 'Capital of…' is also one of the most-asked questions on the web. Here each capital shows its flag, its local time right now and its current temperature. Islamabad links through to the published Pakistan page; the other country pages are still in preparation, so those capitals are shown without links for now.">
         <WorldCapitals />
       </Section>
       </div>
@@ -328,7 +328,7 @@ export default function Home({ newsSlot, ticker2Slot, myCitySlot, todaysWorldSlo
           extraFacts: [
             {
               keywords: ['capital'],
-              answer: 'The World Capitals section below lists live capitals with their flag, local time and current temperature, each linking to its country page.',
+              answer: 'The World Capitals section below lists live capitals with their flag, local time and current temperature. Islamabad links to the published Pakistan page; the other country pages are still in preparation, so those capitals are shown without links for now.',
               link: { label: 'World Capitals section', href: '#capitals' },
             },
             {

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Generate Cloudflare static assets at build time (prebuild):
-//   public/_redirects  — proxy.ts replacements (compare reversals,
+//   public/_redirects , proxy.ts replacements (compare reversals,
 //                        alias 301s, retired personality slugs)
-//   public/_headers    — /images cache rule (was next.config headers)
+//   public/_headers   , /images cache rule (was next.config headers)
 //                        + ICS content type/disposition
-//   public/embed/calendar/pakistan/index.html — embed widget, current
+//   public/embed/calendar/pakistan/index.html, embed widget, current
 //                        month rendered in the visitor's browser from
 //                        baked snapshot entries
-//   public/pakistan/calendar/ics-<year>.ics — per-year ICS downloads
+//   public/pakistan/calendar/ics-<year>.ics, per-year ICS downloads
 //                        (+ extensionless `ics` = current year, the
 //                        legacy URL)
 // Source of truth: src/data/snapshot/events.json + compare registry.
@@ -63,7 +63,7 @@ if (!Array.isArray(events) || events.length !== 20) {
 const tzFmt = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Karachi', year: 'numeric', month: '2-digit', day: '2-digit',
 });
-const clean = (s) => (s ?? '').replace(/ — /g, ', ').replace(/—/g, '-');
+const clean = (s) => (s ?? '').replace(/, /g, ', ').replace(/, /g, '-');
 const entries = events
   .filter((e) => e.status === 'approved' && e.verified === true)
   .map((e) => ({
@@ -125,7 +125,7 @@ const embedHtml = `<!doctype html>
   <p class="foot">Calendar by <a href="https://worldcityhub.com/pakistan/calendar" target="_top" rel="noopener">WorldCityHub</a> · <a href="https://worldcityhub.com/pakistan/calendar" target="_top" rel="noopener">Full year, downloads &amp; embed</a></p>
 <script>
 // Current month rendered in the visitor's browser (Asia/Karachi
-// today) from baked snapshot entries — never a stale month.
+// today) from baked snapshot entries, never a stale month.
 var ENTRIES = ${JSON.stringify(entries.map(({ id, title, kind, date }) => ({ id, title, kind, date })))};
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());

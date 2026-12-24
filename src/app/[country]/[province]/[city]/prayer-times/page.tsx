@@ -38,8 +38,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // title + description from prayer-keywords.ts; every other city keeps
   // the pre-existing generic title/description below.
   const seo = getPrayerSeo(p.city);
-  const title = seo?.title ?? `${city} Prayer Times & Faiths Guide | WorldCityHub`;
-  const description = seo?.description ?? `${city} prayer times for all faiths: live countdown, mosque, church, temple, gurdwara and synagogue times, multi-faith calendar.`;
+  // Batch A (22 Dec 2026): the generic meta promised mosque, church,
+  // temple, gurdwara and synagogue times the page does not deliver.
+  // It now promises only the Muslim timetable the page actually shows,
+  // in the same form as the keyword cities.
+  const title = seo?.title ?? `Prayer Times in ${city} Today | WorldCityHub`;
+  const description = seo?.description ?? `Prayer times in ${city} today: Fajr, Dhuhr, Asr, Maghrib and Isha times, Sehri and Jummah timings, Qibla direction and the monthly calendar.`;
   const canonical = `https://worldcityhub.com/${p.country}/${p.province}/${p.city}/prayer-times`;
   return {
     title,
@@ -102,13 +106,20 @@ export default async function Page({ params }: PageProps) {
   const provinceName = titleCaseSlug(p.province);
   const countryName = titleCaseSlug(p.country);
   const city = getCityBySlug(p.city);
-  // final30 prayer cluster: the template's fallback city carries Lahore's
-  // coordinates, so Karachi/Islamabad would otherwise fetch Lahore's
-  // times. CITY_COORDS (from the repo's own prayer-tables) overrides it.
-  const coords = CITY_COORDS[p.city];
-  const lat = city?.lat ?? coords?.lat ?? 31.5204;
-  const lng = city?.lng ?? coords?.lng ?? 74.3587;
-  const tz = city?.timezone ?? coords?.timezone ?? 'Asia/Karachi';
+  // Batch A (22 Dec 2026): CITY_COORDS carries every built city and
+  // there is NO Lahore fallback. The old `?? 31.5204 / 74.3587` default
+  // silently showed Lahore's times on the Faisalabad/Rawalpindi pages.
+  // A built city without coordinates now fails the build loud, so the
+  // mistake is caught before deploy instead of published.
+  const coords =
+    CITY_COORDS[p.city] ??
+    (city ? { lat: city.lat, lng: city.lng, timezone: city.timezone } : undefined);
+  if (!coords) {
+    throw new Error(
+      `Missing prayer coordinates for built city "${p.city}": add it to CITY_COORDS in src/lib/data/prayer-keywords.ts. Refusing to show another city's prayer times.`,
+    );
+  }
+  const { lat, lng, timezone: tz } = coords;
   const initialTimes = initialTimesFor(lat, lng, tz);
   const initialShafiiAsr = initialShafiiAsrFor(lat, lng, tz);
   const initialZakat = await fetchInitialZakat();

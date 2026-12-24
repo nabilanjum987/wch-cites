@@ -4,9 +4,9 @@
 // rotating set of capitals: flag (vendored locally in
 // public/images/flags/), capital + country, local
 // time ticking via Intl, current temperature from Open-Meteo (one
-// batch call). Each capital links to its country page, per link map
-// §9A; when a capital's own city page is published, its link switches
-// to the city page (L6).
+// batch call). Only Pakistan's country page is published, so only
+// Islamabad links through; the other capitals are plain cards (no
+// dead 404 links) until their country pages are built (Batch A3).
 // Homepage-imagery pass (2026-10-28): each capital card now carries
 // one small real landmark thumb above the flag row (vendored under
 // public/images/home28/; licence + creator records in
@@ -66,8 +66,7 @@ export default function WorldCapitals() {
         {CAPITALS.map((c, i) => {
           const time = now.toLocaleTimeString('en-US', { timeZone: c.tz, hour: 'numeric', minute: '2-digit', hour12: true });
           const thumb = THUMBS[c.capital];
-          return (
-            <Link key={c.capital} href={`/${c.countrySlug}`} className="no-underline group">
+          const card = (
               <div className="rounded-2xl border t-border t-card overflow-hidden transition-all t-group-border-hover-25 group-hover:scale-[1.02]">
                 {thumb && (
                   <div className="relative h-32 overflow-hidden t-panel-2">
@@ -91,7 +90,11 @@ export default function WorldCapitals() {
                   </div>
                 </div>
               </div>
-            </Link>
+          );
+          return c.countrySlug === 'pakistan' ? (
+            <Link key={c.capital} href={`/${c.countrySlug}`} className="no-underline group">{card}</Link>
+          ) : (
+            <div key={c.capital} className="group">{card}</div>
           );
         })}
       </div>

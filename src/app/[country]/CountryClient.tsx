@@ -1221,7 +1221,7 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                 <WeatherIcon code={city.code} color={accent} />
                 <div className="text-white font-semibold text-sm">{city.name}</div>
                 <div className="font-bold text-xl mt-1" style={{ color: accent }}>
-                  {city.temp !== null ? `${city.temp}°C` : '—'}
+                  {city.temp !== null ? `${city.temp}°C` : '...'}
                 </div>
                 <div className="text-gray-500 text-xs mt-1">
                   {city.condition || (weatherState === 'failed' ? 'Live feed did not load' : 'Loading live weather')}

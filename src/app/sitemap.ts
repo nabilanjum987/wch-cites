@@ -5,7 +5,15 @@ import { CANONICAL_PAIRS } from '@/lib/compare'
 // Static sitemap (static conversion): generated at build from the
 // same enumeration as the pages + snapshot cities. A short snapshot
 // fails the build in src/lib/snapshot.ts instead of shrinking this.
+// Hygiene pass 22 Dec 2026 (Batch A11): every URL carries a real
+// lastmod, the build date, because each build regenerates every
+// page and its baked data snapshot; changefreq and priority are
+// dropped (search engines ignore both). The URL set is unchanged:
+// 187 published URLs, Faisalabad/Rawalpindi city families still
+// excluded pending the owner's publish decision.
 export const dynamic = 'force-static'
+
+const BUILD_DATE = new Date()
 
 const baseUrl = 'https://worldcityhub.com'
 
@@ -107,72 +115,72 @@ const PLACE_SLUGS = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, changeFrequency: 'daily', priority: 1.0 },
-    { url: `${baseUrl}/countries`, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/rates`, changeFrequency: 'hourly', priority: 0.7 },
-    { url: `${baseUrl}/news`, changeFrequency: 'hourly', priority: 0.6 },
-    { url: `${baseUrl}/horoscope`, changeFrequency: 'daily', priority: 0.7 },
-    { url: `${baseUrl}/personalities`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: baseUrl },
+    { url: `${baseUrl}/countries` },
+    { url: `${baseUrl}/rates` },
+    { url: `${baseUrl}/news` },
+    { url: `${baseUrl}/horoscope` },
+    { url: `${baseUrl}/personalities` },
     // Hubs family fix (3 Nov 2026): the /places and /events indexes are
     // now real server-rendered hubs (static segments that beat the
     // [country] fallback), so both enter the sitemap.
-    { url: `${baseUrl}/places`, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/events`, changeFrequency: 'daily', priority: 0.6 },
-    { url: `${baseUrl}/special-days`, changeFrequency: 'daily', priority: 0.6 },
-    { url: `${baseUrl}/compare`, changeFrequency: 'daily', priority: 0.7 },
-    { url: `${baseUrl}/improve`, changeFrequency: 'monthly', priority: 0.4 },
-    { url: `${baseUrl}/about`, changeFrequency: 'monthly', priority: 0.4 },
-    { url: `${baseUrl}/contact`, changeFrequency: 'monthly', priority: 0.3 },
-    { url: `${baseUrl}/privacy`, changeFrequency: 'monthly', priority: 0.3 },
-    { url: `${baseUrl}/sources`, changeFrequency: 'monthly', priority: 0.4 },
-    { url: `${baseUrl}/conflicts`, changeFrequency: 'daily', priority: 0.6 },
-    { url: `${baseUrl}/my-location`, changeFrequency: 'weekly', priority: 0.5 },
+    { url: `${baseUrl}/places` },
+    { url: `${baseUrl}/events` },
+    { url: `${baseUrl}/special-days` },
+    { url: `${baseUrl}/compare` },
+    { url: `${baseUrl}/improve` },
+    { url: `${baseUrl}/about` },
+    { url: `${baseUrl}/contact` },
+    { url: `${baseUrl}/privacy` },
+    { url: `${baseUrl}/sources` },
+    { url: `${baseUrl}/conflicts` },
+    { url: `${baseUrl}/my-location` },
     // Pin / Take This Clock (feat/pin-clock, 2026-11-04): the Free
     // Clock Widgets page is a full server-rendered page (builder,
     // designs, AEO questions + schema) — it passes the sitemap gate.
     // The /embed/clock widget route is deliberately NOT listed: it is
     // a noindex widget document, not a page.
-    { url: `${baseUrl}/clock-widgets`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${baseUrl}/clock-widgets` },
     // Golden templates (marathon Q9/Q10): a route enters the sitemap
     // only when its page is fully server-rendered with real data.
-    { url: `${baseUrl}/wonders`, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/wonders/taj-mahal`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/wonders/great-wall-of-china`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/wonders/petra`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/wonders/christ-the-redeemer`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/wonders/machu-picchu`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/wonders/chichen-itza`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/wonders/colosseum`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/oceans`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/wonders` },
+    { url: `${baseUrl}/wonders/taj-mahal` },
+    { url: `${baseUrl}/wonders/great-wall-of-china` },
+    { url: `${baseUrl}/wonders/petra` },
+    { url: `${baseUrl}/wonders/christ-the-redeemer` },
+    { url: `${baseUrl}/wonders/machu-picchu` },
+    { url: `${baseUrl}/wonders/chichen-itza` },
+    { url: `${baseUrl}/wonders/colosseum` },
+    { url: `${baseUrl}/oceans` },
     // Golden continent template (4 Nov 2026): the /continents hub and the
     // Asia guide are real server-rendered pages (the hub lists all seven
     // continents, linking only the published ones), so both enter the
     // sitemap. Other continent guides join PUBLISHED_CONTINENTS in
     // src/lib/continents.ts as their records complete, and their URLs
     // are added here at the same time.
-    { url: `${baseUrl}/continents`, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${baseUrl}/continents/asia`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/oceans/arabian-sea`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/pakistan`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/pakistan/punjab`, changeFrequency: 'daily', priority: 0.7 },
-    { url: `${baseUrl}/pakistan/sindh`, changeFrequency: 'daily', priority: 0.7 },
+    { url: `${baseUrl}/continents` },
+    { url: `${baseUrl}/continents/asia` },
+    { url: `${baseUrl}/oceans/arabian-sea` },
+    { url: `${baseUrl}/pakistan` },
+    { url: `${baseUrl}/pakistan/punjab` },
+    { url: `${baseUrl}/pakistan/sindh` },
     // Province pass (3 Nov 2026): the KPK province page renders the full
     // province template with real data (200 + self-canonical) but was
     // missing here, unlike Punjab/Sindh above.
-    { url: `${baseUrl}/pakistan/khyber-pakhtunkhwa`, changeFrequency: 'daily', priority: 0.7 },
+    { url: `${baseUrl}/pakistan/khyber-pakhtunkhwa` },
     // P7: the bare ICT province page returns 200 with full content live
     // (its 8 Islamabad city URLs were already in the sitemap via the
     // Supabase merge) but was missing as a province entry, unlike
     // Punjab/Sindh above. Verified: 200, 1 self-canonical, title 58,
     // description 114.
-    { url: `${baseUrl}/pakistan/islamabad-capital-territory`, changeFrequency: 'daily', priority: 0.7 },
+    { url: `${baseUrl}/pakistan/islamabad-capital-territory` },
     // Research hubs (20 Dec 2026 research-add): five Pakistan pages
     // built from the 30 Nov 2026 priority sheet, live layer included.
-    { url: `${baseUrl}/pakistan/prayer-times`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/pakistan/gold-rate`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/pakistan/silver-rate`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/pakistan/usd-to-pkr`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/pakistan/petrol-price`, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${baseUrl}/pakistan/prayer-times` },
+    { url: `${baseUrl}/pakistan/gold-rate` },
+    { url: `${baseUrl}/pakistan/silver-rate` },
+    { url: `${baseUrl}/pakistan/usd-to-pkr` },
+    { url: `${baseUrl}/pakistan/petrol-price` },
   ]
 
   // Compare pairs (B6): generated from the ONE canonical pair registry in
@@ -181,46 +189,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Rawalpindi stub pair is gone because Rawalpindi is not in the registry.
   const comparePages: MetadataRoute.Sitemap = CANONICAL_PAIRS.map((p) => ({
     url: `${baseUrl}/compare/${p.slug}`,
-    changeFrequency: 'daily' as const,
-    priority: p.kind === 'city' ? 0.6 : 0.5,
   }))
 
   const horoscopePages: MetadataRoute.Sitemap = HOROSCOPE_SIGNS.map((sign) => ({
     url: `${baseUrl}/horoscope/${sign}`,
-    changeFrequency: 'daily' as const,
-    priority: 0.6,
   }))
 
   const cityPages: MetadataRoute.Sitemap = LIVE_CITIES.flatMap(({ country, province, city }) =>
     CITY_SUBPAGES.map((sub) => ({
       url: `${baseUrl}/${country}/${province}/${city}${sub}`,
-      changeFrequency: (sub === '/rates' || sub === '/weather' ? 'hourly' : 'daily') as 'hourly' | 'daily',
-      priority: sub === '' ? 0.9 : 0.7,
     }))
   )
 
   const oceanPages: MetadataRoute.Sitemap = LIVE_OCEANS.map((slug) => ({
     url: `${baseUrl}/oceans/${slug}`,
-    changeFrequency: 'daily' as const,
-    priority: 0.8,
   }))
 
   const placePages: MetadataRoute.Sitemap = LIVE_PLACES.map((slug) => ({
     url: `${baseUrl}/places/${slug}`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
   }))
 
   const profilePages: MetadataRoute.Sitemap = [
     ...PROFILE_SLUGS.map((slug) => ({
       url: `${baseUrl}/personalities/${slug}`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
     })),
     ...PLACE_SLUGS.map((slug) => ({
       url: `${baseUrl}/places/${slug}`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
     })),
   ]
 
@@ -228,16 +222,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seen = new Set(pages.map((p) => p.url))
 
   // Snapshot cities merge: Islamabad/Multan/Peshawar families join
-  // Lahore/Karachi from the 20 Dec 2026 export (182 URLs total).
+  // Lahore/Karachi from the 20 Dec 2026 export (187 URLs total).
   for (const city of SNAPSHOT.cities) {
     for (const sub of CITY_SUBPAGES) {
       const url = `${baseUrl}/${city.country_slug}/${city.province_slug}/${city.slug}${sub}`
       if (!seen.has(url)) {
         seen.add(url)
-        pages.push({ url, changeFrequency: 'daily', priority: sub === '' ? 0.8 : 0.6 })
+        pages.push({ url })
       }
     }
   }
 
-  return pages
+  return pages.map((page) => ({ url: page.url, lastModified: BUILD_DATE }))
 }

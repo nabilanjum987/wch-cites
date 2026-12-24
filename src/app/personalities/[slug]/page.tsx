@@ -10,6 +10,7 @@ import { FamousQuotesSection } from '@/components/personality/FamousQuotesSectio
 import { PersonalityBreadcrumb } from '@/components/personality/PersonalityBreadcrumb';
 import { getPersonalityBySlug, getAllPersonalitySlugs, getRelatedPersonalities, personalityImagePosition } from '@/lib/personalities';
 import { RelatedPersonalitiesSection } from '@/components/personality/RelatedPersonalitiesSection';
+import { BUILT_CITIES, BUILT_COUNTRIES, BUILT_PROVINCES } from '@/lib/static-params';
 import { PersonalityDescription } from '@/components/personality/PersonalityDescription';
 import { DirectAnswer, FaqBlock, type AeoFaq } from '@/components/aeo/AnswerLayer';
 import {
@@ -83,8 +84,26 @@ export async function generateStaticParams() {
 // schema, so the FAQ block emits it from the same array (emitSchema).
 type Profile = Awaited<ReturnType<typeof getPersonalityBySlug>>;
 
+// Sentence splitter (Batch A9 fix): the old regex split on every
+// full stop and dropped any trailing fragment, so "(c. 1600)" and
+// "(r. 1907–1955)" broke mid-bracket and a summary ending
+// "…13 April 1952.)" lost its closing bracket in every FAQ that
+// reused the sentence. Abbreviation/decimal/initial full stops are
+// protected before splitting, closing brackets and quotes stay
+// attached to their sentence, and a final fragment without terminal
+// punctuation is kept instead of dropped.
 function sOf(text: string): string[] {
-  return (text.match(/[^.!?]+[.!?]+/g) ?? [text]).map((s) => s.trim()).filter(Boolean);
+  const PLACEHOLDER = '\u0001';
+  const protectedText = text
+    .replace(/\be\.g\./gi, `e${PLACEHOLDER}g${PLACEHOLDER}`)
+    .replace(/\bi\.e\./gi, `i${PLACEHOLDER}e${PLACEHOLDER}`)
+    .replace(/\b(c|r|dr|mr|mrs|ms|st|no|vs|approx)\./gi, `$1${PLACEHOLDER}`)
+    .replace(/(\d)\.(\d)/g, `$1${PLACEHOLDER}$2`)
+    .replace(/\b([A-Z])\.(?=\s*[A-Z])/g, `$1${PLACEHOLDER}`);
+  const parts = protectedText.match(/[^.!?]+[.!?]+["'’”)\]]*|[^.!?]+$/g) ?? [protectedText];
+  return parts
+    .map((s) => s.split(PLACEHOLDER).join('.').trim())
+    .filter(Boolean);
 }
 function wcOf(s: string): number {
   return s.split(/\s+/).filter(Boolean).length;
@@ -228,6 +247,20 @@ function buildPersonalityAeo(p: NonNullable<Profile>): { directAnswer: string; f
   const achLine = (i: number) =>
     achievements[i] ? `${achievements[i].title}: ${achievements[i].description}` : '';
 
+  // Direct answer: first summary sentence + birth line + lead
+  // achievement. The completeness filler names ONLY the sections this
+  // profile actually carries (S3 honesty, same rule as the source
+  // line below) instead of always claiming timeline, works and quotes.
+  const presentSections = [
+    timeline.length > 0 ? 'timeline' : null,
+    achievements.length > 0 ? 'achievements' : null,
+    works.length > 0 ? 'works' : null,
+    quotes.length > 0 ? 'quotes' : null,
+  ].filter((s): s is string => s !== null);
+  const presentList =
+    presentSections.length > 1
+      ? `${presentSections.slice(0, -1).join(', ')} and ${presentSections[presentSections.length - 1]}`
+      : (presentSections[0] ?? '');
   const directParts = [
     descSentences[0] ?? p.description ?? '',
     ...(born
@@ -236,66 +269,120 @@ function buildPersonalityAeo(p: NonNullable<Profile>): { directAnswer: string; f
     achLine(0),
   ].filter(Boolean);
   if (wcOf(directParts.join(' ')) < 50) {
-    directParts.push(`The timeline, works and quotes on this profile tell the full story of the life.`);
+    directParts.push(
+      presentList
+        ? `The ${presentList} on this profile ${presentSections.length > 1 ? 'tell' : 'tells'} the full story of the life.`
+        : `This profile gathers the recorded facts of the life.`,
+    );
   }
   const directAnswer = directParts.join(' ');
 
   const bornEntry = timeline.find((t) => /born/i.test(t.title));
   const bornIdx = bornEntry ? timeline.indexOf(bornEntry) : -1;
   const afterBorn = bornIdx >= 0 ? timeline.slice(bornIdx + 1).map((t) => t.description) : timeline.map((t) => t.description);
+  const timelineLines = timeline.map((t) => t.description);
+  // Filler order: post-birth timeline entries first, the birth entry
+  // last (the born answer already carries it), then work lines.
+  const timelineFiller = [...afterBorn, ...(bornEntry ? [bornEntry.description] : [])];
+  const workLines = works.map((w) => `${formatWorkTitle(w)}: ${w.description}`);
 
-  // Born FAQ — guarded by usableBirthDate like the direct answer. With a
-  // usable date the composition is exactly as before. Without one, the
-  // timeline's own birth entry (when the record carries it) answers a
-  // "Where … born?" question with no date claim; with neither, the
-  // question cannot be answered from the record and is omitted.
-  const bornFaq: AeoFaq | null = born
-    ? {
-        q: bornEntry ? `When and where was ${p.name} born?` : `When was ${p.name} born?`,
-        a: bornEntry
-          ? acc(`${p.name} was born on ${born}. ${bornEntry.description}`, afterBorn)
-          : acc(
-              `${p.name} was born on ${born}. A ${p.nationality} figure, ${p.title}, connected with ${p.city}, ${p.country}.`,
-              afterBorn,
-            ),
-      }
-    : bornEntry
-      ? { q: `Where was ${p.name} born?`, a: acc(bornEntry.description, afterBorn) }
-      : null;
+  // ── FAQ de-echo (Batch A9) ────────────────────────────────────────
+  // The old composer padded almost every answer with summary
+  // sentences: descSentences[1] alone appeared in the Who, famous-for,
+  // works, impact and section answers, so one summary sentence (for
+  // Khurshid Ahmed Shah, the truncated birth-date caveat) echoed up to
+  // four times on one page. Now summary sentences appear only in the
+  // Who answer (the direct answer above still restates the first one,
+  // as a direct answer is meant to), and every sentence used in an
+  // FAQ answer is counted: filler material from the timeline and
+  // achievements may support at most two answers, never the same
+  // answer twice, and duplicate candidates in one list are deduped.
+  // A thin profile's later answers stay shorter rather than echoing.
+  const sentenceUse = new Map<string, number>();
+  const normSentence = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+  const isFresh = (unit: string) =>
+    unit.trim().length > 0 &&
+    sOf(unit).every((s) => (sentenceUse.get(normSentence(s)) ?? 0) < 2);
+  const accFresh = (base: string, extra: string[], min = 50): string => {
+    const seen = new Set<string>();
+    const candidates = extra.filter((unit) => {
+      const key = normSentence(unit);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return isFresh(unit);
+    });
+    return acc(base, candidates, min);
+  };
+  const faqs: AeoFaq[] = [];
+  const pushFaq = (q: string, a: string) => {
+    if (!a.trim()) return;
+    faqs.push({ q, a });
+    for (const s of sOf(a)) {
+      const key = normSentence(s);
+      sentenceUse.set(key, (sentenceUse.get(key) ?? 0) + 1);
+    }
+  };
 
-  const faqs: AeoFaq[] = [
-    {
-      q: `Who ${past ? 'was' : 'is'} ${p.name}?`,
-      a: acc(descSentences.join(' '), [achLine(0), achLine(1)], 55),
-    },
-    ...(bornFaq ? [bornFaq] : []),
-    {
-      q: `What is ${p.name} famous for?`,
-      a: acc(achLine(0), [achLine(1), achLine(2), achLine(3), ...descSentences.slice(1)]),
-    },
-  ];
+  // Who: the summary itself, padded only with record material that no
+  // later answer needs verbatim (a profile line composed from the
+  // record's own fields, then the last timeline / achievement lines,
+  // which the fresh filter then keeps out of later answers).
+  pushFaq(
+    `Who ${past ? 'was' : 'is'} ${p.name}?`,
+    accFresh(descSentences.join(' '), [
+      `${p.name} is profiled here as ${p.title}, connected with ${p.city}, ${p.province}, ${p.country}.`,
+      timelineLines[timelineLines.length - 1] ?? '',
+      achievements.length > 1 ? achLine(achievements.length - 1) : '',
+    ], 55),
+  );
+
+  // Born FAQ — guarded by usableBirthDate like the direct answer.
+  // Without a usable date, the timeline's own birth entry (when the
+  // record carries it) answers a "Where … born?" question with no
+  // date claim; with neither, the question is omitted.
+  if (born) {
+    pushFaq(
+      bornEntry ? `When and where was ${p.name} born?` : `When was ${p.name} born?`,
+      bornEntry
+        ? accFresh(`${p.name} was born on ${born}. ${bornEntry.description}`, afterBorn, 42)
+        : accFresh(
+            `${p.name} was born on ${born}. A ${p.nationality} figure, ${p.title}, connected with ${p.city}, ${p.country}.`,
+            afterBorn,
+            42,
+          ),
+    );
+  } else if (bornEntry) {
+    pushFaq(`Where was ${p.name} born?`, accFresh(bornEntry.description, afterBorn, 42));
+  }
+
+  pushFaq(
+    `What is ${p.name} famous for?`,
+    accFresh(achLine(0), [achLine(1), achLine(2), achLine(3), ...timelineFiller], 42),
+  );
+
   if (works.length > 0) {
-    faqs.push({
-      q: `What are ${p.name}'s best-known works?`,
-      a: acc(
+    pushFaq(
+      `What are ${p.name}'s best-known works?`,
+      accFresh(
         works
           .slice(0, 3)
           .map((w) => `${formatWorkTitle(w)}: ${w.description}`)
           .join(' '),
-        [`The works section of this profile lists ${works.length} works in full, each with its year and a note on why it matters.`, descSentences[1] ?? ''],
+        [`The works section of this profile lists ${works.length} works in full, each with its year and a note on why it matters.`],
       ),
-    });
+    );
   }
   const deathPhrase = lifeDatePhrase('died', p.deathDate);
   if (past && deathPhrase) {
-    faqs.push({
-      q: `When did ${p.name} die?`,
-      a: acc(`${p.name} ${deathPhrase}.`, [
-        timeline[timeline.length - 1]?.description ?? '',
-        timeline[timeline.length - 2]?.description ?? '',
-        descSentences[0] ?? '',
+    pushFaq(
+      `When did ${p.name} die?`,
+      accFresh(`${p.name} ${deathPhrase}.`, [
+        timelineLines[timelineLines.length - 1] ?? '',
+        timelineLines[timelineLines.length - 2] ?? '',
+        ...workLines,
+        ...timelineFiller,
       ]),
-    });
+    );
   }
   // Fix 2 (billi audit): the quote question was living-profiles-only; a
   // deceased profile with recorded quotes gets it too — it is a bank
@@ -304,25 +391,24 @@ function buildPersonalityAeo(p: NonNullable<Profile>): { directAnswer: string; f
     // S6: a stored context that already ends with a full stop must not
     // gain a second one from the composer's own appended period.
     const quoteContext = quotes[0].context?.replace(/[\s.]+$/, '');
-    faqs.push({
-      q: `What is a famous quote by ${p.name}?`,
-      a: acc(`"${quotes[0].text}"${quoteContext ? `: ${quoteContext}.` : ''}`, [
-        `More of ${p.name}'s words are collected in the Famous Quotes section of this profile, alongside the timeline, achievements and works that made the name.`,
+    pushFaq(
+      `What is a famous quote by ${p.name}?`,
+      accFresh(`"${quotes[0].text}"${quoteContext ? `: ${quoteContext}.` : ''}`, [
+        `More of ${p.name}'s words are collected in the Famous Quotes section of this profile, alongside the ${presentList} that made the name.`,
         quotes[1] ? `Also widely quoted: "${quotes[1].text}"` : '',
-        achLine(0),
       ]),
-    });
+    );
   }
   // Bank Q6 (impact areas) — gated on the record carrying at least two
   // achievements; composed from the achievement titles + their own text.
   if (achievements.length >= 2) {
-    faqs.push({
-      q: `What are the key areas of ${p.name}'s impact?`,
-      a: acc(
+    pushFaq(
+      `What are the key areas of ${p.name}'s impact?`,
+      accFresh(
         `Two key areas of ${p.name}'s impact are ${achievements[0].title.toLowerCase()} and ${achievements[1].title.toLowerCase()}.`,
-        [achLine(2), achLine(3), descSentences[1] ?? ''],
+        [achLine(2), achLine(3), ...workLines, ...timelineFiller],
       ),
-    });
+    );
   }
   // Top-up to the bank count (7): if the structured fields above still
   // leave the block short, FAQs are derived from the profile's own
@@ -333,12 +419,9 @@ function buildPersonalityAeo(p: NonNullable<Profile>): { directAnswer: string; f
     if (faqs.length >= 7) break;
     const q = sectionFaqQuestion(p.name, section.title);
     if (!q) continue;
-    faqs.push({
-      q,
-      a: acc(sOf(section.content).join(' '), [descSentences[1] ?? '']),
-    });
+    pushFaq(q, accFresh(sOf(section.content).join(' '), []));
   }
-  return { directAnswer, faqs: faqs.filter((f) => f.a.trim().length > 0) };
+  return { directAnswer, faqs };
 }
 
 // ─── A7 (final30): keyword sections ─────────────────────────────────────
@@ -477,6 +560,26 @@ export default async function PersonalityPage({ params }: PageProps) {
       : (presentSections[0] ?? '');
   const personalityAeoSource = `Profile facts: WorldCityHub personalities dataset${p.wikiUrl ? ' · Wikipedia article linked on this page' : ''}${presentList ? ` · On this profile: ${presentList}` : ''}`;
 
+  // ── Dead-link guard (Batch A3) ────────────────────────────────────
+  // Only BUILT_CITIES prerender; a profile whose city is not built
+  // (Sukkur, Mardan, Bahawalpur, Abbottabad, Sargodha, Mingora, Jhang)
+  // previously linked its breadcrumb, back link, connected badge and
+  // related "see all" to a 404 city URL. Unbuilt city: breadcrumb and
+  // back link go to the built province page instead, the connected
+  // badge names the city as plain text, and "see all" falls back to
+  // the /personalities hub. Built city: links unchanged.
+  const cityBuilt = BUILT_CITIES.some(
+    (c) => c.country === p.countrySlug && c.province === p.provinceSlug && c.city === p.citySlug,
+  );
+  const provinceBuilt = BUILT_PROVINCES.some(
+    (pr) => pr.country === p.countrySlug && pr.province === p.provinceSlug,
+  );
+  const countryBuilt = (BUILT_COUNTRIES as readonly string[]).includes(p.countrySlug);
+  const cityHref = `/${p.countrySlug}/${p.provinceSlug}/${p.citySlug}`;
+  const provinceHref = `/${p.countrySlug}/${p.provinceSlug}`;
+  const backHref = cityBuilt ? cityHref : provinceBuilt ? provinceHref : countryBuilt ? `/${p.countrySlug}` : '/personalities';
+  const backLabel = cityBuilt ? p.city : provinceBuilt ? p.province : countryBuilt ? p.country : 'Personalities';
+
   return (
     <div style={{ backgroundColor: "#0a0f1e", minHeight: "100vh", position: "relative" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
@@ -488,9 +591,19 @@ export default async function PersonalityPage({ params }: PageProps) {
         <div className="max-w-5xl mx-auto flex items-center gap-2 text-sm text-gray-500 flex-wrap">
           <Link href="/" className="hover:text-gray-700">Home</Link>
           <span>/</span>
-          <Link href={`/${p.countrySlug}`} className="hover:text-gray-700">{p.country}</Link>
+          {countryBuilt ? (
+            <Link href={`/${p.countrySlug}`} className="hover:text-gray-700">{p.country}</Link>
+          ) : (
+            <span>{p.country}</span>
+          )}
           <span>/</span>
-          <Link href={`/${p.countrySlug}/${p.provinceSlug}/${p.citySlug}`} className="hover:text-gray-700">{p.city}</Link>
+          {cityBuilt ? (
+            <Link href={cityHref} className="hover:text-gray-700">{p.city}</Link>
+          ) : provinceBuilt ? (
+            <Link href={provinceHref} className="hover:text-gray-700">{p.province}</Link>
+          ) : (
+            <span>{p.city}</span>
+          )}
           <span>/</span>
           <span className="text-gray-100 font-medium">{p.name}</span>
         </div>
@@ -499,9 +612,9 @@ export default async function PersonalityPage({ params }: PageProps) {
       {/* Hero */}
       <div style={{ background: `linear-gradient(135deg, ${p.primaryColor} 0%, ${p.primaryColor}bb 100%)` }} className="py-10 px-4">
         <div className="max-w-5xl mx-auto">
-          <Link href={`/${p.countrySlug}/${p.provinceSlug}/${p.citySlug}`}
+          <Link href={backHref}
             className="inline-flex items-center gap-1 text-white/70 hover:text-white text-sm mb-6 transition">
-            <ArrowLeft size={14} /> Back to {p.city}
+            <ArrowLeft size={14} /> Back to {backLabel}
           </Link>
           <PersonalityHero
             name={p.name}
@@ -523,10 +636,16 @@ export default async function PersonalityPage({ params }: PageProps) {
         <div style={{ backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }} className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm">
           <MapPin size={14} className="text-emerald-300" />
           <span className="text-gray-300">Connected to</span>
-          <Link href={`/${p.countrySlug}/${p.provinceSlug}/${p.citySlug}`}
-            className="font-semibold text-emerald-300 hover:underline">
-            {p.city}, {p.country}
-          </Link>
+          {cityBuilt ? (
+            <Link href={cityHref}
+              className="font-semibold text-emerald-300 hover:underline">
+              {p.city}, {p.country}
+            </Link>
+          ) : (
+            <span className="font-semibold text-emerald-300">
+              {p.city}, {p.province}, {p.country}
+            </span>
+          )}
         </div>
       </div>
 
@@ -612,13 +731,14 @@ export default async function PersonalityPage({ params }: PageProps) {
 
         {/* Related personalities (template Section 10) — omitted entirely
             when the pool yields no related profile (never an empty shell).
-            "See All" goes to the city page's #personalities listing, the
-            fullest per-city listing; the /personalities hub (B1) indexes
-            every profile across all cities. */}
+            "See All" goes to the city page's #personalities listing when
+            the city is built; for an unbuilt city (Batch A3 dead-link
+            guard) it goes to the /personalities hub, which indexes every
+            profile across all cities. */}
         <RelatedPersonalitiesSection
           profiles={related}
           city={p.city}
-          cityHref={`/${p.countrySlug}/${p.provinceSlug}/${p.citySlug}`}
+          cityHref={cityBuilt ? cityHref : null}
         />
 
         {/* External links */}

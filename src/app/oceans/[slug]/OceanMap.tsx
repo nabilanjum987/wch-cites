@@ -60,8 +60,7 @@ export default function OceanMap({
       </div>
       {!googleKey && (
         <p className="mt-2 text-sm text-gray-400">
-          Map shown via OpenStreetMap. The satellite tab switches on automatically when the site&apos;s Google Maps
-          key is added, with no page change needed.
+Map shown via OpenStreetMap.
         </p>
       )}
       <a

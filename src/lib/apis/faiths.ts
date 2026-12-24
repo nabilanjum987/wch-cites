@@ -213,7 +213,7 @@ export const PRAYER_GUIDES = {
     name: 'Islamic Prayer Guide',
     steps: [
       { title: 'Perform Wudu (Ablution)', description: 'Wash face, hands, arms to elbows, wipe head, wash feet' },
-      { title: 'Face the Qibla', description: 'Stand facing Mecca, approximately northeast from most locations' },
+      { title: 'Face the Qibla', description: 'Stand facing Mecca (the Qibla). From Pakistan that is roughly west, about 260 degrees from Lahore; the exact direction depends on where you are, so check a Qibla compass for your location' },
       { title: 'Make Niyyah (Intention)', description: 'In your heart, intend which prayer you are performing' },
       { title: 'Say Allahu Akbar', description: 'Raise hands to ears, say "Allah is Greatest"' },
       { title: 'Recite Fatiha', description: 'Recite the opening chapter of the Quran' },

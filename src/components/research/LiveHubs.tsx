@@ -210,7 +210,7 @@ export function SilverLive({ initial }: { initial: MetalInitial }) {
   return (
     <div>
       <p className="text-lg font-semibold text-gray-100">
-        Silver rate in Pakistan today: PKR {fmtPkr(s.perTola)} per tola · PKR{' '}
+        International spot silver converted to PKR (not the sarafa rate): PKR {fmtPkr(s.perTola)} per tola · PKR{' '}
         {fmtPkr(s.perGram, 2)} per gram
       </p>
       <p className="mt-1 text-sm text-gray-400">
@@ -271,7 +271,7 @@ export function GoldLive({ initial }: { initial: MetalInitial }) {
   return (
     <div>
       <p className="text-lg font-semibold text-gray-100">
-        Gold rate in Pakistan today: PKR {fmtPkr(g.perTola)} per tola (24K) · PKR{' '}
+        International spot gold converted to PKR (not the sarafa rate): PKR {fmtPkr(g.perTola)} per tola (24K) · PKR{' '}
         {fmtPkr(g.perGram)} per gram (24K)
       </p>
       <p className="mt-1 text-sm text-gray-400">

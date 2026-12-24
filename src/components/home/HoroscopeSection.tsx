@@ -17,11 +17,22 @@ const SIGNS = [
   { name: 'Pisces',      dates: 'Feb 19 – Mar 20', element: 'Water', color: '#8b5cf6', slug: 'pisces'      },
 ];
 
-const CHINESE_YEARS: Record<number, { animal: string }> = {
-  2024: { animal: 'Dragon' },
-  2025: { animal: 'Snake' },
-  2026: { animal: 'Horse' },
-};
+// Chinese zodiac animal + element from the 60-year cycle (Batch A8:
+// 2026 is the Fire Horse, not Wood). Element changes every two years:
+// Wood, Fire, Earth, Metal, Water. Year 4 CE was a Wood Rat year.
+const CHINESE_ANIMALS = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+const CHINESE_ELEMENTS = [
+  { name: 'Wood', char: '木' },
+  { name: 'Fire', char: '火' },
+  { name: 'Earth', char: '土' },
+  { name: 'Metal', char: '金' },
+  { name: 'Water', char: '水' },
+];
+function chineseYearOf(year: number) {
+  const offset = year - 4;
+  const element = CHINESE_ELEMENTS[Math.floor(((offset % 10) + 10) % 10 / 2)];
+  return { animal: CHINESE_ANIMALS[((offset % 12) + 12) % 12], element: element.name, char: element.char };
+}
 
 function getTodaySign() {
   const now = new Date();
@@ -44,7 +55,7 @@ function getTodaySign() {
 export default function HoroscopeSection() {
   const todaySign = useMemo(() => getTodaySign(), []);
   const year = new Date().getFullYear();
-  const chineseYear = CHINESE_YEARS[year] || { animal: 'Dragon' };
+  const chineseYear = chineseYearOf(year);
   const hijriDate = new Date().toLocaleDateString('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
@@ -84,7 +95,7 @@ export default function HoroscopeSection() {
             <div className="p-5">
             <div className="t-text-40 text-xs uppercase tracking-wider mb-1">Chinese Zodiac {year}</div>
             <div className="t-text font-bold text-xl">Year of the {chineseYear.animal}</div>
-            <div className="sub-desc mt-1">木 Wood element</div>
+            <div className="sub-desc mt-1">{chineseYear.char} {chineseYear.element} element</div>
             <div className="t-text-30 text-xs mt-2">Chinese traditions & forecast →</div>
             </div>
           </div>

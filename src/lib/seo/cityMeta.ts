@@ -131,7 +131,7 @@ export function generateCityFaqs(props: CityMetaProps): { q: string; a: string }
     {
       q: `What is the gold rate in ${city} today?`,
       a: goldPerGram
-        ? `The gold rate in ${city} today is PKR ${Math.round(goldPerGram).toLocaleString()} per gram for 24-karat gold, which equals PKR ${Math.round(goldPerGram * TOLA_GRAMS).toLocaleString()} per tola, one tola is 11.664 grams. The rate follows the international bullion market and the rupee's exchange rate, and this page updates it daily from the same live feed. Jewellers in ${city} add making charges on top of this bullion rate.`
+        ? `The international spot gold price converted to PKR, shown for ${city} today, is PKR ${Math.round(goldPerGram).toLocaleString()} per gram for 24-karat gold, which equals PKR ${Math.round(goldPerGram * TOLA_GRAMS).toLocaleString()} per tola, one tola is 11.664 grams. The rate follows the international bullion market and the rupee's exchange rate, and this page updates it daily from the same live feed. Jewellers in ${city} add making charges on top of this bullion rate.`
         : `Gold in ${city} is priced per gram and per tola (one tola = 11.664 grams) from the international bullion market, converted into ${isPakistan ? 'Pakistani rupees' : 'the local currency'}. The Gold & Rates section of this page shows today's 24-karat rate with 22K, 21K and 18K beside it, updated daily; the full Rates page tracks the metal in other currencies too. Jewellers add making charges on top.`,
     },
     {
@@ -143,7 +143,7 @@ export function generateCityFaqs(props: CityMetaProps): { q: string; a: string }
     {
       q: `What is the population of ${city} in ${year}?`,
       a: population
-        ? `${city}'s population is ${population}, the figure held in the WorldCityHub city dataset, and the same number the at-a-glance panel on this page shows. Like most large cities in the region, ${city} continues to grow through rural-to-urban migration and natural increase, and every national census has counted more residents than the one before it.`
+        ? `The district population figure for ${city} is ${population} (2023 census district figure, as labelled in the at-a-glance panel on this page; the city itself is smaller than the district). Like most large cities in the region, ${city} continues to grow through rural-to-urban migration and natural increase, and every national census has counted more residents than the one before it.`
         : `${city}'s population figure is shown in the at-a-glance panel on this page, taken from the WorldCityHub city dataset. Like most large cities in the region, ${city} continues to grow through rural-to-urban migration and natural increase, and every national census has counted more residents than the one before it. Dataset figures are refreshed when new census results are published.`,
     },
   ];
@@ -266,7 +266,7 @@ export function generateCitySchema(props: CityMetaProps) {
       }
     },
     "description": props.population
-      ? `${capitalSentence(city, province, country)} A major cultural, economic, and historical centre with a population of ${props.population}.`
+      ? `${capitalSentence(city, province, country)} A major cultural, economic, and historical centre with a district population of ${props.population} (2023 census).`
       : `${capitalSentence(city, province, country)} A major cultural, economic, and historical centre.`,
     "url": `https://worldcityhub.com/${country.toLowerCase()}/${province.toLowerCase().replace(/\s+/g, '-')}/${city.toLowerCase().replace(/\s+/g, '-')}`
   };

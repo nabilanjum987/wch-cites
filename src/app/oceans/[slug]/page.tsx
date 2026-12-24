@@ -43,6 +43,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!ocean) return { title: 'Ocean not found' };
   const hero = oceanHero(ocean);
   const canonical = `${BASE}/oceans/${ocean.slug}`;
+  // og:image uses the vendored local hero file, never a hotlink to
+  // upload.wikimedia.org (Batch A8). Oceans without a local hero get
+  // no og:image rather than a hotlinked one.
+  const heroSrc = oceanHeroSrc(ocean.slug, hero, 1280);
+  const ogImage = heroSrc.startsWith('/') ? `${BASE}${heroSrc}` : null;
   return {
     title: ocean.seoTitle,
     description: ocean.seoDescription,
@@ -52,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: ocean.seoDescription,
       url: canonical,
       type: 'article',
-      images: [{ url: hero.fileUrl, width: hero.width, height: hero.height, alt: hero.alt }],
+      ...(ogImage ? { images: [{ url: ogImage, alt: hero.alt }] } : {}),
     },
   };
 }
@@ -173,7 +178,7 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
         description: ocean.seoDescription,
         url: `${BASE}/oceans/${ocean.slug}`,
         geo: { '@type': 'GeoCoordinates', latitude: ocean.lat, longitude: ocean.lng },
-        image: { '@type': 'ImageObject', url: hero.fileUrl, width: hero.width, height: hero.height, caption: hero.attribution },
+        image: { '@type': 'ImageObject', ...(oceanHeroSrc(ocean.slug, hero, 1280).startsWith('/') ? { url: `${BASE}${oceanHeroSrc(ocean.slug, hero, 1280)}` } : {}), caption: hero.attribution },
         sameAs: [`https://www.wikidata.org/wiki/${ocean.wikidataQid}`],
       },
       {
@@ -566,6 +571,15 @@ export default async function OceanPage({ params }: { params: Promise<{ slug: st
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-sm leading-relaxed text-gray-300">
+            Text on this page is adapted from the Wikipedia article linked in the sources
+            list, available under the{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="text-sky-300 underline">
+              Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+            </a>{' '}
+            licence; adapted text is shared under the same licence. Facts credited to
+            Wikidata are available under CC0.
+          </p>
           <h3 className="mt-6 font-semibold text-white">Photo credits</h3>
           <ul className="mt-2 space-y-1 text-xs leading-relaxed text-gray-400">
             {ocean.media.map((m) => (
