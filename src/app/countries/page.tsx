@@ -116,11 +116,13 @@ export default async function CountriesPage() {
       '@type': 'ItemList',
       name: 'World Capitals',
       numberOfItems: CAPITALS.length,
+      // Only built country pages carry a URL (dead-link batch 24 Dec
+      // 2026): unbuilt countries are list entries, not links to 404s.
       itemListElement: CAPITALS.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: `${c.capital}, ${c.country}`,
-        url: `${BASE}/${c.countrySlug}`,
+        ...(c.countrySlug === 'pakistan' ? { url: `${BASE}/${c.countrySlug}` } : {}),
       })),
   };
   return (
@@ -180,8 +182,8 @@ export default async function CountriesPage() {
             <p className="text-white/60 max-w-2xl mb-6">
               Every sovereign state&apos;s capital, its local time right now and its current
               temperature, updated live. Full country guides are live for Pakistan today;
-              the remaining country pages are being completed one by one, and each row
-              links to that country&apos;s page.
+              the remaining country pages are being completed one by one, and a row
+              links to its country page once that guide is live.
             </p>
             <p className="text-white/60 max-w-2xl mb-6 leading-relaxed">
               The local time in each capital is calculated from its IANA time zone, and every temperature is

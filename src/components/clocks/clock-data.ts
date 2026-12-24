@@ -22,7 +22,7 @@ export const CLOCK_CATALOGUE: ClockRecord[] = [
   { id: 'karachi', name: 'Karachi', country: 'Pakistan', tz: 'Asia/Karachi', code: 'pk', primary: '#14a44d', href: '/pakistan/sindh/karachi' },
   { id: 'lahore', name: 'Lahore', country: 'Pakistan', tz: 'Asia/Karachi', code: 'pk', primary: '#14a44d', href: '/pakistan/punjab/lahore' },
   { id: 'islamabad', name: 'Islamabad', country: 'Pakistan', tz: 'Asia/Karachi', code: 'pk', primary: '#14a44d', href: '/pakistan/islamabad-capital-territory/islamabad' },
-  { id: 'new-york', name: 'New York', country: 'United States', tz: 'America/New_York', code: 'us', primary: '#e05260', href: '/united-states' },
+  { id: 'new-york', name: 'New York', country: 'United States', tz: 'America/New_York', code: 'us', primary: '#e05260', href: null },
   { id: 'tokyo', name: 'Tokyo', country: 'Japan', tz: 'Asia/Tokyo', code: 'jp', primary: '#e0576b', href: null },
   { id: 'sydney', name: 'Sydney', country: 'Australia', tz: 'Australia/Sydney', code: 'au', primary: '#f5c542', href: null },
 ];

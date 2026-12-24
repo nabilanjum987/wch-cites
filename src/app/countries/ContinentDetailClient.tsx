@@ -60,21 +60,29 @@ export default function ContinentDetailClient({
 
         {countries.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-12">
-            {countries.map((c) => (
-              <Link
-                key={c.slug}
-                href={`/${c.slug}`}
-                className="no-underline flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition-colors"
-              >
-                <span className="text-2xl">{c.flag}</span>
-                <span className="font-semibold">{c.name}</span>
-                {c.live && (
-                  <span className="ml-auto rounded-full bg-emerald-400/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                    Full guide live
-                  </span>
-                )}
-              </Link>
-            ))}
+            {countries.map((c) => {
+              const inner = (
+                <>
+                  <span className="text-2xl">{c.flag}</span>
+                  <span className="font-semibold">{c.name}</span>
+                  {c.live ? (
+                    <span className="ml-auto rounded-full bg-emerald-400/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+                      Full guide live
+                    </span>
+                  ) : (
+                    <span className="ml-auto text-[11px] text-white/40">Guide in preparation</span>
+                  )}
+                </>
+              );
+              const cls = "no-underline flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4";
+              return c.live ? (
+                <Link key={c.slug} href={`/${c.slug}`} className={`${cls} hover:bg-white/10 transition-colors`}>
+                  {inner}
+                </Link>
+              ) : (
+                <div key={c.slug} className={cls}>{inner}</div>
+              );
+            })}
           </div>
         ) : null}
 

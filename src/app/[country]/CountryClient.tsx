@@ -1369,8 +1369,8 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                 No live headlines were captured in the 20 December 2026 snapshot of this page.
                 The dedicated news page carries the latest coverage for {country.name}.
               </p>
-              <Link href={`/${country.slug}/news`} className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: accent }}>
-                Go to the {country.name} news page <ArrowRight className="w-4 h-4" />
+              <Link href="/news" className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: accent }}>
+                Go to the news page <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           )}
@@ -1384,22 +1384,40 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
               {generateProvincesParagraph(country.name)}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {provinces.map(prov => (
-                <Link key={prov.slug} href={`/${country.slug}/${prov.slug}`}
-                  className="group rounded-2xl p-5 border hover:border-opacity-60 transition-all"
-                  style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
-                  <div className="flex items-start justify-between mb-2">
-                    <div>
-                      <div className="text-white font-bold">{prov.name}</div>
-                      <div className="text-xs mt-0.5" style={{ color: accent }}>{prov.tagline}</div>
+              {provinces.map(prov => {
+                // Link Law (dead-link batch 24 Dec 2026): only built
+                // province pages are linked; Balochistan, Gilgit-
+                // Baltistan and Azad Kashmir cards render plain until
+                // their guides exist (they were /pakistan/* 404s).
+                const hasPage = ['punjab', 'sindh', 'khyber-pakhtunkhwa', 'islamabad-capital-territory'].includes(prov.slug);
+                const inner = (
+                  <>
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <div className="text-white font-bold">{prov.name}</div>
+                        <div className="text-xs mt-0.5" style={{ color: accent }}>{prov.tagline}</div>
+                      </div>
+                      {hasPage && <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-gray-300 mt-1 transition-colors" />}
                     </div>
-                    <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-gray-300 mt-1 transition-colors" />
+                    <div className="text-gray-500 text-xs">Capital: <span className="text-gray-300">{prov.capital}</span></div>
+                    <div className="text-gray-500 text-xs mt-1">Pop: <span className="text-gray-300">{formatNumber(prov.population)}</span> · Area: <span className="text-gray-300">{formatNumber(prov.area)} km²</span></div>
+                    <div className="text-gray-600 text-xs mt-2">{prov.cities.join(' · ')}</div>
+                    {!hasPage && <div className="text-gray-500 text-[11px] mt-2">Guide in preparation</div>}
+                  </>
+                );
+                return hasPage ? (
+                  <Link key={prov.slug} href={`/${country.slug}/${prov.slug}`}
+                    className="group rounded-2xl p-5 border hover:border-opacity-60 transition-all"
+                    style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div key={prov.slug} className="rounded-2xl p-5 border"
+                    style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
+                    {inner}
                   </div>
-                  <div className="text-gray-500 text-xs">Capital: <span className="text-gray-300">{prov.capital}</span></div>
-                  <div className="text-gray-500 text-xs mt-1">Pop: <span className="text-gray-300">{formatNumber(prov.population)}</span> · Area: <span className="text-gray-300">{formatNumber(prov.area)} km²</span></div>
-                  <div className="text-gray-600 text-xs mt-2">{prov.cities.join(' · ')}</div>
-                </Link>
-              ))}
+                );
+              })}
             </div>
             {/* Population-by-province pie (Pakistan only) — PBS Table 1.
               The total is the four provinces + ICT; Gilgit-Baltistan and
@@ -1815,10 +1833,10 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
               {neighbors.map(n => {
                 const flagFile = NEIGHBOUR_FLAG_FILES[n.slug];
                 const photo = NEIGHBOUR_PHOTOS[n.slug];
-                return (
-                  <Link key={n.slug} href={`/${n.slug}`}
-                    className="group rounded-2xl border overflow-hidden text-center hover:border-opacity-60 transition-all"
-                    style={{ backgroundColor: cardBg, borderColor: `${accent}25` }}>
+                // Only Pakistan's country page is built (dead-link
+                // batch 24 Dec 2026); other neighbours render plain.
+                const inner = (
+                  <>
                     {photo && (
                       <div className="h-28 overflow-hidden">
                         <img loading="lazy" decoding="async" src={photo} alt={n.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -1834,7 +1852,20 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
                       <div className="text-white font-semibold text-sm group-hover:underline">{n.name}</div>
                       <div className="text-gray-500 text-xs mt-1">Border: {n.border}</div>
                     </div>
+                  </>
+                );
+                return n.slug === 'pakistan' ? (
+                  <Link key={n.slug} href={`/${n.slug}`}
+                    className="group rounded-2xl border overflow-hidden text-center hover:border-opacity-60 transition-all"
+                    style={{ backgroundColor: cardBg, borderColor: `${accent}25` }}>
+                    {inner}
                   </Link>
+                ) : (
+                  <div key={n.slug}
+                    className="group rounded-2xl border overflow-hidden text-center"
+                    style={{ backgroundColor: cardBg, borderColor: `${accent}25` }}>
+                    {inner}
+                  </div>
                 );
               })}
             </div>
@@ -1850,15 +1881,19 @@ export default function CountryPage({ wbPopulation, wbEconomy, news }: {
           <div className="flex flex-wrap gap-2">
             {[
               { label: 'Provinces', href: `/${country.slug}` },
-              { label: 'Weather', href: `/${country.slug}/${provinces[0]?.slug || 'province'}/islamabad/weather` },
-              { label: 'Prayer Times', href: `/${country.slug}/${provinces[0]?.slug || 'province'}/islamabad/prayer-times` },
+              // Dead-link batch 24 Dec 2026: every chip points at a
+              // page that exists. Islamabad lives under ICT, not the
+              // first province; news/people/places/events are the
+              // real site hubs; country economy and heritage-product
+              // hubs do not exist, so those chips are gone rather
+              // than linking /pakistan/* 404s.
+              { label: 'Weather', href: `/${country.slug}/islamabad-capital-territory/islamabad/weather` },
+              { label: 'Prayer Times', href: `/${country.slug}/prayer-times` },
               { label: 'Rates', href: `/${country.slug}/rates` },
-              { label: 'News', href: `/${country.slug}/news` },
-              { label: 'Famous People', href: `/${country.slug}/personalities` },
-              { label: 'Famous Places', href: `/${country.slug}/places` },
-              { label: 'Economy', href: `/${country.slug}/economy` },
-              { label: 'Heritage Products', href: `/${country.slug}/heritage-products` },
-              { label: 'Events', href: `/${country.slug}/events` },
+              { label: 'News', href: '/news' },
+              { label: 'Famous People', href: '/personalities' },
+              { label: 'Famous Places', href: '/places' },
+              { label: 'Events', href: '/events' },
               // Calendar family sample (4 Nov 2026): the country calendar
               // exists for Pakistan only until the family replicates, so
               // the chip renders for Pakistan alone (Link Law: never link

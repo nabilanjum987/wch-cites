@@ -43,14 +43,14 @@ export default function EntityCompareView({ data }: { data: EntityCompareData })
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3 border-b border-white/10 pb-4">
           <div>
             <h2 className="text-xl font-bold text-white">
-              <Link href={data.aHref} className="underline decoration-white/30 underline-offset-4 hover:decoration-white">{data.a.name}</Link>
+              {data.aHref ? <Link href={data.aHref} className="underline decoration-white/30 underline-offset-4 hover:decoration-white">{data.a.name}</Link> : data.a.name}
             </h2>
             <p className="mt-0.5 text-xs text-gray-400">{data.a.sub}</p>
           </div>
           <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-gray-300">vs</span>
           <div className="text-right">
             <h2 className="text-xl font-bold text-white">
-              <Link href={data.bHref} className="underline decoration-white/30 underline-offset-4 hover:decoration-white">{data.b.name}</Link>
+              {data.bHref ? <Link href={data.bHref} className="underline decoration-white/30 underline-offset-4 hover:decoration-white">{data.b.name}</Link> : data.b.name}
             </h2>
             <p className="mt-0.5 text-xs text-gray-400">{data.b.sub}</p>
           </div>
@@ -75,8 +75,8 @@ export default function EntityCompareView({ data }: { data: EntityCompareData })
         )}
         <p className="mt-3 text-[11px] leading-relaxed text-gray-500">{data.sourceNote}</p>
         <nav className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-          <Link href={data.aHref} className="text-emerald-300 underline">{data.a.name} page</Link>
-          <Link href={data.bHref} className="text-emerald-300 underline">{data.b.name} page</Link>
+          {data.aHref && <Link href={data.aHref} className="text-emerald-300 underline">{data.a.name} page</Link>}
+          {data.bHref && <Link href={data.bHref} className="text-emerald-300 underline">{data.b.name} page</Link>}
           <Link href="/compare" className="text-emerald-300 underline">All comparisons</Link>
         </nav>
       </section>

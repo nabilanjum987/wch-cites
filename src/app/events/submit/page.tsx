@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description:
     'Organising an event in Pakistan? Submit it to WorldCityHub for free. Every submission is verified by a person before it is listed on the city events page.',
   alternates: { canonical: 'https://worldcityhub.com/events/submit' },
+  // A submission form, not indexable content (crawler audit 24 Dec 2026).
+  robots: { index: false, follow: true },
 };
 
 export default function ListYourEventPage() {

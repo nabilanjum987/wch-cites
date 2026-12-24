@@ -8,8 +8,8 @@ import { CANONICAL_PAIRS } from '@/lib/compare'
 // Hygiene pass 22 Dec 2026 (Batch A11): every URL carries a real
 // lastmod, the build date, because each build regenerates every
 // page and its baked data snapshot; changefreq and priority are
-// dropped (search engines ignore both). The URL set is unchanged:
-// 187 published URLs, Faisalabad/Rawalpindi city families still
+// dropped (search engines ignore both). The URL set was 187
+// published URLs (188 from 24 Dec 2026, /pakistan/calendar added), Faisalabad/Rawalpindi city families still
 // excluded pending the owner's publish decision.
 export const dynamic = 'force-static'
 
@@ -181,6 +181,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/pakistan/silver-rate` },
     { url: `${baseUrl}/pakistan/usd-to-pkr` },
     { url: `${baseUrl}/pakistan/petrol-price` },
+    // Crawler audit 24 Dec 2026: real indexable page (self-canonical,
+    // full holidays/events content) missing from the sitemap.
+    // /pakistan/rates deliberately NOT added: its title duplicates
+    // /pakistan/petrol-price exactly, owner decision needed first.
+    { url: `${baseUrl}/pakistan/calendar` },
   ]
 
   // Compare pairs (B6): generated from the ONE canonical pair registry in

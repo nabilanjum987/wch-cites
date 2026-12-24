@@ -163,11 +163,13 @@ export default function NewsPage({ country, province, city, cityData: initialCit
 
   const sources = (country && COUNTRY_SOURCES[country]) || DEFAULT_SOURCES;
 
+  // Full canonical paths (dead-link batch 24 Dec 2026): bare slugs
+  // (/punjab, /lahore) 404; every level links its real page.
   const locationLevels: LocationLevelObject[] = [
     { type: 'world', label: 'World' },
     { type: 'country', label: cityData?.country || 'Country', slug: country },
-    { type: 'province', label: cityData?.province || 'Province', slug: province },
-    { type: 'city', label: cityData?.name || 'City', slug: city },
+    { type: 'province', label: cityData?.province || 'Province', slug: `${country}/${province}` },
+    { type: 'city', label: cityData?.name || 'City', slug: `${country}/${province}/${city}` },
   ];
 
   const topStories = articles.slice(0, 5);

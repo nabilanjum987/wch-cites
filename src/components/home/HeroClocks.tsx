@@ -16,10 +16,10 @@
 // Link rule (link map §3 + L1): a clock links to its city page if the
 // city is published, else to its country page ONLY when that page
 // renders real content. Verified live 2026-10-22: Karachi city page
-// real; /united-states real (21,958 visible chars); /united-kingdom,
-// /united-arab-emirates, /japan and /australia are ~600-char shells —
-// so London, Dubai, Tokyo and Sydney clocks render WITHOUT links
-// until those country pages pass the QA gate.
+// real; every other country page is unbuilt in the static export
+// (only Pakistan prerenders), so London, Dubai, New York, Tokyo and
+// Sydney clocks render WITHOUT links until those country pages are
+// built (dead-link batch 24 Dec 2026: /united-states was a 404).
 
 import { useEffect, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
@@ -43,7 +43,7 @@ const CLOCKS: ClockDef[] = [
   { name: 'London', tz: 'Europe/London', code: 'gb', country: 'United Kingdom', primary: '#4f7ddf', href: null },
   { name: 'Dubai', tz: 'Asia/Dubai', code: 'ae', country: 'United Arab Emirates', primary: '#00a651', href: null },
   { name: 'Karachi', tz: 'Asia/Karachi', code: 'pk', country: 'Pakistan', primary: '#14a44d', href: '/pakistan/sindh/karachi' },
-  { name: 'New York', tz: 'America/New_York', code: 'us', country: 'United States', primary: '#e05260', href: '/united-states' },
+  { name: 'New York', tz: 'America/New_York', code: 'us', country: 'United States', primary: '#e05260', href: null },
   { name: 'Tokyo', tz: 'Asia/Tokyo', code: 'jp', country: 'Japan', primary: '#e0576b', href: null },
   { name: 'Sydney', tz: 'Australia/Sydney', code: 'au', country: 'Australia', primary: '#f5c542', href: null },
 ];

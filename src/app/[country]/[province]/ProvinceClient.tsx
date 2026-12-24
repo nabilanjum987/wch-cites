@@ -518,6 +518,15 @@ function SectionHeader({ icon: Icon, title, accent }: { icon: any; title: string
   );
 }
 
+// City pages that actually prerender (src/lib/static-params.ts
+// BUILT_CITIES, keyed province/city). Dead-link batch 24 Dec 2026:
+// unbuilt cities (Sukkur, Abbottabad, Gujranwala...) render as plain
+// cards, never links to 404s.
+const BUILT_CITY_PATHS = new Set([
+  'punjab/lahore', 'punjab/faisalabad', 'punjab/rawalpindi', 'punjab/multan',
+  'sindh/karachi', 'khyber-pakhtunkhwa/peshawar', 'islamabad-capital-territory/islamabad',
+]);
+
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function ProvincePage({ wbCountryPopulation, live }: { wbCountryPopulation?: { value: number; year: number } | null; live?: ProvinceLiveData } = {}) {
@@ -902,33 +911,57 @@ export default function ProvincePage({ wbCountryPopulation, live }: { wbCountryP
           </p>
           {liveCities.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-4">
-              {liveCities.map(city => (
-                <Link key={city.city_slug}
-                  href={`/${province.countrySlug}/${province.slug}/${city.city_slug}`}
-                  className="group rounded-2xl p-4 border text-center hover:border-opacity-60 transition-all"
-                  style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
-                  <div className="text-2xl mb-2">🏙️</div>
-                  <div className="text-white font-semibold text-sm">{city.name}</div>
-                  <div className="font-bold text-sm mt-1" style={{ color: city.primary_color || accent }}>
-                    {fmt(city.population)}
+              {liveCities.map(city => {
+                const inner = (
+                  <>
+                    <div className="text-2xl mb-2">🏙️</div>
+                    <div className="text-white font-semibold text-sm">{city.name}</div>
+                    <div className="font-bold text-sm mt-1" style={{ color: city.primary_color || accent }}>
+                      {fmt(city.population)}
+                    </div>
+                    <div className="text-gray-400 text-xs mt-1 line-clamp-1">{city.famous_for || 'Explore city'}</div>
+                  </>
+                );
+                return BUILT_CITY_PATHS.has(`${province.slug}/${city.city_slug}`) ? (
+                  <Link key={city.city_slug}
+                    href={`/${province.countrySlug}/${province.slug}/${city.city_slug}`}
+                    className="group rounded-2xl p-4 border text-center hover:border-opacity-60 transition-all"
+                    style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div key={city.city_slug} className="rounded-2xl p-4 border text-center"
+                    style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
+                    {inner}
                   </div>
-                  <div className="text-gray-400 text-xs mt-1 line-clamp-1">{city.famous_for || 'Explore city'}</div>
-                </Link>
-              ))}
+                );
+              })}
             </div>
           ) : cities.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-4">
-              {cities.map(city => (
-                <Link key={city.slug}
-                  href={`/${province.countrySlug}/${province.slug}/${city.slug}`}
-                  className="group rounded-2xl p-4 border text-center hover:border-opacity-60 transition-all"
-                  style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
-                  <div className="text-3xl mb-2">🏙️</div>
-                  <div className="text-white font-semibold text-sm">{city.name}</div>
-                  <div className="font-bold text-sm mt-1" style={{ color: accent }}>{fmt(city.population)}</div>
-                  <div className="text-gray-400 text-xs mt-1">residents</div>
-                </Link>
-              ))}
+              {cities.map(city => {
+                const inner = (
+                  <>
+                    <div className="text-3xl mb-2">🏙️</div>
+                    <div className="text-white font-semibold text-sm">{city.name}</div>
+                    <div className="font-bold text-sm mt-1" style={{ color: accent }}>{fmt(city.population)}</div>
+                    <div className="text-gray-400 text-xs mt-1">residents</div>
+                  </>
+                );
+                return BUILT_CITY_PATHS.has(`${province.slug}/${city.slug}`) ? (
+                  <Link key={city.slug}
+                    href={`/${province.countrySlug}/${province.slug}/${city.slug}`}
+                    className="group rounded-2xl p-4 border text-center hover:border-opacity-60 transition-all"
+                    style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div key={city.slug} className="rounded-2xl p-4 border text-center"
+                    style={{ backgroundColor: cardBg, borderColor: cardBorder }}>
+                    {inner}
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <p className="text-gray-400 text-sm mb-4">
@@ -951,15 +984,24 @@ export default function ProvincePage({ wbCountryPopulation, live }: { wbCountryP
               <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
                 {weatherCities.map(city => {
                   const w = live!.weather[city.slug];
-                  return (
-                    <Link key={city.slug}
-                      href={`/${province.countrySlug}/${province.slug}/${city.slug}/weather`}
-                      className="text-center p-3 rounded-xl hover:bg-white/5 transition-colors">
+                  const inner = (
+                    <>
                       <div className="text-white font-medium text-sm">{city.name}</div>
                       <div className="text-2xl my-1">{w.icon}</div>
                       <div className="font-bold text-lg" style={{ color: accent }}>{w.temp}°C</div>
                       <div className="text-gray-400 text-xs">{w.condition}</div>
+                    </>
+                  );
+                  return BUILT_CITY_PATHS.has(`${province.slug}/${city.slug}`) ? (
+                    <Link key={city.slug}
+                      href={`/${province.countrySlug}/${province.slug}/${city.slug}/weather`}
+                      className="text-center p-3 rounded-xl hover:bg-white/5 transition-colors">
+                      {inner}
                     </Link>
+                  ) : (
+                    <div key={city.slug} className="text-center p-3 rounded-xl">
+                      {inner}
+                    </div>
                   );
                 })}
               </div>

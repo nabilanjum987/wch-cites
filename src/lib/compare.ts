@@ -11,6 +11,10 @@ import { fetchPrayerTimes } from '@/lib/apis/prayer';
 import type { City } from '@/types/city';
 import type { CanonicalPair } from './compare-pairs';
 
+// Province pages that actually prerender (src/lib/static-params.ts
+// BUILT_PROVINCES). Compare sides outside this set render unlinked.
+const BUILT_PROVINCE_SLUGS = new Set(['punjab', 'sindh', 'khyber-pakhtunkhwa', 'islamabad-capital-territory']);
+
 export interface CompareCityRef {
   citySlug: string;
   provinceSlug: string;
@@ -330,8 +334,10 @@ export async function getProvinceCompare(aSlug: string, bSlug: string): Promise<
     slug: `${aSlug}-vs-${bSlug}`,
     a: side(pa),
     b: side(pb),
-    aHref: `/pakistan/${pa.slug}`,
-    bHref: `/pakistan/${pb.slug}`,
+    // Only built province pages are linked (dead-link batch 24 Dec
+    // 2026); '' renders as plain text in EntityCompareView.
+    aHref: BUILT_PROVINCE_SLUGS.has(pa.slug) ? `/pakistan/${pa.slug}` : '',
+    bHref: BUILT_PROVINCE_SLUGS.has(pb.slug) ? `/pakistan/${pb.slug}` : '',
     rows,
     verdict: provinceVerdict(pa, pb),
     sourceNote: 'Population, area, urban counts and growth: Pakistan Bureau of Statistics, 7th Population & Housing Census 2023 (National Census Report, Tables 4.2 and 2.9). Capital weather: Open-Meteo, live.',
@@ -476,8 +482,8 @@ export async function getCountryCompare(aSlug: string, bSlug: string): Promise<E
     slug: `${aSlug}-vs-${bSlug}`,
     a: { name: ca.name, sub: `World Bank country data (ISO2 ${ca.iso2})` },
     b: { name: cb.name, sub: `World Bank country data (ISO2 ${cb.iso2})` },
-    aHref: `/${ca.slug}`,
-    bHref: `/${cb.slug}`,
+    aHref: ca.slug === 'pakistan' ? `/${ca.slug}` : '',
+    bHref: cb.slug === 'pakistan' ? `/${cb.slug}` : '',
     rows,
     verdict: countryVerdict(ca, cb, raw),
     sourceNote: 'All figures: World Bank World Development Indicators API, most recent value per indicator, fetched for both countries with the identical series codes (shown per row). A row appears only when both countries report the indicator.',

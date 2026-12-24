@@ -192,10 +192,10 @@ const COMPARE_LINKS: Record<string, { label: string; pair: string }[]> = {
   islamabad: [
     { label: 'Lahore', pair: 'lahore-vs-islamabad' },
     { label: 'Karachi', pair: 'karachi-vs-islamabad' },
-    { label: 'Rawalpindi', pair: 'rawalpindi-vs-islamabad' },
   ],
   faisalabad: [{ label: 'Lahore', pair: 'faisalabad-vs-lahore' }],
-  rawalpindi: [{ label: 'Islamabad', pair: 'rawalpindi-vs-islamabad' }],
+  // No Rawalpindi compare pair exists (dead-link batch 24 Dec 2026:
+  // rawalpindi-vs-islamabad was linked but never built).
 };
 
 // ─── CITY IDENTITY BLOCKS ────────────────────────────────────────────────
@@ -704,6 +704,9 @@ export default async function CityPage({
               🧶 Heritage Products of {city}
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+              {/* Product story pages for these are not built yet
+                  (dead-link batch 24 Dec 2026): plain cards, no href
+                  to /products/* 404s. */}
               {(citySlug === 'lahore' ? [
                 { name: 'Phulkari Embroidery', slug: 'phulkari-lahore' },
                 { name: 'Lahori Chappals', slug: 'lahori-chappals' },
@@ -712,14 +715,13 @@ export default async function CityPage({
                 { name: 'Lacquerware', slug: 'lahore-lacquerware' },
                 { name: 'Brass & Copperware', slug: 'lahore-brassware' },
               ] : []).map((p) => (
-                <a
+                <div
                   key={p.slug}
-                  href={`/products/${p.slug}`}
-                  className="rounded-xl p-4 border hover:border-amber-400/50 transition" style={{ backgroundColor: 'rgba(251,191,36,0.06)', borderColor: 'rgba(251,191,36,0.2)' }}
+                  className="rounded-xl p-4 border" style={{ backgroundColor: 'rgba(251,191,36,0.06)', borderColor: 'rgba(251,191,36,0.2)' }}
                 >
                   <div className="font-medium text-sm text-amber-300">{p.name}</div>
-                  <div className="text-xs text-amber-500 mt-1">View story & buy →</div>
-                </a>
+                  <div className="text-xs text-amber-500 mt-1">Story page in preparation</div>
+                </div>
               ))}
             </div>
             <p className="text-gray-400 leading-relaxed text-sm">

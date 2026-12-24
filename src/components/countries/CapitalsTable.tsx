@@ -111,9 +111,13 @@ export default function CapitalsTable({ rows: bakedRows }: { rows: CapitalRowWit
                   {r.tempC != null ? `${Math.round(r.tempC)}°C` : '-'}
                 </td>
                 <td className="px-4 py-2.5">
-                  <Link href={`/${r.countrySlug}`} className="text-cyan-300 hover:text-cyan-200 hover:underline">
-                    View →
-                  </Link>
+                  {r.countrySlug === 'pakistan' ? (
+                    <Link href={`/${r.countrySlug}`} className="text-cyan-300 hover:text-cyan-200 hover:underline">
+                      View →
+                    </Link>
+                  ) : (
+                    <span className="text-white/35">Guide in preparation</span>
+                  )}
                 </td>
               </tr>
             ))}
